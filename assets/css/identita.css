@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Il nuovo sito di F.R. di Busato Fausto — la pagina come tavola tecnica.
+   La direzione, i colori, i caratteri e i segni sono nella guida d'identità del
+   brain (Marketing/guida-identita-fr-busato.md): qui solo i token che la applicano.
+   Prototipo del 2026-11-28, ramo nuovo-sito.
+   Regola: la pagina è completa da ferma. Il movimento (le linee che si tracciano,
+   i piani che si separano) si aggiunge solo con prefers-reduced-motion: no-preference.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/instrument-serif-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/instrument-serif-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/instrument-serif-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("../fonts/instrument-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("../fonts/instrument-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+:root {
+  /* I colori della guida, §6: contrasti verificati con la formula WCAG 2. */
+  --avorio: #F4EFE6;
+  --avorio-scuro: #EAE3D6;
+  --inchiostro: #12203B;
+  --testo: #2B3650;
+  --secondario: #5A6274;
+  --ottone: #806035;
+  --ottone-chiaro: #C9A46A;
+  --filetto: rgba(18, 32, 59, 0.14);
+  --filetto-forte: rgba(18, 32, 59, 0.32);
+  --griglia: rgba(18, 32, 59, 0.035);
+  /* Le tre facce dei solidi del disegno: la luce viene da sinistra, in alto. */
+  --faccia-alto: #FBF8F1;
+  --faccia-sx: #EDE6D8;
+  --faccia-dx: #DFD6C4;
+  --faccia-accesa: #F1E2C6;
+
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --step--2: clamp(0.7rem, 0.68rem + 0.1vw, 0.76rem);
+  --step--1: clamp(0.84rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.25rem, 1.12rem + 0.6vw, 1.6rem);
+  --step-2: clamp(1.8rem, 1.4rem + 1.8vw, 2.9rem);
+  --step-3: clamp(2.6rem, 1.8rem + 3.6vw, 4.8rem);
+
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-5: 1.5rem;
+  --sp-6: 2rem; --sp-7: 3rem; --sp-8: 4rem; --sp-9: 6rem; --sp-10: 8rem;
+
+  --sottile: 1px;
+  --cornice: var(--sp-3);          /* dal bordo dello schermo alla prima linea della cornice */
+  --righello: var(--sp-4);         /* la fascia dei riferimenti */
+  --dentro: calc(var(--cornice) + var(--righello));
+  --testata: 4.25rem;
+  --larghezza: 76rem;
+  --tocco: 2.75rem;
+  --cartiglio: 17.5rem;            /* la colonna del cartiglio: il contenuto non ci passa sotto */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--dentro) + var(--testata));
+  background: var(--avorio);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--testo);
+  /* La carta, con la griglia appena accennata. */
+  background:
+    linear-gradient(var(--griglia) var(--sottile), transparent var(--sottile)) 0 0 / var(--sp-5) var(--sp-5),
+    linear-gradient(90deg, var(--griglia) var(--sottile), transparent var(--sottile)) 0 0 / var(--sp-5) var(--sp-5),
+    var(--avorio);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--inchiostro); color: var(--avorio); }
+
+h1, h2, h3 { margin: 0; color: var(--inchiostro); font-family: var(--serif); font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--inchiostro); text-decoration-color: var(--ottone); text-underline-offset: 0.2em; }
+a:hover { color: var(--ottone); }
+:focus-visible { outline: 2px solid var(--ottone); outline-offset: 3px; }
+
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sigla { font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ottone); }
+.salta { position: fixed; z-index: 50; top: var(--sp-3); left: var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--inchiostro); color: var(--avorio); transform: translateY(-200%); }
+.salta:focus-visible { transform: none; }
+
+/* --- La cornice e i righelli ------------------------------------------------ */
+
+.cornice {
+  position: fixed;
+  inset: var(--cornice);
+  z-index: 20;
+  pointer-events: none;
+  border: var(--sottile) solid var(--filetto-forte);
+  /* Fuori dal riquadro, la carta copre ciò che scorre: il margine del foglio resta pulito. */
+  box-shadow: 0 0 0 var(--cornice) var(--avorio);
+}
+/* L'angolo fra i due righelli. */
+.cornice::before { content: ""; position: absolute; top: 0; left: 0; width: var(--righello); height: var(--righello); background: var(--avorio); border-right: var(--sottile) solid var(--filetto); border-bottom: var(--sottile) solid var(--filetto); }
+.cornice::after {
+  content: "";
+  position: absolute;
+  inset: var(--righello) 0 0 var(--righello);
+  border-top: var(--sottile) solid var(--inchiostro);
+  border-left: var(--sottile) solid var(--inchiostro);
+}
+.righello { position: absolute; display: flex; font-family: var(--mono); font-size: var(--step--2); color: var(--secondario); background-color: var(--avorio); }
+.righello--alto { top: 0; left: var(--righello); right: 0; height: var(--righello); }
+.righello--lato { top: var(--righello); left: 0; bottom: 0; width: var(--righello); flex-direction: column; }
+.righello span { flex: 1; display: grid; place-items: center; }
+.righello--alto span + span { border-left: var(--sottile) solid var(--filetto); }
+.righello--lato span + span { border-top: var(--sottile) solid var(--filetto); }
+/* Le tacche dei millimetri, lungo i due righelli. */
+.righello--alto { background: repeating-linear-gradient(90deg, var(--filetto) 0 var(--sottile), transparent var(--sottile) var(--sp-3)) bottom / 100% 30% no-repeat, var(--avorio); }
+.righello--lato { background: repeating-linear-gradient(180deg, var(--filetto) 0 var(--sottile), transparent var(--sottile) var(--sp-3)) right / 30% 100% no-repeat, var(--avorio); }
+
+/* --- La testata, dentro la cornice -------------------------------------------- */
+
+.testata {
+  position: fixed;
+  z-index: 15;
+  top: calc(var(--dentro) + var(--sottile));
+  left: calc(var(--dentro) + var(--sottile));
+  right: calc(var(--cornice) + var(--sottile));
+  height: var(--testata);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding: 0 var(--sp-5);
+  background: var(--avorio);
+  border-bottom: var(--sottile) solid var(--filetto);
+}
+.marchio { display: inline-flex; color: var(--inchiostro); }
+.marchio-a { height: 2.6rem; width: auto; }
+.m-cornice, .m-filetto { fill: none; stroke: var(--inchiostro); stroke-width: 1; }
+.m-sigla { font-family: var(--serif); font-size: 30px; fill: var(--inchiostro); }
+.m-dato { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--secondario); }
+
+.menu { display: flex; align-items: center; gap: var(--sp-5); }
+.menu ul { display: flex; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.menu a { display: inline-flex; align-items: center; min-height: var(--tocco); padding: 0 var(--sp-3); font-size: var(--step--1); color: var(--testo); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.menu a:hover, .menu a[aria-current="true"] { color: var(--ottone); }
+.menu a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--ottone); text-underline-offset: 0.45em; }
+.menu .menu-contatti { border: var(--sottile) solid var(--inchiostro); padding: 0 var(--sp-4); }
+.menu .menu-contatti:hover { background: var(--inchiostro); color: var(--avorio); }
+.menu-msp { font-family: var(--mono); font-size: var(--step--2) !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--secondario) !important; }
+
+/* --- Il cartiglio, fisso in basso a destra ------------------------------------- */
+
+.cartiglio {
+  position: fixed;
+  z-index: 15;
+  right: calc(var(--cornice) + var(--sottile));
+  bottom: calc(var(--cornice) + var(--sottile));
+  width: var(--cartiglio);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--avorio);
+  border-top: var(--sottile) solid var(--inchiostro);
+  border-left: var(--sottile) solid var(--inchiostro);
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  color: var(--testo);
+}
+.cartiglio-riga { display: grid; gap: 0.1rem; padding: var(--sp-1) var(--sp-3); border-bottom: var(--sottile) solid var(--filetto); }
+.cartiglio-riga:nth-child(2n+1):not(.cartiglio-riga--tutta) { border-right: var(--sottile) solid var(--filetto); }
+.cartiglio-riga--tutta { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: var(--sp-3); }
+.cartiglio-riga:first-child { font-family: var(--sans); font-size: var(--step--1); color: var(--inchiostro); }
+.cartiglio-etichetta { font-size: 0.85em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondario); }
+.cartiglio b { font-weight: 500; color: var(--ottone); }
+.cartiglio-azione { text-decoration: none; color: var(--avorio); background: var(--inchiostro); border-bottom: 0; align-items: center; min-height: var(--tocco); transition: background-color var(--dur-fast) var(--ease-out); }
+.cartiglio-azione .cartiglio-etichetta { color: var(--ottone-chiaro); }
+.cartiglio-azione:hover { background: var(--ottone); color: var(--avorio); }
+.cartiglio-azione:hover .cartiglio-etichetta { color: var(--avorio); }
+
+/* --- Le tavole ---------------------------------------------------------------- */
+
+main {
+  padding: calc(var(--dentro) + var(--testata)) calc(var(--cornice) + var(--cartiglio) + var(--sp-6)) var(--sp-10) calc(var(--dentro) + var(--sp-6));
+}
+.tavola {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: var(--sp-9) 0;
+  border-top: var(--sottile) solid var(--filetto-forte);
+}
+.tavola-testa { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-7); max-width: 46rem; }
+.tavola-testa h2 { font-size: var(--step-3); }
+.tavola-sotto { font-size: var(--step-1); line-height: 1.45; color: var(--testo); }
+
+/* Tavola 01: l'edificio al centro, lo slogan è la sua quota. */
+.tavola--apertura {
+  border-top: 0;
+  min-height: calc(100svh - var(--dentro) - var(--testata));
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-5) 0 var(--sp-7);
+}
+.apertura-disegno { width: 100%; display: grid; justify-items: center; }
+.edificio { width: min(100%, 60rem); height: auto; max-height: calc(100svh - var(--dentro) - var(--testata) - var(--sp-9)); overflow: visible; }
+.apertura-nota { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2) var(--sp-5); font-size: var(--step--1); color: var(--secondario); text-align: center; }
+.apertura-nota a { font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+
+/* --- Il disegno: inchiostro, tre facce, richiami ------------------------------ */
+
+.linea { stroke: var(--inchiostro); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; }
+.f-alto { fill: var(--faccia-alto); }
+.f-sx { fill: var(--faccia-sx); }
+.f-dx { fill: var(--faccia-dx); }
+.pannello { fill: var(--faccia-alto); }
+/* Gli oggetti dentro i piani: un tono più caldo del pavimento, così si leggono. */
+.oggetto.f-alto { fill: #F3EADA; }
+.oggetto.f-sx { fill: #E3D6BE; }
+.oggetto.f-dx { fill: #D2C2A6; }
+.dettaglio { fill: none; stroke-width: 0.7; opacity: 0.85; }
+.accento { stroke: var(--ottone); stroke-width: 1.2; opacity: 1; }
+.cavo { fill: none; stroke: var(--ottone); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.pianta { fill: none; stroke: var(--secondario); stroke-width: 0.8; stroke-dasharray: 5 4; opacity: 0.6; }
+.asse { fill: none; stroke: var(--ottone); stroke-width: 0.9; stroke-dasharray: 14 4 2 4; }
+.quota-linea, .quota-richiamo { fill: none; stroke: var(--inchiostro); stroke-width: 0.8; }
+.quota-richiamo { stroke: var(--secondario); }
+.quota-freccia { fill: var(--inchiostro); }
+.slogan { font-family: var(--serif); font-size: 44px; fill: var(--inchiostro); letter-spacing: -0.01em; }
+.richiamo-linea { fill: none; stroke: var(--secondario); stroke-width: 0.8; }
+.palla { fill: var(--avorio); stroke: var(--inchiostro); stroke-width: 0.9; transition: fill var(--dur-fast) var(--ease-out); }
+.palla-n { font-family: var(--mono); font-size: 11px; fill: var(--inchiostro); }
+.punto { fill: var(--ottone); }
+.piano-tav { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--secondario); }
+.piano-nome { font-family: var(--serif); font-size: 26px; fill: var(--inchiostro); }
+
+/* I piani sono collegamenti: il mouse ne sposta uno di lato e lo scalda d'ottone. */
+.piano { cursor: pointer; transform: translateY(var(--sale, 0)); }
+.piano .corpo { transition: transform var(--dur-base) var(--ease-out); }
+.piano .f-alto { transition: fill var(--dur-fast) var(--ease-out); }
+.piano:hover .corpo, .piano:focus-visible .corpo { transform: translateX(12px); }
+.piano:hover .f-alto, .piano:focus-visible .f-alto { fill: var(--faccia-accesa); }
+.piano:hover .palla, .piano:focus-visible .palla { fill: var(--ottone); }
+.piano:hover .palla-n, .piano:focus-visible .palla-n { fill: var(--avorio); }
+.piano:focus-visible { outline: none; }
+.piano:focus-visible .piano-nome { text-decoration: underline; }
+
+/* --- Le sezioni delle aree, e le loro legende ------------------------------- */
+
+.sezione { margin: 0 0 var(--sp-6); }
+.sezione-disegno { display: block; width: min(100%, 52rem); height: auto; margin: 0 auto; overflow: visible; }
+
+.legenda, .distinta, .revisioni { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.legenda thead th, .distinta thead th, .revisioni thead th {
+  padding: var(--sp-2) var(--sp-3); text-align: left; font-family: var(--mono); font-size: var(--step--2); font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondario);
+  border-top: var(--sottile) solid var(--inchiostro); border-bottom: var(--sottile) solid var(--inchiostro);
+}
+.legenda td, .legenda tbody th, .distinta td, .distinta tbody th, .revisioni td {
+  padding: var(--sp-3); text-align: left; vertical-align: top; border-bottom: var(--sottile) solid var(--filetto);
+}
+.legenda tbody th, .distinta tbody th { font-family: var(--serif); font-size: var(--step-1); font-weight: 400; color: var(--inchiostro); line-height: 1.15; }
+.legenda td.legenda-n { width: var(--sp-8); font-family: var(--mono); color: var(--ottone); }
+
+/* Il caso: un paragrafo e tre numeri, scritti come quote. */
+.caso { display: grid; gap: var(--sp-4); margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: var(--sottile) dashed var(--filetto-forte); }
+.caso-testo { max-width: 44rem; font-family: var(--serif); font-size: var(--step-1); line-height: 1.35; color: var(--inchiostro); }
+.caso-quote { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin: 0; }
+.quota-dato { display: flex; flex-direction: column-reverse; gap: var(--sp-2); padding-top: var(--sp-3); border-top: var(--sottile) solid var(--inchiostro); position: relative; }
+.quota-dato::before, .quota-dato::after { content: ""; position: absolute; top: calc(var(--sp-2) * -1); width: var(--sottile); height: var(--sp-4); background: var(--inchiostro); }
+.quota-dato::before { left: 0; }
+.quota-dato::after { right: 0; }
+.quota-dato dd { margin: 0; font-family: var(--serif); font-size: var(--step-3); line-height: 1; color: var(--inchiostro); }
+.quota-dato dt { font-size: var(--step--1); color: var(--secondario); }
+
+/* --- Partner e certificazioni ------------------------------------------------- */
+
+.distinta td:first-child { width: var(--sp-8); font-family: var(--mono); color: var(--ottone); }
+.distinta td:last-child { font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondario); }
+.logo-microsoft { height: 2.6rem; width: auto; vertical-align: middle; margin: calc(var(--sp-2) * -1) 0; }
+.badge-coppia { display: inline-flex; flex-wrap: wrap; gap: var(--sp-3); }
+.badge-coppia img { height: 2.5rem; width: auto; }
+.sottotitolo { margin: var(--sp-8) 0 var(--sp-4); font-size: var(--step-2); display: flex; align-items: baseline; gap: var(--sp-4); flex-wrap: wrap; }
+
+/* I timbri di collaudo: un riquadro a doppio filetto, come su un verbale. */
+.timbri { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.timbro {
+  display: grid; align-content: start; gap: var(--sp-2); padding: var(--sp-5);
+  border: var(--sottile) solid var(--inchiostro);
+  box-shadow: inset 0 0 0 var(--sp-1) var(--avorio), inset 0 0 0 calc(var(--sp-1) + var(--sottile)) var(--filetto-forte);
+}
+.timbro strong { font-family: var(--serif); font-size: var(--step-1); font-weight: 400; line-height: 1.2; color: var(--inchiostro); }
+.timbro-ente, .timbro-dati { font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.06em; color: var(--secondario); }
+.timbro-ente { text-transform: uppercase; color: var(--ottone); }
+.timbro-verifica { font-size: var(--step--1); }
+.formazione { margin-top: var(--sp-5); font-size: var(--step--1); color: var(--secondario); }
+
+/* --- L'azienda: la quota degli anni e la tabella delle revisioni ---------------- */
+
+.quota-anni { display: block; width: 100%; height: auto; margin-bottom: var(--sp-6); overflow: visible; }
+.quota-testo { font-family: var(--serif); font-size: 30px; fill: var(--inchiostro); }
+.quota-estremo { font-family: var(--mono); font-size: 13px; fill: var(--ottone); }
+.revisioni td:first-child { width: var(--sp-7); font-family: var(--mono); color: var(--ottone); }
+.revisioni td:nth-child(2) { width: var(--sp-9); font-family: var(--mono); color: var(--inchiostro); }
+
+/* --- Contatti: lo schema a blocchi e il cartiglio grande ------------------------ */
+
+.schema { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6); margin: 0 0 var(--sp-8); padding: 0; list-style: none; }
+.schema li {
+  position: relative; display: grid; gap: var(--sp-1); padding: var(--sp-4);
+  border: var(--sottile) solid var(--inchiostro); font-family: var(--serif); font-size: var(--step-1); color: var(--inchiostro);
+}
+.schema li + li::before {
+  content: ""; position: absolute; top: 50%; right: 100%; width: var(--sp-6); height: var(--sottile); background: var(--inchiostro);
+}
+.schema li + li::after {
+  content: ""; position: absolute; top: calc(50% - 0.3rem); right: 100%; border: 0.3rem solid transparent; border-left-color: var(--inchiostro); border-right-width: 0;
+}
+.cartiglio-grande { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--sottile) solid var(--inchiostro); border-left: var(--sottile) solid var(--inchiostro); }
+.cg-cella { display: grid; align-content: start; gap: var(--sp-1); padding: var(--sp-4) var(--sp-5); border-right: var(--sottile) solid var(--inchiostro); border-bottom: var(--sottile) solid var(--inchiostro); }
+.cg-cella--titolo { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: var(--sp-5); flex-wrap: wrap; }
+.cg-azione {
+  display: inline-flex; align-items: center; min-height: var(--tocco); padding: 0 var(--sp-6);
+  background: var(--inchiostro); color: var(--avorio); font-family: var(--serif); font-size: var(--step-1); text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.cg-azione:hover { background: var(--ottone); color: var(--avorio); }
+
+.piede { max-width: var(--larghezza); margin: 0 auto; padding: var(--sp-6) calc(var(--cornice) + var(--cartiglio) + var(--sp-6)) calc(var(--sp-10) + var(--sp-6)) calc(var(--dentro) + var(--sp-6)); font-size: var(--step--2); color: var(--secondario); display: grid; gap: var(--sp-3); }
+.piede-marchi { max-width: 60rem; }
+
+/* --- Il movimento -------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* L'apertura si disegna: le fondamenta, poi gli altri piani, poi il tetto; poi i piani si separano. */
+  .edificio .linea {
+    stroke-dasharray: 1 1;
+    animation: traccia 1.1s var(--ease-in-out) calc(var(--d, 0) * 0.28s) both;
+  }
+  .edificio .f-alto, .edificio .f-sx, .edificio .f-dx, .edificio .pannello {
+    animation: traccia 1.1s var(--ease-in-out) calc(var(--d, 0) * 0.28s) both, riempi 0.6s ease calc(var(--d, 0) * 0.28s + 0.7s) both;
+  }
+  .edificio .piano { animation: esplodi 1s var(--ease-out) 2.2s both; }
+  .edificio .richiamo-piano, .edificio .asse { animation: compari 0.6s ease 2.9s both; }
+  .edificio .pianta { animation: compari 0.8s ease 0.2s both; }
+  .edificio .quota-linea, .edificio .quota-richiamo { stroke-dasharray: 1 1; }
+
+  /* Le sezioni si tracciano quando la tavola arriva (tavola.js mette .in-vista; senza JS sono già complete). */
+  .js .tavola--area .sezione-disegno .linea { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-in-out); }
+  .js .tavola--area .sezione-disegno .f-alto, .js .tavola--area .sezione-disegno .f-sx, .js .tavola--area .sezione-disegno .f-dx, .js .tavola--area .sezione-disegno .pannello { fill-opacity: 0; transition: stroke-dashoffset 1.3s var(--ease-in-out), fill-opacity 0.6s ease 0.9s; }
+  .js .tavola--area .sezione-disegno .palla, .js .tavola--area .sezione-disegno .palla-n, .js .tavola--area .sezione-disegno .punto { opacity: 0; transition: opacity 0.5s ease 1.3s; }
+  .js .tavola--area.in-vista .sezione-disegno .linea { stroke-dashoffset: 0; }
+  .js .tavola--area.in-vista .sezione-disegno .f-alto, .js .tavola--area.in-vista .sezione-disegno .f-sx, .js .tavola--area.in-vista .sezione-disegno .f-dx, .js .tavola--area.in-vista .sezione-disegno .pannello { fill-opacity: 1; }
+  .js .tavola--area.in-vista .sezione-disegno .palla, .js .tavola--area.in-vista .sezione-disegno .palla-n, .js .tavola--area.in-vista .sezione-disegno .punto { opacity: 1; }
+}
+@keyframes traccia { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes riempi { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes esplodi { from { transform: translateY(0); } to { transform: translateY(var(--sale, 0)); } }
+@keyframes compari { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* --- Gli schermi stretti: la cornice diventa due filetti, il cartiglio una barra --- */
+
+@media (max-width: 56rem) {
+  :root { --cornice: 0px; --righello: 0px; --testata: 3.75rem; }
+  .cornice { border: 0; }
+  .cornice::after { inset: 0; border-left: 0; border-top: var(--sottile) solid var(--inchiostro); border-bottom: var(--sottile) solid var(--inchiostro); }
+  .righello { display: none; }
+  .testata { top: 0; left: 0; right: 0; padding: 0 var(--sp-4); }
+  .marchio-a { height: 2.2rem; }
+  /* Al telefono resta solo «Contatti»: le tavole si scorrono, e il cartiglio in basso dice dove si è. */
+  .menu ul li:not(:last-child) { display: none; }
+  .menu-msp { display: none !important; }
+  .menu { gap: var(--sp-2); }
+  main { padding: calc(var(--testata) + var(--sp-4)) var(--sp-4) var(--sp-9); }
+  .cartiglio { left: 0; right: 0; bottom: 0; width: auto; grid-template-columns: 1fr auto; border-left: 0; }
+  .cartiglio-riga { display: none; }
+  .cartiglio-riga:nth-child(3), .cartiglio-azione { display: flex; align-items: center; border-right: 0 !important; }
+  .cartiglio-riga:nth-child(3) .cartiglio-etichetta { display: none; }
+  .cartiglio-azione { grid-column: auto; }
+  .cartiglio-azione .cartiglio-etichetta { display: none; }
+  .tavola { padding: var(--sp-8) 0; }
+  .legenda thead, .distinta thead, .revisioni thead { display: none; }
+  .legenda tr, .distinta tr { display: grid; grid-template-columns: var(--sp-7) 1fr; gap: 0 var(--sp-3); padding: var(--sp-3) 0; border-bottom: var(--sottile) solid var(--filetto); }
+  .legenda td, .legenda tbody th, .distinta td, .distinta tbody th { padding: 0; border: 0; grid-column: 2; }
+  .legenda td.legenda-n, .distinta td:first-child { grid-column: 1; grid-row: 1 / span 3; }
+  .caso-quote, .schema, .cartiglio-grande { grid-template-columns: minmax(0, 1fr); }
+  .schema li + li::before, .schema li + li::after { display: none; }
+  .piede { padding: var(--sp-6) var(--sp-4) var(--sp-9); }
+}
+
+/* --- I contatti: l'edificio della prima tavola, rimontato ------------------------ */
+
+.cg-disegno { flex: 0 0 auto; width: 9rem; }
+.rimontato { display: block; width: 100%; height: auto; overflow: visible; }
+.rimontato .piano { transform: none; cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Con JavaScript l'edificio arriva esploso e si rimonta quando la tavola entra (tavola.js mette .in-vista). */
+  .js .tavola--contatti .rimontato .piano { transform: translateY(var(--sale)); transition: transform 1.2s var(--ease-in-out) calc((3 - var(--d)) * 0.15s); }
+  .js .tavola--contatti.in-vista .rimontato .piano { transform: none; }
+}

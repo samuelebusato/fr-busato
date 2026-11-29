@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Il nuovo sito di F.R. di Busato Fausto — il taccuino (prototipo 3, 2026-11-28).
+   Samuele, 2026-11-28: «qualcosa che richiami i taccuini di Leonardo da Vinci: un avorio e
+   scritte argento scuro, grigie, grafite, e un blu elegante per aggiungere un tono di colore».
+   Il titolo in Geist, minimal e moderno. L'edificio in 3D (edificio-3d.js) come un disegno a
+   grafite su carta; senza WebGL resta il disegno fermo, senza JavaScript i fogli in fila.
+   ========================================================================== */
+
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/Geist-Variable.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/GeistMono-Variable.woff2") format("woff2"); }
+
+:root {
+  /* La carta, la grafite, l'argento e il blu. I contrasti sono verificati in REVISIONI.md. */
+  --carta: #F1EADC;
+  --carta-chiara: #F9F5ED;
+  --carta-scura: #E5DCCB;
+  --grafite: #2B2D31;
+  --testo: #3A3D42;
+  --argento: #5E6167;
+  --argento-chiaro: #A6A49E;
+  --blu: #2C4A72;
+  --blu-scuro: #1F3654;
+  --blu-tenue: #9FB3CD;
+  --filetto: rgba(43, 45, 49, 0.14);
+  --filetto-forte: rgba(43, 45, 49, 0.3);
+
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+
+  --step--2: clamp(0.7rem, 0.68rem + 0.1vw, 0.76rem);
+  --step--1: clamp(0.84rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --step-1: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --step-2: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
+
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-5: 1.5rem;
+  --sp-6: 2rem; --sp-7: 3rem; --sp-8: 4rem;
+
+  --sottile: 1px;
+  --tocco: 2.75rem;
+  --raggio: 0.375rem;
+  --testata: 7.25rem;
+  --ombra-foglio: 0 1px 2px rgba(60, 48, 28, 0.08), 0 28px 56px -30px rgba(60, 48, 28, 0.4);
+  /* La grana della carta: rumore fine, quasi invisibile. */
+  --grana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.2 0 0 0 0 0.14 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--carta); }
+body { margin: 0; font-family: var(--sans); font-size: var(--step-0); line-height: 1.6; color: var(--testo); background: var(--grana), var(--carta); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--blu); color: var(--carta-chiara); }
+h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.05; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--blu); outline-offset: 3px; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sigla { font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--blu); }
+.salta { position: fixed; z-index: 60; top: var(--sp-3); left: var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--grafite); color: var(--carta); transform: translateY(-200%); }
+.salta:focus-visible { transform: none; }
+
+/* --- La testata: la fascia dei servizi e quella principale, sulla carta ----------------- */
+
+.testata {
+  position: fixed; z-index: 40; inset: 0 0 auto 0;
+  background: linear-gradient(to bottom, rgba(241, 234, 220, 0.96), rgba(241, 234, 220, 0.86) 75%, rgba(241, 234, 220, 0));
+  backdrop-filter: blur(6px);
+}
+.testata-servizio {
+  display: flex; align-items: center; gap: var(--sp-5); min-height: 2.25rem;
+  padding: 0 clamp(var(--sp-4), 3vw, var(--sp-7));
+  border-bottom: var(--sottile) solid var(--filetto);
+  font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.02em; color: var(--argento);
+}
+.testata-servizio a { text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.testata-servizio a:hover { color: var(--blu); }
+.stato { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--grafite); }
+.stato-led { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3F8A5A; box-shadow: 0 0 0 3px rgba(63, 138, 90, 0.18); }
+.testata-luogo { margin-left: auto; }
+.testata-msp { color: var(--blu); }
+.testata-principale {
+  display: flex; align-items: center; gap: var(--sp-6); min-height: 5rem;
+  padding: 0 clamp(var(--sp-4), 3vw, var(--sp-7));
+}
+.marchio { display: inline-flex; }
+.marchio-a { height: 2.9rem; width: auto; }
+.m-cornice, .m-filetto { fill: none; stroke: var(--grafite); stroke-width: 1; }
+.m-sigla { font-family: var(--sans); font-weight: 600; font-size: 26px; letter-spacing: -0.02em; fill: var(--grafite); }
+.m-dato { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--argento); }
+.menu { display: flex; gap: var(--sp-1); margin-left: auto; }
+.menu a {
+  position: relative; display: inline-flex; align-items: center; min-height: var(--tocco); padding: 0 var(--sp-4);
+  font-size: var(--step--1); color: var(--testo); text-decoration: none; transition: color var(--dur-fast) var(--ease-out);
+}
+.menu a::after { content: ""; position: absolute; left: var(--sp-4); right: var(--sp-4); bottom: 0.55rem; height: var(--sottile); background: var(--blu); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+.menu a:hover, .menu a[aria-current="true"] { color: var(--blu); }
+.menu a:hover::after, .menu a[aria-current="true"]::after { transform: scaleX(1); }
+.bottone {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--tocco); padding: 0 var(--sp-5);
+  background: var(--blu); color: var(--carta-chiara); font-weight: 500; font-size: var(--step--1); text-decoration: none; white-space: nowrap;
+  border-radius: var(--raggio); transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.bottone:hover { background: var(--blu-scuro); transform: translateY(-1px); }
+.solo-stretto { display: none; }
+.bottone--grande { min-height: 3.5rem; padding: 0 var(--sp-6); font-size: var(--step-0); }
+.foglio .bottone--grande { color: var(--carta-chiara); text-decoration: none; }
+.foglio .bottone--grande:hover { color: var(--carta-chiara); }
+
+/* --- L'ascensore: la pulsantiera dei piani ---------------------------------------------- */
+
+.ascensore {
+  position: fixed; z-index: 35; right: clamp(var(--sp-3), 2vw, var(--sp-6)); top: 50%; transform: translateY(-40%);
+  display: grid; gap: var(--sp-2); padding: var(--sp-2);
+  border: var(--sottile) solid var(--filetto); border-radius: 999px; background: rgba(249, 245, 237, 0.75); backdrop-filter: blur(6px);
+}
+.ascensore a {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: var(--sottile) solid var(--filetto-forte); color: var(--argento); text-decoration: none;
+  font-family: var(--mono); font-size: var(--step--1);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.ascensore a:hover { color: var(--blu); border-color: var(--blu); }
+.ascensore a[aria-current="true"] { color: var(--carta-chiara); background: var(--blu); border-color: var(--blu); }
+
+/* --- La storia: il palco fermo, i fogli che scorrono ------------------------------------ */
+
+.palco {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 45%, rgba(249, 245, 237, 0.9), rgba(249, 245, 237, 0) 70%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(120, 96, 60, 0.12)),
+    var(--grana), var(--carta);
+}
+/* Le costruzioni del taccuino: il cerchio e il quadrato, gli assi, le quote. Scorrono piano
+   con la storia (--f, da sito.js). */
+.carta { position: absolute; inset: -6%; pointer-events: none; }
+.costruzioni { width: 100%; height: 100%; display: block; transform: translateY(calc(var(--f, 0) * -2.5%)) rotate(calc(var(--f, 0) * 1.5deg)); }
+.costruzioni .c { fill: none; stroke: var(--argento-chiaro); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.55; }
+.costruzioni .c-tratto { stroke-dasharray: 6 6; }
+.costruzioni .c-blu { stroke: var(--blu-tenue); opacity: 0.7; }
+.costruzioni text { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; fill: var(--argento-chiaro); }
+
+.palco-disegno { position: absolute; inset: 0; }
+.webgl .palco-disegno { display: none; }
+.edificio { position: absolute; left: 18%; top: 36%; width: 64%; height: 61%; opacity: 0.55; }
+.scena3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+
+.palco-titolo {
+  position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--testata) + 5svh);
+  display: grid; justify-items: center; gap: var(--sp-4); padding: 0 var(--sp-5); text-align: center; pointer-events: none;
+}
+.palco-titolo h1 { display: grid; gap: var(--sp-3); justify-items: center; text-shadow: 0 0 1.5rem var(--carta), 0 0 3rem var(--carta), 0 0 5rem var(--carta); }
+.js .palco-titolo { will-change: opacity, transform; }
+.titolo-marchio { font-weight: 600; font-size: clamp(3.2rem, 0.8rem + 8.6vw, 9.5rem); letter-spacing: -0.045em; line-height: 0.88; color: var(--grafite); }
+.titolo-slogan { font-weight: 300; font-size: clamp(1.35rem, 0.7rem + 2.6vw, 3.4rem); letter-spacing: -0.02em; line-height: 1.1; color: var(--blu); }
+.palco-scorri { font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; color: var(--argento); margin-top: var(--sp-3); }
+
+/* Le voci accanto agli oggetti della scena: il numero sull'oggetto, il testo accanto. */
+.voci3d { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.v3 { position: absolute; left: 0; top: 0; width: 1.7rem; height: 1.7rem; margin: -0.85rem 0 0 -0.85rem; will-change: transform, opacity; }
+.v3-n {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  background: var(--blu); color: var(--carta-chiara); font-family: var(--mono); font-size: 0.78rem;
+  box-shadow: 0 0 0 4px rgba(249, 245, 237, 0.75), 0 4px 10px rgba(30, 40, 60, 0.25);
+}
+.v3::before {   /* il filo, dal numero su fino al testo */
+  content: ""; position: absolute; left: 50%; bottom: 50%; width: 1px; height: var(--filo, 0px);
+  background: var(--grafite); opacity: 0.45; transform: translateX(-0.5px); z-index: -1;
+}
+.v3-n { position: relative; }
+.v3-t {
+  position: absolute; left: calc(50% + var(--tx, 0px)); bottom: calc(50% + var(--filo, 0px)); transform: translateX(-50%);
+  display: grid; gap: 0.1rem; width: max-content; max-width: 15rem; padding: 0.35rem 0.6rem; text-align: center;
+  background: rgba(249, 245, 237, 0.92); border: var(--sottile) solid var(--filetto); border-radius: var(--raggio);
+}
+.v3-t strong { font-weight: 600; font-size: 0.95rem; line-height: 1.2; color: var(--grafite); }
+.v3-t span { font-family: var(--mono); font-size: 0.72rem; line-height: 1.3; color: var(--argento); }
+
+/* Il disegno fermo, per chi non ha WebGL o JavaScript: grafite su carta. */
+.edificio .linea { stroke: var(--grafite); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.edificio .f-alto { fill: #F7F2E9; }
+.edificio .f-sx { fill: #EAE2D3; }
+.edificio .f-dx { fill: #DED4C2; }
+.edificio .dettaglio { fill: none; stroke-width: 0.8; opacity: 0.7; }
+.edificio .schermo, .edificio .schermo-parete, .edificio .targa, .edificio .sigillo { fill: var(--blu-tenue); }
+.edificio .cornice, .edificio .parabola { fill: #FBF8F2; }
+.edificio .barra { fill: none; stroke: var(--blu); stroke-width: 2.5; }
+.edificio .cavo { fill: none; stroke: var(--blu); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.edificio .pacchetti { display: none; }
+.edificio .led { fill: var(--blu); }
+.edificio .onda { fill: none; stroke: var(--blu); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.edificio .piano-voci { display: none; }
+
+/* --- I fogli ------------------------------------------------------------------------- */
+
+.passi { position: relative; z-index: 4; margin-top: -100svh; pointer-events: none; }
+/* Fra un foglio e l'altro resta un tratto di scena: il foglio vecchio è uscito quando arriva il nuovo. */
+.passo { min-height: 170svh; display: flex; justify-content: flex-end; align-items: flex-start; padding: 30svh clamp(5.5rem, 7vw, 8rem) 0 var(--sp-5); }
+.passo--ingresso { min-height: 100svh; padding-top: 0; }
+.foglio {
+  pointer-events: auto;
+  position: sticky; top: calc(var(--testata) + 6svh);
+  width: min(29rem, 32vw); display: grid; gap: var(--sp-4); padding: var(--sp-6);
+  container-type: inline-size;
+  background: var(--grana), var(--carta-chiara); color: var(--testo); border-radius: var(--raggio); box-shadow: var(--ombra-foglio);
+  border: var(--sottile) solid var(--filetto); border-top: 2px solid var(--blu);
+}
+.foglio--largo { width: min(36rem, 38vw); }
+@media (prefers-reduced-motion: no-preference) {
+  .foglio.arriva { animation: arriva 0.7s var(--ease-out) both; }
+}
+@keyframes arriva { from { opacity: 0; transform: translateY(1.5rem); } }
+.foglio h2 { font-weight: 500; font-size: var(--step-2); letter-spacing: -0.03em; color: var(--grafite); outline: none; }
+.foglio a { color: var(--blu); text-decoration-color: rgba(44, 74, 114, 0.4); }
+.foglio a:hover { color: var(--blu-scuro); text-decoration-color: currentColor; }
+
+/* Piano 1: i contatori e la linea del tempo. */
+.contatori { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: var(--sottile) solid var(--filetto); border-bottom: var(--sottile) solid var(--filetto); }
+.contatore { display: grid; }
+.contatore-n { font-weight: 300; font-size: clamp(2.6rem, 1.8rem + 2.6vw, 4.2rem); letter-spacing: -0.04em; line-height: 1; color: var(--grafite); font-variant-numeric: tabular-nums; }
+.contatore-t { font-size: var(--step--1); color: var(--argento); }
+.linea-tempo { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-2); margin: 0; padding: var(--sp-3) 0 0; list-style: none; border-top: var(--sottile) solid var(--grafite); font-size: var(--step--2); color: var(--argento); }
+.linea-tempo li { position: relative; display: grid; gap: var(--sp-1); }
+.linea-tempo li::before { content: ""; position: absolute; top: calc(var(--sp-3) * -1 - 5px); left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--carta-chiara); border: 2px solid var(--blu); }
+.linea-tempo b { font-family: var(--mono); font-weight: 500; color: var(--grafite); font-size: var(--step--1); }
+
+/* Piano 2: i loghi, ognuno nella sua cella; poi le certificazioni coi loro badge. */
+.loghi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: var(--sottile) solid var(--filetto); border-left: var(--sottile) solid var(--filetto); }
+.logo-cella { display: grid; place-items: center; align-content: center; gap: var(--sp-1); min-height: 6.5rem; padding: var(--sp-3); border-right: var(--sottile) solid var(--filetto); border-bottom: var(--sottile) solid var(--filetto); background: #FFFEFB; text-align: center; }
+.logo-cella > span { font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.04em; color: var(--argento); }
+.logo-cella img { max-width: 100%; object-fit: contain; }
+.logo-ms { height: 3.4rem; width: auto; }
+.logo-adobe { height: 4.25rem; width: auto; }
+.logo-cella--doppia { gap: var(--sp-2); }
+.logo-cella--doppia img { height: 2.1rem; width: auto; }
+.logo-cella--testo strong { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; color: var(--grafite); line-height: 1.15; text-wrap: balance; }
+.certificati { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+.certificati li { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--sp-3); align-items: center; padding: var(--sp-2); background: #FFFEFB; border: var(--sottile) solid var(--filetto); border-radius: var(--raggio); }
+.certificati img { width: 3.5rem; height: auto; max-height: 3.5rem; object-fit: contain; }
+.certificati strong { display: block; color: var(--grafite); font-size: var(--step--1); font-weight: 600; line-height: 1.25; }
+.certificati span { font-size: var(--step--2); color: var(--argento); line-height: 1.4; }
+.certificato-sigillo { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 2px solid var(--blu); font-family: var(--mono); font-size: var(--step--2) !important; font-weight: 500; color: var(--blu) !important; box-shadow: inset 0 0 0 4px #FFFEFB, inset 0 0 0 5px var(--filetto-forte); }
+.formazione { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; font-size: var(--step--2); color: var(--argento); }
+.formazione img { height: 1.3rem; width: auto; }
+
+/* Piano 3: le tre aree, coi numeri delle voci nella scena. */
+.aree { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.area h3 { display: flex; align-items: center; gap: var(--sp-2); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.02em; color: var(--grafite); padding-bottom: var(--sp-2); border-bottom: var(--sottile) solid var(--grafite); }
+.area-n { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--blu); font-family: var(--mono); font-size: var(--step--2); font-weight: 400; color: var(--carta-chiara); }
+.area ul { display: grid; gap: var(--sp-2); margin: var(--sp-3) 0 0; padding: 0; list-style: none; font-size: var(--step--1); }
+.area li { padding-bottom: var(--sp-2); border-bottom: var(--sottile) solid var(--filetto); }
+
+@container (max-width: 30rem) {
+  .aree { grid-template-columns: 1fr; gap: var(--sp-3); }
+  .loghi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logo-cella { min-height: 5.5rem; }
+  .logo-ms { height: 2.6rem; }
+  .logo-adobe { height: 3.2rem; }
+  .logo-cella--doppia img { height: 1.7rem; }
+  .certificati { grid-template-columns: 1fr; }
+}
+
+/* Fondamenta: la consulenza. */
+.recapiti { display: grid; gap: var(--sp-2); margin: 0; font-size: var(--step--1); }
+.recapiti div { display: grid; grid-template-columns: 6rem 1fr; gap: var(--sp-3); padding-top: var(--sp-2); border-top: var(--sottile) solid var(--filetto); }
+.recapiti dt { font-family: var(--mono); font-size: var(--step--2); letter-spacing: 0.1em; text-transform: uppercase; color: var(--argento); }
+.recapiti dd { margin: 0; color: var(--grafite); }
+
+/* --- Il piede ----------------------------------------------------------------------- */
+
+.piede { position: relative; z-index: 4; display: grid; gap: var(--sp-3); padding: var(--sp-7) clamp(var(--sp-4), 3vw, var(--sp-7)); border-top: var(--sottile) solid var(--filetto); background: var(--grana), var(--carta-scura); font-size: var(--step--2); color: var(--argento); }
+.piede a { color: var(--grafite); }
+.piede-marchi { max-width: 70rem; }
+
+@keyframes scendi { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .palco-scorri span { display: inline-block; animation: scendi 1.8s ease-in-out infinite; }
+}
+
+/* --- Gli schermi stretti: la scena nella metà alta, i fogli che scorrono ----------------
+   Sul telefono i fogli non restano fermi: scorrono a tutta larghezza, e fra uno e l'altro
+   resta più di mezzo schermo di scena, dove si vede il piano in cui si entra. */
+
+@media (max-width: 64rem) {
+  :root { --testata: 4.25rem; }
+  .testata-servizio { display: none; }
+  .menu { display: none; }
+  .testata-principale { min-height: 4.25rem; gap: var(--sp-3); justify-content: space-between; }
+  .marchio-a { height: 2.3rem; }
+  .bottone { padding: 0 var(--sp-4); }
+  .solo-largo { display: none; }
+  .solo-stretto { display: inline; }
+  .ascensore { top: auto; bottom: var(--sp-3); right: 50%; transform: translateX(50%); grid-auto-flow: column; }
+  .ascensore a { width: 2.25rem; height: 2.25rem; }
+  .palco-titolo { top: calc(var(--testata) + 7svh); }
+  .passo { display: block; min-height: 0; padding: 60svh var(--sp-3) 0; }
+  .passo--ingresso { min-height: 100svh; padding: 0; }
+  .passo:last-child { padding-bottom: 5rem; }
+  .foglio, .foglio--largo { position: relative; top: auto; width: 100%; padding: var(--sp-5); }
+  .aree, .certificati { grid-template-columns: 1fr; }
+  .voci3d { display: none; }
+}

@@ -5,6 +5,93 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-11-28 (sera) — Il prototipo 3: il taccuino, e dentro l'edificio in 3D (ramo `nuovo-sito`)
+
+- **Perché si è rifatto due volte in un giorno.** Il prototipo 1 (la pagina come tavola, qui sotto) a
+  Samuele non è piaciuto: *«non c'è una gerarchia: lo slogan si perde»*, *«non sembra un'azienda di
+  informatica»*, partner e certificazioni senza loghi, sfondo piatto, niente animazioni. Ha chiesto
+  l'edificio chiuso e in trasparenza sotto la scritta, che scorrendo si allarga e apre un piano alla
+  volta: chi siamo, partner e certificazioni, servizi, e nelle fondamenta la consulenza. Il
+  prototipo 2 (palco blu notte, piani isometrici che si aprono, voci accanto ai numeri, loghi veri,
+  ascensore) è andato *«decisamente meglio»*, ma: troppo blu, il bronzo no, il titolo voleva un
+  carattere più minimal e moderno, e nei piani *«una vista proprio come se mi ci trovassi dentro»*,
+  non la piantina.
+- **Le scelte di Samuele** (2026-11-28): i colori di un taccuino di Leonardo, *«un avorio e scritte
+  argento scuro, grigie, grafite, e un blu elegante per aggiungere un tono di colore»*; il titolo in
+  **Geist**; la vista interna in **3D vero, con Three.js**. Contrasti, tutti AA: grafite su carta
+  11,5:1, argento 5,2:1, blu 7,5:1, il bottone 8,3:1; il più basso è l'argento sul piede, 4,56:1.
+- **Che cosa c'è**: la carta con la grana e le costruzioni del taccuino (il cerchio e il quadrato, gli
+  assi, due goniometri), che scorrono piano. L'edificio in 3D come un disegno a grafite su carta:
+  chiuso e in trasparenza sotto il titolo, poi esploso, poi la camera entra nel primo piano e scende,
+  in prospettiva centrale, ad altezza d'occhio. In ogni piano gli oggetti di cui parla il foglio (la
+  targa, la mappa del territorio, le scrivanie; lo scaffale dei prodotti, gli attestati, la lavagna
+  della formazione; gli armadi coi led, la cassaforte dei backup, la postazione del software, i cavi
+  coi pacchetti; le quattro pietre della consulenza), col numero sull'oggetto e la voce scritta in
+  alto, sulla carta, unita da un filo. Un clic su un piano dell'edificio, sul menu o sull'ascensore
+  porta al piano: lo scroll salta e la camera ci arriva da sé.
+- **Come è fatto**: `assets/js/sito.js` legge lo scroll e ne ricava lo stato della storia (un numero,
+  da 0 a 4), fa sparire il titolo, accende menu e ascensore; `assets/js/edificio-3d.js` (modulo) legge
+  quello stato e disegna la scena. Senza WebGL resta il disegno isometrico fermo di
+  `strumenti/disegni.mjs`; senza JavaScript la pagina si legge tutta, coi fogli in fila. Con
+  «riduci il movimento» la storia va per stati interi e i led stanno fermi. Tolti `tavola.css` e
+  `tavola.js` del prototipo 1; `identita.css` è la loro copia per `identita.html`.
+- **Le dipendenze nuove**: Three.js 0.187.0 (`assets/vendor/three/`, licenza MIT) copiato dal progetto
+  portfolio-3d, con le stesse impronte SHA-256 scritte nel suo `History.md` (`three.module.js`
+  `104f5614…`, `three.core.js` `613e370f…`), ricalcolate dopo la copia. Nessun CDN. ⬜ Sono le
+  versioni non minificate, 2,1 MB: prima di pubblicare si passa alla build minificata. Geist e Geist
+  Mono (SIL OFL 1.1) dallo stesso progetto, ospitati nel sito.
+- **Loghi**: quelli ufficiali, senza modifiche; Microsoft accanto ad Acronis; Dell, Lenovo e WatchGuard
+  in testo finché non ci sono i badge del livello. ⬜ Il badge Adobe è usato come sul sito di oggi, ma
+  è un **uso nuovo**: prima di pubblicare va approvato da Adobe (brand@adobe.com).
+- **Verifica**, sul dispositivo: è un sito statico senza test (FL4). Il pannello del browser integrato
+  era nascosto e ne dava schermate ferme, quindi le schermate le ha prese Chrome headless guidato dal
+  DevTools Protocol, a 1440×900, 1100×700 e 375×812: l'apertura, la vista esplosa, i quattro piani, i
+  passaggi, la fine della pagina; il clic su un piano dell'edificio (porta a «chi siamo» e mette il
+  fuoco sul titolo del foglio), l'ascensore, e la pagina con WebGL spento (`--disable-3d-apis`: resta
+  il disegno fermo). Nessun errore in console, salvo, senza WebGL, l'avviso di Three.js che non trova
+  il contesto. Difetti visti e corretti: le voci che si accavallavano (ora stanno in alto, in fila);
+  gli oggetti delle pareti laterali fuori inquadratura (spostati sul fondo e al centro); le sedie in
+  primo piano; il percorso dei pacchetti che si rompeva (`CurvePath` restituiva `null`: ora
+  un'interpolazione propria). ⬜ Non provati: un telefono vero, la fluidità su una scheda video vera
+  (headless disegna in software), `prefers-reduced-motion`. ⬜ `identita.html` ha ancora la palette e
+  i caratteri del prototipo 1.
+
+## 2026-11-28 — Il prototipo del nuovo sito: la pagina come tavola (ramo `nuovo-sito`)
+
+> Superato in giornata dal prototipo 3, qui sopra: resta come storia della direzione.
+
+- **Richiesta di Samuele**: rifare il sito, *«PREMIUM»*, coi partner, le certificazioni, l'esperienza
+  e le due anime in evidenza; prima la direzione grafica e di marketing, poi *«sviluppa così ho
+  qualcosa da vedere e capisco meglio cosa mi piace e cosa no»*. La direzione è scritta nel brain,
+  in `Marketing/guida-identita-fr-busato.md`: il disegno tecnico, lo slogan, tre aree (Sistemi,
+  Sicurezza, Software), avorio, inchiostro e ottone, Instrument Serif, Instrument Sans e JetBrains Mono.
+  ⬜ **Da approvare da Fausto**, come il marchio.
+- **Dove sta**: solo sul ramo `nuovo-sito`, in un worktree a parte; `main`, che va online a ogni push,
+  non è toccato. La home è nuova (`index.html`, `assets/css/tavola.css`, `assets/js/tavola.js`); le
+  altre pagine restano quelle di prima, e si rifanno dopo l'ok sulla home.
+- **Che cosa c'è**: la pagina è una serie di tavole, con la cornice coi righelli e il cartiglio fisso
+  che dice a che tavola si è. Tav. 01 l'edificio in sezione coi piani che si separano e lo slogan come
+  quota; Tav. 02-04 le tre aree, ognuna col suo piano in sezione e la legenda; Tav. 05 la distinta dei
+  partner e i timbri delle certificazioni; Tav. 06 la quota degli anni e la tabella delle revisioni;
+  Tav. 07 lo schema del metodo e il cartiglio grande coi contatti, dove l'edificio si rimonta.
+  `identita.html` è la tavola d'identità, con le tre proposte di marchio (A Cartiglio, B Quota, C
+  Asse): la testata usa la A, finché Fausto non sceglie.
+- **Perché SVG e non WebGL**: è un disegno tecnico, e le linee vettoriali restano nitide come
+  l'inchiostro; il sito non prende librerie, si legge senza JavaScript e si stampa bene. I disegni li
+  genera `strumenti/disegni.mjs` (assonometria isometrica) dentro `index.html`, fra i segnaposto:
+  è uno strumento d'autore, come `brochure/genera.py`, e il sito funziona senza lanciarlo.
+- **I contenuti**: solo dati già pubblici sul sito di oggi (partner, certificazioni, contatti, i numeri
+  di Compono). Indirizzo e telefono identici alla scheda Google. Adobe in solo testo: il nuovo uso del
+  badge va approvato da Adobe. Il logo di Microsoft accanto ai badge Acronis, come vuole la sua regola.
+  `noindex` finché è un prototipo. Il font Instrument Serif viene da `@fontsource/instrument-serif`
+  5.3.0 (SIL OFL 1.1), ospitato nel sito come gli altri.
+- **Verifica**, nel browser integrato, a 1440 e a 375: le sette tavole, il cartiglio che cambia
+  tavola, il menu che segna la voce, i piani che escono col mouse; nessun errore in console, niente
+  scroll orizzontale. Difetti visti e corretti: i piani troppo vicini nascondevano l'interno; il
+  cartiglio fisso copriva i richiami (ora ha la sua colonna); il contenuto si vedeva attraverso i
+  righelli; il logo di Microsoft minuscolo; la riga lunga del marchio A che toccava il bordo.
+  ⬜ Non provati: `prefers-reduced-motion` (il browser integrato non lo emula) e un telefono vero.
+
 ## 2026-11-18 — Il profilo non dice più che ci sono le intestazioni di sicurezza
 
 - **Richiesta di Fausto**: «Sì, correggi», sulla riga di `docs/profilo.md` trovata falsa durante il

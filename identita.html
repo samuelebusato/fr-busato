@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tavola d'identità — F.R. di Busato Fausto (prototipo)</title>
+  <!-- Pagina di lavoro, non del sito: la tavola d'identità da mostrare a Fausto (2026-11-28). -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/identita.css">
+  <style>
+    .id-griglia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
+    .id-marchio { display: grid; gap: var(--sp-3); }
+    .id-prova { display: grid; place-items: center; min-height: 10rem; padding: var(--sp-5); border: var(--sottile) solid var(--filetto-forte); }
+    .id-prova--scura { background: var(--inchiostro); }
+    .id-prova svg { width: 100%; max-width: 15rem; height: auto; }
+    .id-piccoli { display: flex; gap: var(--sp-4); align-items: center; }
+    .id-piccoli svg { width: 2rem; height: 2rem; }
+    .id-nome { font-family: var(--serif); font-size: var(--step-2); color: var(--inchiostro); }
+    .id-nota { font-size: var(--step--1); color: var(--secondario); }
+    .scuro .m-linea { stroke: var(--avorio); }
+    .scuro .m-testo { fill: var(--avorio); }
+    .scuro .m-tenue { fill: var(--ottone-chiaro); }
+    .m-linea { fill: none; stroke: var(--inchiostro); stroke-width: 1; }
+    .m-testo { font-family: var(--serif); fill: var(--inchiostro); }
+    .m-tenue { font-family: var(--mono); fill: var(--secondario); letter-spacing: 0.08em; text-transform: uppercase; }
+    .m-ottone { stroke: var(--ottone); fill: none; stroke-width: 1.2; }
+    .m-ottone-pieno { fill: var(--ottone); }
+    .scuro .m-ottone { stroke: var(--ottone-chiaro); }
+    .scuro .m-ottone-pieno { fill: var(--ottone-chiaro); }
+    .campioni { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+    .campione { display: grid; border: var(--sottile) solid var(--filetto-forte); }
+    .campione-colore { height: 5rem; border-bottom: var(--sottile) solid var(--filetto); }
+    .campione-dati { display: grid; gap: var(--sp-1); padding: var(--sp-3); font-size: var(--step--1); }
+    .campione-dati code { font-family: var(--mono); font-size: var(--step--2); color: var(--secondario); }
+    .caratteri { display: grid; gap: var(--sp-6); }
+    .carattere { display: grid; grid-template-columns: 12rem 1fr; gap: var(--sp-5); align-items: baseline; padding-bottom: var(--sp-4); border-bottom: var(--sottile) solid var(--filetto); }
+    .segni { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--sp-5); }
+    .segni figure { margin: 0; display: grid; gap: var(--sp-2); }
+    .segni svg { width: 100%; height: 5rem; border: var(--sottile) solid var(--filetto); }
+    @media (max-width: 56rem) { .id-griglia { grid-template-columns: minmax(0, 1fr); } .carattere { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="cornice" aria-hidden="true">
+    <div class="righello righello--alto"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="righello righello--lato"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+  </div>
+  <header class="testata">
+    <a class="marchio" href="index.html" aria-label="Torna al sito">
+      <svg class="marchio-a" viewBox="0 0 212 44" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="211" height="43" class="m-cornice"/><line x1="70" y1="0.5" x2="70" y2="43.5" class="m-filetto"/><line x1="70" y1="22" x2="211.5" y2="22" class="m-filetto"/>
+        <text x="35" y="31" text-anchor="middle" class="m-sigla">F.R.</text><text x="80" y="15.5" class="m-dato">di Busato Fausto</text><text x="80" y="36.5" class="m-dato">dal 2000 · Novellara</text>
+      </svg>
+    </a>
+    <nav class="menu" aria-label="Tavola"><ul><li><a href="#marchio">Marchio</a></li><li><a href="#colori">Colori</a></li><li><a href="#caratteri">Caratteri</a></li><li><a href="#segni">Segni</a></li><li><a class="menu-contatti" href="index.html">Il sito</a></li></ul></nav>
+  </header>
+
+  <main>
+    <section class="tavola" id="marchio" style="border-top: 0;">
+      <header class="tavola-testa">
+        <p class="sigla">Tavola d'identità · Marchio</p>
+        <h1 style="font-size: var(--step-3);">Tre proposte di marchio</h1>
+        <p class="tavola-sotto">Tutte con Instrument Serif e i colori della guida. Fausto sceglie; poi il marchio scelto si ridisegna a tracciati, per non dipendere dal carattere.</p>
+      </header>
+      <div class="id-griglia">
+        <!-- A · Cartiglio -->
+        <div class="id-marchio">
+          <p class="sigla">Proposta A</p>
+          <p class="id-nome">Cartiglio</p>
+          <div class="id-prova"><svg viewBox="0 0 212 44" role="img" aria-label="Marchio A"><rect x="0.5" y="0.5" width="211" height="43" class="m-linea"/><line x1="70" y1="0.5" x2="70" y2="43.5" class="m-linea"/><line x1="70" y1="22" x2="211.5" y2="22" class="m-linea"/><text x="35" y="31" text-anchor="middle" class="m-testo" font-size="30">F.R.</text><text x="80" y="15.5" class="m-tenue" font-size="8.5">di Busato Fausto</text><text x="80" y="36.5" class="m-tenue" font-size="8.5">dal 2000 · Novellara</text></svg></div>
+          <div class="id-prova id-prova--scura scuro"><svg viewBox="0 0 212 44" role="img" aria-label="Marchio A in negativo"><rect x="0.5" y="0.5" width="211" height="43" class="m-linea"/><line x1="70" y1="0.5" x2="70" y2="43.5" class="m-linea"/><line x1="70" y1="22" x2="211.5" y2="22" class="m-linea"/><text x="35" y="31" text-anchor="middle" class="m-testo" font-size="30">F.R.</text><text x="80" y="15.5" class="m-tenue" font-size="8.5">di Busato Fausto</text><text x="80" y="36.5" class="m-tenue" font-size="8.5">dal 2000 · Novellara</text></svg></div>
+          <div class="id-piccoli"><svg viewBox="0 0 32 32" aria-label="Icona A"><rect x="0.5" y="0.5" width="31" height="31" class="m-linea"/><text x="16" y="21" text-anchor="middle" class="m-testo" font-size="14">F.R.</text></svg><span class="id-nota">Il riquadro del cartiglio: la sigla e i dati dell'azienda, come in fondo a una tavola. È quello che vedi nella testata del prototipo.</span></div>
+        </div>
+        <!-- B · Quota -->
+        <div class="id-marchio">
+          <p class="sigla">Proposta B</p>
+          <p class="id-nome">Quota</p>
+          <div class="id-prova"><svg viewBox="0 0 200 74" role="img" aria-label="Marchio B"><text x="100" y="42" text-anchor="middle" class="m-testo" font-size="44">F.R.</text><path class="m-linea" d="M50,54 L150,54 M50,48 L50,60 M150,48 L150,60"/><path class="m-ottone-pieno" d="M50,54 l8,-3 l0,6 Z M150,54 l-8,-3 l0,6 Z"/><text x="100" y="70" text-anchor="middle" class="m-tenue" font-size="8">di Busato Fausto · dal 2000</text></svg></div>
+          <div class="id-prova id-prova--scura scuro"><svg viewBox="0 0 200 74" role="img" aria-label="Marchio B in negativo"><text x="100" y="42" text-anchor="middle" class="m-testo" font-size="44">F.R.</text><path class="m-linea" d="M50,54 L150,54 M50,48 L50,60 M150,48 L150,60"/><path class="m-ottone-pieno" d="M50,54 l8,-3 l0,6 Z M150,54 l-8,-3 l0,6 Z"/><text x="100" y="70" text-anchor="middle" class="m-tenue" font-size="8">di Busato Fausto · dal 2000</text></svg></div>
+          <div class="id-piccoli"><svg viewBox="0 0 32 32" aria-label="Icona B"><text x="16" y="19" text-anchor="middle" class="m-testo" font-size="15">F.R.</text><path class="m-ottone" d="M5,25 L27,25 M5,22 L5,28 M27,22 L27,28"/></svg><span class="id-nota">La sigla misurata da una quota: il primo segno che si fa su un disegno. Lo slogan del sito è scritto allo stesso modo.</span></div>
+        </div>
+        <!-- C · Asse -->
+        <div class="id-marchio">
+          <p class="sigla">Proposta C</p>
+          <p class="id-nome">Asse</p>
+          <div class="id-prova"><svg viewBox="0 0 200 74" role="img" aria-label="Marchio C"><text x="80" y="48" text-anchor="end" class="m-testo" font-size="48">F</text><text x="120" y="48" class="m-testo" font-size="48">R</text><path class="m-ottone" stroke-dasharray="9 3 2 3" d="M100,6 L100,66"/><circle cx="100" cy="44" r="4" class="m-ottone-pieno"/></svg></div>
+          <div class="id-prova id-prova--scura scuro"><svg viewBox="0 0 200 74" role="img" aria-label="Marchio C in negativo"><text x="80" y="48" text-anchor="end" class="m-testo" font-size="48">F</text><text x="120" y="48" class="m-testo" font-size="48">R</text><path class="m-ottone" stroke-dasharray="9 3 2 3" d="M100,6 L100,66"/><circle cx="100" cy="44" r="4" class="m-ottone-pieno"/></svg></div>
+          <div class="id-piccoli"><svg viewBox="0 0 32 32" aria-label="Icona C"><text x="12" y="22" text-anchor="end" class="m-testo" font-size="17">F</text><text x="20" y="22" class="m-testo" font-size="17">R</text><path class="m-ottone" d="M16,3 L16,29"/><circle cx="16" cy="20" r="1.8" class="m-ottone-pieno"/></svg><span class="id-nota">Le due lettere ai lati dell'asse a tratto e punto della vista esplosa; il punto di «F.R.» sta sull'asse. Il più astratto dei tre.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tavola" id="colori">
+      <header class="tavola-testa"><p class="sigla">Tavola d'identità · Colori</p><h2>Avorio, inchiostro, ottone</h2><p class="tavola-sotto">Un accento solo. Contrasti calcolati con la formula WCAG 2.</p></header>
+      <ul class="campioni">
+        <li class="campione"><span class="campione-colore" style="background: var(--avorio);"></span><span class="campione-dati"><strong>Avorio</strong><code>#F4EFE6 · il fondo</code></span></li>
+        <li class="campione"><span class="campione-colore" style="background: var(--avorio-scuro);"></span><span class="campione-dati"><strong>Avorio scuro</strong><code>#EAE3D6 · le superfici</code></span></li>
+        <li class="campione"><span class="campione-colore" style="background: var(--inchiostro);"></span><span class="campione-dati"><strong>Inchiostro</strong><code>#12203B · 14,15:1 sull'avorio</code></span></li>
+        <li class="campione"><span class="campione-colore" style="background: var(--testo);"></span><span class="campione-dati"><strong>Testo</strong><code>#2B3650 · 10,50:1</code></span></li>
+        <li class="campione"><span class="campione-colore" style="background: var(--secondario);"></span><span class="campione-dati"><strong>Testo secondario</strong><code>#5A6274 · 5,34:1</code></span></li>
+        <li class="campione"><span class="campione-colore" style="background: var(--ottone);"></span><span class="campione-dati"><strong>Ottone</strong><code>#806035 · 5,03:1</code></span></li>
+        <li class="campione"><span class="campione-colore" style="background: var(--ottone-chiaro);"></span><span class="campione-dati"><strong>Ottone chiaro</strong><code>#C9A46A · sull'inchiostro 6,95:1</code></span></li>
+      </ul>
+    </section>
+
+    <section class="tavola" id="caratteri">
+      <header class="tavola-testa"><p class="sigla">Tavola d'identità · Caratteri</p><h2>Tre caratteri, tre ruoli</h2></header>
+      <div class="caratteri">
+        <div class="carattere"><span class="sigla">Instrument Serif · titoli</span><span style="font-family: var(--serif); font-size: var(--step-3); color: var(--inchiostro); line-height: 1;">L'informatica al tuo servizio</span></div>
+        <div class="carattere"><span class="sigla">Instrument Sans · testo</span><span style="font-size: var(--step-1);">Ciò che fa lavorare l'ufficio: le postazioni, i server, la rete. Li scegliamo, li installiamo e li seguiamo nel tempo.</span></div>
+        <div class="carattere"><span class="sigla">JetBrains Mono · note</span><span style="font-family: var(--mono); font-size: var(--step-0); letter-spacing: 0.08em;">TAV. 02 · SEZIONE A-A · N° 26-02391 · DAL 2000</span></div>
+      </div>
+    </section>
+
+    <section class="tavola" id="segni">
+      <header class="tavola-testa"><p class="sigla">Tavola d'identità · Segni</p><h2>I segni del disegno</h2><p class="tavola-sotto">Uno per scopo, mai per decorare.</p></header>
+      <div class="segni">
+        <figure><svg viewBox="0 0 220 80" aria-hidden="true"><path class="quota-linea" d="M20,48 L200,48"/><path class="quota-richiamo" d="M20,34 L20,62 M200,34 L200,62"/><path class="quota-freccia" d="M20,48 l10,-3.5 l0,7 Z M200,48 l-10,-3.5 l0,7 Z"/><text class="quota-estremo" x="110" y="38" text-anchor="middle">26 anni</text></svg><figcaption class="id-nota">La quota: date e risultati</figcaption></figure>
+        <figure><svg viewBox="0 0 220 80" aria-hidden="true"><path class="asse" d="M20,40 L200,40"/></svg><figcaption class="id-nota">L'asse a tratto e punto: lungo l'asse si separano i pezzi</figcaption></figure>
+        <figure><svg viewBox="0 0 220 80" aria-hidden="true"><circle class="punto" cx="40" cy="40" r="3"/><path class="richiamo-linea" d="M40,40 L150,40"/><circle class="palla" cx="166" cy="40" r="15"/><text class="palla-n" x="166" y="44" text-anchor="middle">02</text></svg><figcaption class="id-nota">Il palloncino: una voce, un numero</figcaption></figure>
+        <figure><svg viewBox="0 0 220 80" aria-hidden="true"><rect x="20" y="14" width="180" height="52" class="m-linea"/><line x1="20" y1="40" x2="200" y2="40" class="m-linea"/><line x1="110" y1="40" x2="110" y2="66" class="m-linea"/></svg><figcaption class="id-nota">Il cartiglio: i dati della tavola</figcaption></figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
