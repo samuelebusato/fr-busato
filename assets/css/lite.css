@@ -1,0 +1,864 @@
+/* ==========================================================================
+   Il nuovo sito di F.R. di Busato Fausto — la versione «lite» (2026-11-29).
+   Samuele: «mantenendo lo stile, la palette e in generale la linea che abbiamo tenuto … un qualcosa
+   di un po' più "lite": una pagina web dinamica con qualche elemento 3D, ma in cui il 3D non è
+   l'elemento principale … La pagina deve essere ricca di animazioni».
+   Gli stessi colori e caratteri del taccuino (prototipo 3, ramo nuovo-sito). Il 3D vive solo in
+   quattro disegni piccoli a tratteggio (disegni-3d.js); tutto il resto lo muove lite.js.
+   Gli stati di partenza delle animazioni stanno dietro la classe .anim, che lite.js mette solo se il
+   movimento ridotto è spento: senza JavaScript, o col movimento ridotto, la pagina è tutta visibile.
+   ========================================================================== */
+
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/Geist-Variable.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/GeistMono-Variable.woff2") format("woff2"); }
+
+:root {
+  /* La carta, la grafite, l'argento e il blu del taccuino. I contrasti in REVISIONI.md. */
+  --carta: #F1EADC;
+  --carta-chiara: #F9F5ED;
+  --carta-scura: #E5DCCB;
+  --bianco-carta: #FFFEFB;
+  --grafite: #2B2D31;
+  --testo: #3A3D42;
+  --argento: #5E6167;
+  --argento-chiaro: #A6A49E;
+  --spento: #85837D;          /* le parole non ancora accese: 3,17:1, solo su testo grande */
+  --blu: #2C4A72;
+  --blu-scuro: #1F3654;
+  --blu-tenue: #9FB3CD;
+  --filetto: rgba(43, 45, 49, 0.14);
+  --filetto-forte: rgba(43, 45, 49, 0.3);
+
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+
+  --margine: clamp(1.25rem, 4vw, 3.5rem);
+  --raggio: 0.375rem;
+  --tocco: 2.75rem;
+  --grana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.2 0 0 0 0 0.14 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* Il movimento: entrate che si posano, uscite che accelerano, spostamenti simmetrici. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-timbro: cubic-bezier(0.3, 1.45, 0.5, 1);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 520ms;
+  --dur-entrata: 900ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--carta); scroll-padding-top: 5.5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; font-family: var(--sans); font-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem); line-height: 1.6; color: var(--testo); background: var(--grana), var(--carta); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--blu); color: var(--carta-chiara); }
+h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.05; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; }
+img { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--blu); outline-offset: 3px; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.salta { position: fixed; z-index: 80; top: 0.75rem; left: 0.75rem; padding: 0.5rem 1rem; background: var(--grafite); color: var(--carta); transform: translateY(-200%); }
+.salta:focus-visible { transform: none; }
+.contenitore { max-width: 80rem; margin-inline: auto; padding-inline: var(--margine); }
+
+/* La sigla di sezione, con la croce di registro del taccuino. */
+.sigla { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.4rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blu); }
+.croce { position: relative; display: inline-block; flex: none; width: 11px; height: 11px; transition: transform var(--dur-entrata) var(--ease-out) 0.1s; }
+.croce::before, .croce::after { content: ""; position: absolute; background: var(--grafite); }
+.croce::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.croce::after { top: 5px; left: 0; width: 11px; height: 1px; }
+.anim [data-rivela]:not(.visto) .croce, .anim [data-rivela]:not(.visto).croce { transform: rotate(-90deg) scale(0.2); }
+
+/* --- Le entrate: piccole (18 px), una volta sola, sfalsate di 70 ms nel gruppo --------- */
+
+[data-rivela] { transition: opacity 0.7s var(--ease-out), transform var(--dur-entrata) var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+[data-rivela].fermo { transition-delay: 0s; }
+.anim [data-rivela]:not(.visto) { opacity: 0; transform: translateY(18px); }
+
+/* I titoli entrano parola per parola, da sotto una riga invisibile. */
+.parola { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.parola > span { display: inline-block; transition: transform var(--dur-entrata) var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms); }
+.anim [data-parole]:not(.visto) .parola > span { transform: translateY(108%); }
+
+/* --- La riga dell'avanzamento e la testata -------------------------------------------- */
+
+.avanzamento { position: fixed; z-index: 70; inset: 0 0 auto 0; height: 2px; pointer-events: none; }
+.avanzamento span { display: block; height: 100%; background: var(--blu); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+.testata { position: fixed; z-index: 60; top: 0.75rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 1.5rem); }
+.pillola {
+  position: relative; display: flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.55rem;
+  background: rgba(249, 245, 237, 0.84); backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid var(--filetto); border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgba(60, 48, 28, 0.06), 0 14px 34px -20px rgba(60, 48, 28, 0.45);
+}
+.marchio { display: inline-flex; margin-right: 0.4rem; }
+.marchio-a { height: 2.15rem; width: auto; }
+.m-cornice, .m-filetto { fill: none; stroke: var(--grafite); stroke-width: 1; }
+.m-sigla { font-family: var(--sans); font-weight: 600; font-size: 26px; letter-spacing: -0.02em; fill: var(--grafite); }
+.m-dato { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--argento); }
+.menu { position: relative; display: flex; }
+.menu a { display: inline-flex; align-items: center; min-height: 2.4rem; white-space: nowrap; padding: 0 0.8rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--argento); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.menu a:hover, .menu a[aria-current] { color: var(--grafite); }
+/* Il segno blu sotto la sezione in cui si è: largo 1 px, lite.js lo sposta e lo allunga. */
+.menu-segno { position: absolute; left: 0; bottom: 0.3rem; width: 1px; height: 1.5px; background: var(--blu); transform-origin: left; transform: translateX(var(--x, 0px)) scaleX(var(--w, 0)); transition: transform var(--dur-slow) var(--ease-out); }
+.menu-apri { display: none; }
+
+/* --- I bottoni: blu pieno, o col filo; la calamita li sposta di pochi pixel ------------- */
+
+.bottone {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55em;
+  min-height: var(--tocco); padding: 0 1.25rem; border: 1px solid var(--blu); border-radius: var(--raggio);
+  background: var(--blu); color: var(--carta-chiara); font-weight: 500; text-decoration: none; white-space: nowrap;
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.bottone:hover { background: var(--blu-scuro); }
+.bottone--vuoto { background: transparent; color: var(--grafite); border-color: var(--filetto-forte); }
+.bottone--vuoto:hover { background: var(--carta-chiara); }
+.bottone--piccolo { min-height: 2.4rem; padding: 0 0.95rem; font-size: 0.86rem; }
+.bottone--grande { min-height: 3.75rem; padding: 0 2.1rem; font-size: 1.12rem; }
+.freccia { display: inline-block; transition: transform var(--dur-base) var(--ease-out); }
+a:hover > .freccia { transform: translateX(4px); }
+a:hover > .freccia--giu { transform: translateY(3px); }
+
+/* --- L'apertura ------------------------------------------------------------------------ */
+
+.eroe {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); grid-template-rows: auto 1fr auto;
+  column-gap: clamp(1rem, 3vw, 3rem); min-height: 100svh; padding-inline: var(--margine);
+}
+.costruzioni { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--argento-chiaro); stroke-width: 1; opacity: 0.6; transform: translateY(var(--sy, 0px)); }
+.costruzioni .c-tratto { opacity: 0.55; }
+.costruzioni .c-blu { stroke: var(--blu-tenue); }
+.costruzioni text { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; fill: var(--argento-chiaro); stroke: none; }
+/* Le costruzioni si tracciano da sé al caricamento, come a matita: sono solo decorazione. */
+/* Niente vector-effect: non-scaling-stroke sui tratti che si disegnano: con quello Chrome misura il
+   tratteggio come se il disegno non fosse ingrandito, e sopra il 100 % le forme restavano aperte
+   (2026-11-29, visto a 1920 px). Il tratto si ingrandisce un poco col disegno, e va bene. */
+.anim .costruzioni .c { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: traccia 2.6s var(--ease-io) forwards; animation-delay: calc(var(--i) * 140ms + 200ms); }
+@keyframes traccia { to { stroke-dashoffset: 0; } }
+
+.fascia {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem;
+  margin-top: 4.6rem; padding-block: 0.6rem; border-bottom: 1px solid var(--filetto);
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--argento);
+}
+.fascia a { text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.fascia a:hover { color: var(--blu); }
+.fascia-destra { margin-left: auto; }
+.fascia-msp { color: var(--blu); }
+.stato { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--grafite); }
+.stato-led { position: relative; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3F8A5A; }
+.stato-led::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #3F8A5A; opacity: 0; }
+.anim .stato-led::after { animation: respiro 2.4s var(--ease-out) infinite; }
+@keyframes respiro { 0% { opacity: 0.7; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.4); } }
+
+.eroe-testo { grid-column: 1; align-self: center; padding-block: 2.5rem 3rem; }
+.titolo-marchio { display: block; font-weight: 600; font-size: clamp(3rem, 0.6rem + 7.4vw, 7.8rem); letter-spacing: -0.05em; line-height: 0.88; color: var(--grafite); }
+.titolo-slogan { display: block; margin-top: 1rem; font-weight: 300; font-size: clamp(1.35rem, 0.9rem + 1.7vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1; color: var(--blu); }
+.eroe-azioni { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.6rem; }
+
+.eroe-disegno { grid-column: 2; align-self: stretch; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0.6rem; margin: 0; padding-block: 1.5rem 2rem; min-height: min(66svh, 40rem); }
+.eroe-disegno figcaption { display: flex; gap: 0.6rem; align-items: flex-start; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; line-height: 1.5; color: var(--argento); }
+.eroe-disegno figcaption .croce { margin-top: 0.15rem; }
+
+/* Il disegno vivo e quello fermo di riserva. */
+.disegno3d { position: relative; min-height: 0; }
+.disegno3d canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s var(--ease-out); }
+.disegno3d.vivo canvas { opacity: 1; }
+.riserva { position: absolute; inset: 8%; width: 84%; height: 84%; fill: none; stroke: var(--grafite); stroke-width: 1.3; stroke-linejoin: round; }
+.riserva .r-blu { stroke: var(--blu); }
+.disegno3d.vivo .riserva { display: none; }
+.disegno3d--portatile { min-height: 22rem; }
+.riserva .r-asse { stroke: var(--blu-tenue); stroke-dasharray: 4 4; }
+/* Le voci dei pezzi del portatile: un punto blu sul pezzo, un filo tratteggiato, il nome in colonna a
+   destra. Le mette e le sposta disegni-3d.js; compaiono quando il portatile è separato. */
+.voci3d { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.voce3d { position: absolute; right: 0; display: flex; align-items: center; gap: 0.45rem; height: 0; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.04em; color: var(--argento); white-space: nowrap; }
+.voce3d::before { content: ""; flex: none; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--blu); }
+.voce3d::after { content: ""; order: 1; flex: 1 1 auto; min-width: 0.75rem; border-top: 1px dashed var(--blu-tenue); }
+.voce3d > span { order: 2; padding: 0.1rem 0.3rem; background: rgba(241, 234, 220, 0.85); }
+.voce3d b { font-weight: 500; color: var(--blu); }
+
+/* Il nastro dei servizi. */
+.nastro { grid-column: 1 / -1; margin-inline: calc(-1 * var(--margine)); overflow: hidden; border-block: 1px solid var(--filetto); background: rgba(249, 245, 237, 0.55); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.nastro-traccia { display: flex; width: max-content; }
+.nastro ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.nastro li { display: flex; align-items: center; gap: 1.6rem; padding: 1.05rem 0 1.05rem 1.6rem; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--testo); white-space: nowrap; }
+.nastro li::before { content: "+"; color: var(--blu); font-size: 0.95rem; }
+.anim .nastro-traccia { animation: nastro 52s linear infinite; }
+.nastro:hover .nastro-traccia { animation-play-state: paused; }
+@keyframes nastro { to { transform: translateX(-50%); } }
+
+/* --- Le sezioni ------------------------------------------------------------------------ */
+
+.sezione { position: relative; padding-block: clamp(5rem, 3.5rem + 6vw, 9.5rem); }
+.titolo-sezione { max-width: 20ch; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); font-size: clamp(2rem, 1.2rem + 2.8vw, 3.6rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.04; color: var(--grafite); text-wrap: balance; }
+.sottotitolo { margin: 0 0 1.2rem; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; color: var(--grafite); }
+
+/* 01 — Chi siamo */
+.manifesto-cornice { position: relative; margin: 1rem 0 clamp(3.5rem, 6vw, 5.5rem); padding: clamp(2rem, 5vw, 4.5rem) clamp(0.5rem, 6vw, 6rem); text-align: center; }
+.croce--angolo { position: absolute; }
+.croce--tl { top: 0; left: 0; } .croce--tr { top: 0; right: 0; } .croce--bl { bottom: 0; left: 0; } .croce--br { bottom: 0; right: 0; }
+.manifesto { max-width: 26ch; margin-inline: auto; font-size: clamp(1.8rem, 1rem + 2.9vw, 3.7rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: var(--grafite); text-wrap: balance; }
+.parola-a { transition: color 0.5s var(--ease-out); }
+.anim .manifesto .parola-a:not(.accesa) { color: var(--spento); }
+
+.numeri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: start; margin: 0 0 clamp(3.5rem, 6vw, 5.5rem); padding: 0; list-style: none; }
+.numero { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; min-height: 15rem; padding: 1.6rem 1.4rem 1.4rem; background: var(--carta-chiara); border: 1px solid var(--filetto); border-radius: var(--raggio); }
+.numero:nth-child(even) { margin-top: 3rem; }
+.numero-n { display: block; font-family: var(--mono); font-weight: 300; font-size: clamp(2.4rem, 1.4rem + 2.2vw, 3.8rem); letter-spacing: -0.04em; line-height: 1; color: var(--grafite); white-space: nowrap; }
+.numero-t { color: var(--argento); font-size: 0.92rem; line-height: 1.4; max-width: 22ch; }
+/* Il contachilometri: ogni cifra è una striscia 0-9 0-9 che scorre fino al suo valore. */
+.cifra { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+.cifra-striscia { display: block; transition: transform 1.8s var(--ease-out); transition-delay: calc(var(--k, 0) * 90ms + 150ms); }
+.cifra-striscia > span { display: block; height: 1em; }
+.visto .cifra-striscia, html:not(.anim) .cifra-striscia { transform: translateY(calc((10 + var(--d)) * -1em)); }
+.anim [data-rivela]:not(.visto) .cifra-striscia { transform: translateY(0); transition: none; }
+
+.chi-storia { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.chi-storia > p { max-width: 40ch; font-size: 1.1rem; }
+.linea-tempo { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 1.7rem 0 0; list-style: none; }
+.linea-tempo::before { content: ""; position: absolute; top: 0.45rem; left: 0; right: 0; height: 1px; background: var(--grafite); transform-origin: left; transition: transform 1.6s var(--ease-io); }
+.anim .linea-tempo:not(.visto)::before { transform: scaleX(0); }
+.linea-tempo li { position: relative; padding-right: 1rem; font-size: 0.92rem; line-height: 1.45; color: var(--argento); transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 260ms + 350ms); }
+.linea-tempo li::before { content: ""; position: absolute; top: -1.6rem; left: 0; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--carta); border: 1.5px solid var(--blu); transition: transform 0.5s var(--ease-timbro); transition-delay: inherit; }
+.linea-tempo li:last-child::before { background: var(--blu); }
+.linea-tempo b { display: block; font-family: var(--mono); font-weight: 500; font-size: 1.05rem; color: var(--grafite); }
+.anim .linea-tempo:not(.visto) li { opacity: 0; transform: translateY(10px); }
+.anim .linea-tempo:not(.visto) li::before { transform: scale(0); }
+
+/* 02 — Partner e certificazioni */
+.griglia-loghi { position: relative; margin-bottom: clamp(3.5rem, 6vw, 5rem); }
+.loghi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--filetto); border-left: 1px solid var(--filetto); }
+.logo-cella { position: relative; display: grid; place-items: center; align-content: center; gap: 0.7rem; min-height: 10.5rem; padding: 1.5rem; overflow: hidden; background: var(--bianco-carta); border-right: 1px solid var(--filetto); border-bottom: 1px solid var(--filetto); text-align: center; }
+.logo-cella::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--blu); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-slow) var(--ease-out); }
+.logo-cella:hover::after { transform: scaleX(1); }
+.logo-cella img { max-width: 100%; object-fit: contain; transition: transform var(--dur-slow) var(--ease-out); }
+.logo-cella:hover img { transform: translateY(-3px); }
+.logo-cella > span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--argento); transition: color var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+.logo-cella:hover > span { color: var(--blu); transform: translateY(-2px); }
+.logo-ms { height: 4.2rem; width: auto; }
+.logo-adobe { height: 4.4rem; width: auto; }
+.logo-cella--doppia { gap: 0.6rem; }
+.logo-cella--doppia img { height: 2.3rem; width: auto; }
+.logo-cella--testo strong { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; color: var(--grafite); text-wrap: balance; transition: transform var(--dur-slow) var(--ease-out); }
+.logo-cella--testo:hover strong { transform: translateY(-3px); }
+.croci { position: absolute; inset: 0; pointer-events: none; }
+.croci .croce { position: absolute; transform: translate(-50%, -50%); transition: transform var(--dur-entrata) var(--ease-out); transition-delay: calc(var(--i, 0) * 55ms + 200ms); }
+.anim .griglia-loghi:not(.visto) .croci .croce { transform: translate(-50%, -50%) rotate(-90deg) scale(0); }
+
+.timbri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.timbro { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 1.1rem; min-height: 12rem; padding: 1.4rem; background: var(--bianco-carta); border: 1px solid var(--filetto); border-radius: var(--raggio); }
+.timbro img { width: 4rem; height: 4rem; object-fit: contain; object-position: left center; }
+.timbro strong { display: block; margin-bottom: 0.25rem; font-size: 0.98rem; font-weight: 600; line-height: 1.25; color: var(--grafite); }
+.timbro > span:not(.certificato-sigillo):not(.timbro-inchiostro) { font-size: 0.82rem; line-height: 1.45; color: var(--argento); }
+.timbro a { color: var(--blu); }
+.certificato-sigillo { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; border: 2px solid var(--blu); box-shadow: inset 0 0 0 4px var(--bianco-carta), inset 0 0 0 5px var(--blu-tenue); font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--blu); }
+/* Il timbro d'inchiostro: cade sul foglio quando la scheda entra. È nostro, non un logo. */
+.timbro-inchiostro { position: absolute; top: 1.1rem; right: 1rem; padding: 0.2rem 0.45rem; border: 1.5px solid var(--blu); border-radius: 0.25rem; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blu); opacity: 0.85; transform: rotate(-8deg); transform-origin: right center; transition: transform 0.45s var(--ease-timbro), opacity 0.2s linear; transition-delay: calc(var(--i, 0) * 130ms + 500ms); }
+.anim .timbro:not(.visto) .timbro-inchiostro { opacity: 0; transform: rotate(-8deg) scale(1.9); }
+.formazione { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; padding-top: 1.4rem; border-top: 1px dashed var(--filetto-forte); font-size: 0.88rem; color: var(--argento); }
+.formazione-sigla { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grafite); }
+.formazione img { height: 1.4rem; width: auto; }
+
+/* 03-05 — Le tre aree, una sezione ciascuna e ognuna con la sua carta: la quadrettata, quella di
+   sicurezza, il quaderno a righe. Il disegno sta fermo accanto alle voci mentre si leggono. */
+/* clip e non hidden: hidden farebbe della sezione un contenitore di scorrimento, e il disegno
+   fermo (sticky) non resterebbe fermo. */
+.servizio { overflow: clip; border-top: 1px solid var(--filetto); }
+.servizio-griglia { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: "testo disegno"; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.servizio--sistemi .servizio-griglia, .servizio--software .servizio-griglia { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); grid-template-areas: "disegno testo"; }
+.servizio-griglia > .servizio-testo { grid-area: testo; }
+.servizio-griglia > .servizio-disegno { grid-area: disegno; }
+.servizio-disegno { position: sticky; top: 6.5rem; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0.6rem; height: min(34rem, calc(100vh - 9rem)); margin: 0; }
+.servizio-disegno figcaption { display: flex; gap: 0.6rem; align-items: flex-start; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--argento); }
+.servizio-disegno figcaption .croce { margin-top: 0.15rem; }
+.servizio-testo .titolo-sezione { max-width: 17ch; margin-bottom: 1.6rem; }
+.servizio-intro { max-width: 46ch; margin-bottom: 2.6rem; font-size: 1.15rem; }
+
+/* Le voci: un numero (o una casella) e il testo; quella che si sta leggendo si accende. */
+.voci { margin: 0 0 2.4rem; padding: 0; list-style: none; border-top: 1px solid var(--filetto-forte); }
+.voce { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 1.1rem; padding: 1.35rem 0; border-bottom: 1px solid var(--filetto); }
+.voce-n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--filetto-forte); border-radius: 50%; font-family: var(--mono); font-size: 0.78rem; color: var(--argento); transition: background-color var(--dur-slow) var(--ease-out), color var(--dur-slow) var(--ease-out), border-color var(--dur-slow) var(--ease-out); }
+.voce h3 { margin: 0.3rem 0 0.4rem; font-size: 1.28rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; color: var(--grafite); transition: color var(--dur-slow) var(--ease-out); }
+.voce h3 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--dur-slow) var(--ease-out); }
+.voce h3 a:hover { background-size: 100% 1px; }
+.voce p { max-width: 44ch; }
+.voce.attiva .voce-n { background: var(--blu); border-color: var(--blu); color: var(--carta-chiara); }
+.voce.attiva h3 { color: var(--blu); }
+
+/* La casella della sicurezza: la spunta si traccia quando la voce è stata letta. */
+.voce-spunta { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1.5px solid var(--grafite); border-radius: 0.3rem; background: var(--carta-chiara); }
+.voce-spunta svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: var(--blu); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.voce-spunta path { stroke-dasharray: 1 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s var(--ease-out); }
+.anim .voce:not(.spuntata) .voce-spunta path { stroke-dashoffset: 1; }
+
+.servizio-scheda { display: grid; gap: 0.55rem; margin: 0; padding-top: 1.2rem; border-top: 1px dashed var(--filetto-forte); }
+.servizio-scheda > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+.servizio-scheda dt { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blu); }
+.servizio-scheda dd { margin: 0; font-size: 0.95rem; color: var(--grafite); }
+.servizio-nota { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin-top: 1.8rem; font-size: 0.98rem; }
+.servizio-nota a { display: inline-flex; flex-wrap: wrap; gap: 0 0.4em; font-weight: 500; color: var(--blu); text-decoration: none; }
+
+/* Le carte delle aree come un foglio dietro il disegno, non su tutta la sezione (proposta 1 del
+   2026-11-29: meno carte diverse, un ritmo di chiaro e scuro). La sezione resta sulla carta della
+   pagina; il disegno sta su un foglio suo, appoggiato, con l'ombra leggera di un foglio vero. */
+.servizio--sistemi .servizio-disegno .disegno3d, .servizio--software .servizio-disegno .disegno3d { border: 1px solid var(--filetto-forte); box-shadow: 0 26px 50px -38px rgba(60, 48, 28, 0.55); }
+
+/* 03 — Sistemi: il foglio a quadretti, blu come quelli dei quaderni di disegno. */
+.servizio--sistemi .servizio-disegno .disegno3d {
+  background-color: var(--carta-chiara);
+  background-image:
+    linear-gradient(rgba(44, 74, 114, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 74, 114, 0.12) 1px, transparent 1px),
+    linear-gradient(rgba(44, 74, 114, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 74, 114, 0.055) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* 04 — Sicurezza, al buio: la carta di sicurezza in negativo, con la rosetta di fili intrecciati in
+   linee chiare. I tre anelli sono tre strati: girano piano, in versi opposti, mentre si scorre (solo
+   transform). */
+.guilloche { position: absolute; z-index: 0; top: 50%; right: -14vw; width: min(64rem, 92vw); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
+.guilloche svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--blu); stroke-width: 0.7; will-change: transform; transform: rotate(calc(var(--giro, 0deg) * var(--verso, 1))); }
+.guilloche svg:nth-child(1) { opacity: 0.2; }
+.guilloche svg:nth-child(2) { opacity: 0.16; --verso: -1.6; }
+.guilloche svg:nth-child(3) { opacity: 0.24; --verso: 2.4; }
+.guilloche path { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.anim .guilloche path { stroke-dashoffset: 1; }
+.anim .guilloche.visto path { animation: traccia 3.2s var(--ease-io) forwards; animation-delay: calc(var(--a, 0) * 350ms); }
+.servizio--sicurezza .contenitore { position: relative; z-index: 1; }
+
+/* 05 — Software house: il foglio a puntini, quello su cui si schizzano le interfacce dei programmi. */
+.servizio--software .servizio-disegno .disegno3d { background-color: var(--bianco-carta); background-image: radial-gradient(circle, rgba(44, 74, 114, 0.28) 0 1.1px, transparent 1.6px); background-size: 22px 22px; background-position: 11px 11px; }
+
+/* --- La notte: le sezioni al buio (la Sicurezza e la chiusura, più la fascia dei clienti) -------- */
+/* Dentro una sezione .notte le variabili del taccuino si capovolgono: ciò che era grafite diventa
+   avorio, il blu diventa azzurro, i filetti si schiariscono. Così ogni regola della pagina vale anche
+   al buio, senza riscriverla. Il bottone pieno diventa chiaro, perché il blu sul grafite non si vede.
+   Contrasti sul #2B2D31: avorio 12,9:1, testo #DDD5C6 9,5:1, argento #B9B3A8 6,6:1, azzurro 6,4:1. */
+.notte { --grafite: #F1EADC; --testo: #DDD5C6; --argento: #B9B3A8; --blu: #9FB3CD; --filetto: rgba(241, 234, 220, 0.14); --filetto-forte: rgba(241, 234, 220, 0.3); background: #2B2D31; color: var(--testo); }
+.notte .bottone { background: var(--carta-chiara); color: #2B2D31; }
+.notte .bottone:hover { background: #FFFFFF; }
+.notte .voce-spunta { background: transparent; }
+
+
+/* Il metodo, nella pagina della software house: la riga si accende mentre si legge, e ogni tappa
+   raggiunta riceve il suo timbro. */
+.metodo-griglia { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--filetto-forte); }
+.metodo-testa { position: sticky; top: 7rem; }
+.metodo-titolo { margin-bottom: 1.2rem; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); font-weight: 500; letter-spacing: -0.03em; color: var(--grafite); }
+.metodo-link a { display: inline-flex; gap: 0.5em; font-weight: 500; color: var(--blu); text-decoration: none; }
+.tappe { position: relative; margin: 0; padding: 0; list-style: none; }
+.tappe::before, .tappe::after { content: ""; position: absolute; top: 1.25rem; bottom: var(--coda, 1.25rem); left: calc(1.25rem - 0.5px); width: 1px; background: var(--filetto-forte); }
+.tappe::after { width: 2px; left: calc(1.25rem - 1px); background: var(--blu); transform-origin: top; transform: scaleY(var(--avanza, 1)); }
+.tappa { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1.4rem; padding-bottom: 3rem; }
+.tappa:last-child { padding-bottom: 0; }
+.tappa > div { padding-right: 8.5rem; transition: opacity var(--dur-slow) var(--ease-out); }
+.tappa-n { position: relative; z-index: 1; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--carta); border: 1px solid var(--filetto-forte); font-family: var(--mono); font-size: 0.78rem; color: var(--argento); transition: background-color var(--dur-slow) var(--ease-out), color var(--dur-slow) var(--ease-out), border-color var(--dur-slow) var(--ease-out); }
+.tappa.accesa .tappa-n, html:not(.anim) .tappa-n { background: var(--blu); border-color: var(--blu); color: var(--carta-chiara); }
+.tappa h3 { max-width: 26ch; margin: 0.35rem 0 0.5rem; font-size: 1.3rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; color: var(--grafite); }
+.tappa p { max-width: 46ch; }
+.tappa-timbro { position: absolute; top: 0.3rem; right: 0; padding: 0.22rem 0.5rem; border: 1.5px solid var(--blu); border-radius: 0.25rem; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blu); background: var(--carta); opacity: 0.9; transform: rotate(-6deg); transform-origin: right center; transition: transform 0.45s var(--ease-timbro), opacity 0.2s linear; }
+.anim .tappa:not(.accesa) .tappa-timbro { opacity: 0; transform: rotate(-6deg) scale(1.8); }
+.anim .tappa:not(.accesa) > div { opacity: 0.8; }
+
+/* 06 — I clienti: il caso in grande, un cliente alla volta in una fascia a tutta larghezza. La fascia
+   si ferma (casi-fissi, da lite.js) e i casi passano scorrendo; sul telefono e col movimento ridotto
+   stanno uno sotto l'altro. Niente riquadri a griglia: partner e certificazioni lo sono già. Nei
+   confronti della pagina della software house il «prima» si cancella con un tratto di penna (lo
+   sfondo di una riga di testo che si allunga: una volta sola, su poche parole). */
+.clienti-intro { max-width: 52ch; margin: -1.2rem 0 clamp(2.5rem, 5vw, 4rem); font-size: 1.1rem; color: var(--argento); }
+.cliente-chi { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blu); }
+.grande-fascia { background: var(--carta-chiara); border-block: 1px solid var(--filetto); }
+.grande-pista { position: relative; }
+/* Con la fascia ferma, il video sta fra due cornici di carta (Samuele: «rimpicciolirei leggermente in
+   altezza, così magari non prende tutta la pagina ma lascia due cornici in alto e in basso»; poi «i video
+   devono prendere tutta la pagina in larghezza e aumenta anche l'altezza ma non di troppo»): sopra,
+   sotto la testata; sotto, le schede coi nomi, con la riga che si riempie sul bordo del video come la
+   barra di un filmato. */
+.casi-fissi .grande-fermo { --cornice-su: 4.6rem; --cornice-giu: 4rem; position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding-top: var(--cornice-su); overflow: hidden; }
+/* La colonna non è posizionata: il video si misura sulla fascia ferma e resta largo quanto lo schermo. */
+.casi-fissi .grande { flex: 1; width: 100%; min-height: 0; padding-block: 0; }
+.casi-fissi .grande-caso { flex: 1; min-height: 0; align-content: center; }
+.casi-fissi .casi-schede { flex: none; height: var(--cornice-giu); margin-top: 0; border-top-color: transparent; }
+.grande { display: flex; flex-direction: column; padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem); }
+.grande-caso { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.grande-caso + .grande-caso { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--filetto); }
+.casi-fissi .grande-caso + .grande-caso { margin-top: 0; padding-top: 0; border-top: 0; }
+.grande-numero { margin: 1.4rem 0 0.4rem; padding-top: 1.2rem; border-top: 1px solid var(--filetto-forte); font-family: var(--mono); font-weight: 300; font-size: clamp(2.8rem, 1.8rem + 3vw, 4.8rem); letter-spacing: -0.05em; line-height: 1; color: var(--grafite); }
+.grande-didascalia { max-width: 32ch; font-size: 0.98rem; color: var(--argento); }
+.grande-testo h3 { margin: 0.6rem 0 0.9rem; font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--grafite); }
+.grande-testo > p { max-width: 44ch; }
+.caso-link-riga { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1.3rem; }
+.caso-link-riga .caso-link { margin-top: 0; }
+.caso-link.caso-link--fuori { font-weight: 400; color: var(--argento); }
+.caso-link.caso-link--fuori:hover { color: var(--blu); }
+
+/* Le foto del cliente come un video (Samuele: «invece di un "elenco" di foto potremmo renderle una
+   sorta di "video"», come la parte dei clienti di webion.com). Con la fascia ferma coprono tutta la
+   fascia, e il testo sta sopra, a destra, su un velo scuro; sul telefono stanno in un riquadro sopra
+   il testo. Ogni foto entra in dissolvenza e si muove piano, come una camera (zoom e spostamento:
+   solo opacity e transform); sono foto del cliente, non si ritoccano. */
+.grande-video { position: relative; height: 18rem; margin: 0; overflow: hidden; background: var(--grafite); }
+.casi-fissi .grande-video { position: absolute; top: var(--cornice-su); bottom: var(--cornice-giu); left: 0; right: 0; z-index: 0; height: auto; }
+.grande-video .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s var(--ease-io); }
+.grande-video .foto.attiva { opacity: 1; }
+.grande-video .foto:nth-of-type(1) { --s: 1.14; --x: -2.5%; --y: 1.5%; }
+.grande-video .foto:nth-of-type(2) { --s: 1.12; --x: 2.5%; --y: -1%; }
+.grande-video .foto:nth-of-type(3) { --s: 1.16; --x: -1.5%; --y: -2%; }
+.grande-video .foto:nth-of-type(4) { --s: 1.12; --x: 2%; --y: 2%; }
+.anim .grande-video .foto:is(.attiva, .uscente) { animation: camera 7.5s cubic-bezier(0.33, 0, 0.4, 1) both; }
+@keyframes camera { from { transform: scale(var(--s, 1.12)) translate(var(--x, 0), var(--y, 0)); } to { transform: scale(1.02); } }
+/* Il velo: in alto sul telefono, per leggere le barre; a destra con la fascia ferma, sotto il testo. */
+.grande-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24, 26, 30, 0.5), rgba(24, 26, 30, 0) 40%); pointer-events: none; }
+.casi-fissi .grande-video::after { background: linear-gradient(90deg, rgba(24, 26, 30, 0.08) 0%, rgba(24, 26, 30, 0.2) 40%, rgba(24, 26, 30, 0.8) 60%, rgba(24, 26, 30, 0.9) 100%), linear-gradient(180deg, rgba(24, 26, 30, 0.45), rgba(24, 26, 30, 0) 22%, rgba(24, 26, 30, 0) 78%, rgba(24, 26, 30, 0.5)); }
+/* Le barre, come nelle storie: una per foto, quella in corso si riempie. */
+.video-testa { position: absolute; z-index: 2; top: 1rem; left: 1rem; display: flex; align-items: center; gap: 0.9rem; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.06em; color: rgba(241, 234, 220, 0.85); }
+.casi-fissi .video-testa { top: 1.2rem; left: max(var(--margine), calc((100% - 80rem) / 2 + var(--margine))); }
+.video-barre { display: flex; gap: 0.35rem; width: 9rem; }
+.video-credito { white-space: nowrap; }
+.video-barre > span { flex: 1; height: 2px; background: rgba(241, 234, 220, 0.35); overflow: hidden; }
+.video-barre > span > span { display: block; height: 100%; background: var(--carta-chiara); transform-origin: left; transform: scaleX(0); }
+.video-barre > span.fatta > span { transform: none; }
+.anim .video-barre > span.in-corso > span { animation: barra-foto 5.2s linear forwards; }
+@keyframes barra-foto { to { transform: none; } }
+html:not(.anim) .video-barre { display: none; }
+.fermo-video .foto, .fermo-video .video-barre > span > span { animation-play-state: paused !important; }
+
+/* Il testo sopra il video, con la fascia ferma: chiaro sul velo scuro. */
+/* Il caso non è posizionato: così il video si appoggia alla fascia ferma e la copre tutta; sopra
+   il video stanno solo il testo e le schede. */
+.casi-fissi .grande-caso--foto .grande-testo { position: relative; z-index: 1; }
+.casi-fissi .grande-caso--foto .grande-testo { grid-column: 2; color: #E9E2D3; }
+.casi-fissi .grande-caso--foto h3, .casi-fissi .grande-caso--foto .grande-numero { color: var(--carta-chiara); }
+.casi-fissi .grande-caso--foto .grande-numero { border-top-color: rgba(241, 234, 220, 0.3); }
+.casi-fissi .grande-caso--foto .cliente-chi, .casi-fissi .grande-caso--foto .caso-link { color: var(--blu-tenue); }
+.casi-fissi .grande-caso--foto .grande-didascalia, .casi-fissi .grande-caso--foto .caso-link.caso-link--fuori { color: rgba(241, 234, 220, 0.72); }
+.casi-fissi .grande-caso--foto .caso-link.caso-link--fuori:hover { color: var(--carta-chiara); }
+
+.anim .grande-caso.entra .grande-testo > *, .anim .grande-caso.entra .grande-video { animation: sale 0.8s var(--ease-out) both; animation-delay: calc(var(--k, 0) * 70ms); }
+@keyframes sale { from { opacity: 0; transform: translateY(18px); } }
+
+/* Le schede sotto la fascia: la riga sopra il nome si riempie mentre si scorre il caso; un clic porta
+   a quel caso. */
+.casi-schede { order: 2; display: flex; align-items: flex-start; gap: 0.25rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--filetto-forte); }
+.casi-schede[hidden] { display: none; }
+.casi-schede [role="tab"] { position: relative; display: inline-flex; align-items: baseline; gap: 0.6rem; min-height: var(--tocco); padding: 1rem 1.4rem 0.8rem 0; background: none; border: 0; font: inherit; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--argento); cursor: pointer; transition: color var(--dur-fast) var(--ease-out); }
+.casi-schede [role="tab"]:hover, .casi-schede [aria-selected="true"] { color: var(--grafite); }
+.casi-n { font-size: 0.66rem; color: var(--blu); }
+.casi-riga { position: absolute; left: 0; right: 1.4rem; top: -1px; height: 2px; overflow: hidden; }
+.casi-riga span { display: block; height: 100%; background: var(--blu); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.casi-guida { align-self: center; margin: 0.6rem 0 0 auto; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--argento); }
+
+.caso-link { display: inline-flex; gap: 0.5em; margin-top: 1.4rem; font-weight: 500; color: var(--blu); text-decoration: none; }
+
+/* relative: sul telefono le intestazioni nascoste sono assolute, e devono restare dentro la loro
+   tabella; dentro un contenitore che scorre di lato, uscivano e allargavano la pagina. */
+.cambi { position: relative; align-self: start; }
+.cambi-riga { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; padding-block: 1rem; border-bottom: 1px solid var(--filetto); }
+.cambi-testa .cambi-riga { padding-block: 0 0.6rem; border-bottom-color: var(--filetto-forte); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--argento); }
+.cambi-testa [role="columnheader"]:first-child { grid-column: 1; }
+.cambi-cosa { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; color: var(--grafite); }
+.cambi-prima { color: var(--argento); }
+.barra { background: linear-gradient(var(--grafite), var(--grafite)) 0 58% / 100% 1.5px no-repeat; transition: background-size 0.75s var(--ease-io); transition-delay: calc(var(--r, 0) * 280ms + 300ms); }
+.anim .cambi:not(.visto) .barra { background-size: 0% 1.5px; }
+.cambi-dopo > span { display: inline-block; font-weight: 500; color: var(--blu); transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: calc(var(--r, 0) * 280ms + 950ms); }
+.anim .cambi:not(.visto) .cambi-dopo > span { opacity: 0; transform: translateX(-10px); }
+
+.cliente-numeri { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.cliente-numeri > div { padding: 1.2rem 1.2rem 1.1rem; background: var(--carta-chiara); border: 1px solid var(--filetto); border-radius: var(--raggio); }
+.cliente-numeri dt { font-family: var(--mono); font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; color: var(--grafite); }
+.cliente-numeri dd { margin: 0.7rem 0 0; font-size: 0.88rem; line-height: 1.4; color: var(--argento); }
+
+.invito { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 2rem; border-top: 1px dashed var(--filetto-forte); }
+.invito p { max-width: 52ch; font-size: 1.05rem; }
+
+/* La consulenza, in cima al piede. */
+.piede-contatti { padding-block: clamp(5rem, 3.5rem + 6vw, 8.5rem) clamp(2rem, 4vw, 3.5rem); text-align: center; }
+.piede-contatti .sigla { justify-content: center; }
+.titolo-grande { margin-bottom: 1.6rem; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; color: var(--grafite); text-wrap: balance; }
+.contatti-testo { max-width: 40ch; margin: 0 auto 2.4rem; font-size: 1.2rem; }
+.recapiti { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4.5rem 0 0; border-top: 1px solid var(--filetto-forte); text-align: left; }
+.recapiti > div { padding: 1.4rem 1.2rem 0 0; }
+.recapiti dt { margin-bottom: 0.45rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blu); }
+.recapiti dd { margin: 0; font-size: 0.95rem; color: var(--grafite); }
+.recapiti a { text-decoration-color: var(--filetto-forte); }
+.recapiti a:hover { color: var(--blu); text-decoration-color: currentColor; }
+
+/* --- La pagina della software house (software-house.html) -------------------------------- */
+/* Samuele, 2026-11-29: «la parte software house deve essere una scheda a se non nella homepage»; poi
+   «io userei come colore la palette della homepage ma "invertita"». La pagina è al buio (classe notte
+   sul body, pagina-notte sull'html); i momenti chiari sono fogli di carta (classe giorno). La
+   testata, il menu del telefono, il sipario e il bottone per saltare al contenuto si capovolgono con
+   lei. */
+html.pagina-notte { background: #2B2D31; }
+.pagina-notte .pillola { background: rgba(38, 40, 45, 0.86); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 14px 34px -20px rgba(0, 0, 0, 0.7); }
+.pagina-notte .sipario-su .sipario, .pagina-notte.sipario-su .sipario { background: #2B2D31; }
+.notte .salta { background: var(--carta-chiara); color: #2B2D31; }
+.notte .bottone--vuoto { background: transparent; color: var(--grafite); border-color: var(--filetto-forte); }
+.notte .bottone--vuoto:hover { background: rgba(241, 234, 220, 0.08); }
+.notte .tappa-timbro { background: transparent; }
+/* Il foglio chiaro: dentro una pagina al buio, rimette le variabili del taccuino com'erano. */
+.giorno { --grafite: #2B2D31; --testo: #3A3D42; --argento: #5E6167; --blu: #2C4A72; --filetto: rgba(43, 45, 49, 0.14); --filetto-forte: rgba(43, 45, 49, 0.3); color: var(--testo); }
+.sw-sezione.giorno { background: var(--carta); }
+
+.servizio-disegno--libero { position: relative; top: auto; height: 26rem; }
+
+.apertura-sw { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: 100svh; padding: 7.5rem var(--margine) 4rem; max-width: 90rem; margin-inline: auto; }
+.titolo-pagina { font-size: clamp(2.6rem, 1rem + 4.4vw, 5.4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 0.96; color: var(--grafite); text-wrap: balance; }
+.titolo-pagina span { display: block; margin-top: 0.2em; font-weight: 300; letter-spacing: -0.03em; color: var(--blu); }
+.apertura-sw-intro { max-width: 46ch; margin-top: 1.8rem; font-size: 1.2rem; }
+.parole-metodo { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin: 2.6rem 0 0; padding: 1rem 0 0; list-style: none; border-top: 1px solid var(--filetto); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grafite); }
+.parole-metodo li { display: flex; align-items: center; gap: 0.6rem; }
+.parole-metodo li::before { content: "+"; color: var(--blu); }
+.apertura-sw-disegno { height: min(32rem, 62svh); }
+
+.sw-sezione { border-top: 1px solid var(--filetto); }
+
+/* 01 — Che cosa facciamo: due fogli chiari sul buio. */
+.offerte-grandi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.offerta-grande { display: flex; flex-direction: column; padding: clamp(1.6rem, 3vw, 2.6rem); background: var(--bianco-carta); border: 1px solid var(--filetto-forte); border-radius: var(--raggio); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.7); }
+.offerta-grande.fermo { transition: transform var(--dur-slow) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+.offerta-grande.fermo:hover { transform: translateY(-6px); border-color: var(--blu-tenue); }
+.offerta-grande h3 { margin: 0.6rem 0 1rem; font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--grafite); }
+.offerta-grande > p:not(.cliente-chi) { max-width: 46ch; font-size: 1.05rem; }
+.offerta-grande .caso-link { margin-top: auto; padding-top: 1.6rem; }
+
+/* 06 — I lavori, e l'apertura del portfolio: l'indice. Quattro righe fra due filetti, il numero, il
+   nome grande e per chi è; al passaggio la riga si accende e la freccia avanza (solo transform). */
+.sw-indice-griglia { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.sw-indice-testo { max-width: 40ch; font-size: 1.1rem; color: var(--argento); }
+.indice-lavori { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--filetto-forte); }
+.indice-lavori li { border-bottom: 1px solid var(--filetto-forte); }
+.indice-lavori a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; grid-template-areas: "n nome freccia" "n chi freccia"; gap: 0.35rem 1rem; align-items: baseline; padding: clamp(1rem, 2.4vh, 1.5rem) 0.2rem; color: var(--grafite); text-decoration: none; }
+.il-n { grid-area: n; font-family: var(--mono); font-size: 0.75rem; color: var(--blu); }
+.il-nome { grid-area: nome; font-size: clamp(1.7rem, 1rem + 2vw, 2.8rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; transition: color var(--dur-base) var(--ease-out); }
+.il-chi { grid-area: chi; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--argento); }
+.indice-lavori .freccia { grid-area: freccia; align-self: center; font-size: 1.4rem; color: var(--blu); transition: transform var(--dur-base) var(--ease-out); }
+.indice-lavori a:hover .il-nome, .indice-lavori a:focus-visible .il-nome { color: var(--blu); }
+.indice-lavori a:hover .freccia { transform: translateX(0.4rem); }
+.indice-lavori a:hover .freccia--giu { transform: translateY(0.3rem); }
+.indice-lavori a:hover .freccia--su { transform: translateY(-0.3rem); }
+
+/* Il portfolio: la galleria. Senza galleria (telefono, tablet, movimento ridotto, niente WebGL) le
+   quattro sale sono schede di carta in fila, ognuna con le sue immagini. Con la galleria (classe viva,
+   da lite.js) la fascia si ferma per tutta la pista, il disegno riempie lo schermo e la scheda della
+   porta aperta sta a destra, come il cartellino accanto a un'opera: entra e esce con opacity e
+   transform. */
+.galleria-fermo { position: relative; max-width: 90rem; margin-inline: auto; padding: 8.5rem var(--margine) clamp(3rem, 6vw, 5rem); }
+.galleria-scena, .galleria-passi, .solo-galleria { display: none; }
+.galleria-testa { max-width: 40rem; }
+.galleria-testa .titolo-pagina { max-width: 13ch; }
+.galleria-intro { max-width: 44ch; margin-top: 1.6rem; font-size: 1.15rem; color: var(--argento); }
+.sale { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); margin-top: clamp(2.5rem, 6vw, 4rem); }
+.sala { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.4rem, 3.5vw, 2.8rem); background: var(--carta); border: 1px solid rgba(43, 45, 49, 0.18); border-radius: 0.6rem; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.7); scroll-margin-top: 6rem; }
+.sala-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin-bottom: 0.5rem; }
+.sala-n { font-variant-numeric: tabular-nums; font-weight: 200; font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; color: var(--blu); }
+.sala-nome { margin: 0 0 1.1rem; font-size: clamp(2.1rem, 1.4rem + 2vw, 3.2rem); font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; color: var(--grafite); }
+.sala-cosa { display: grid; gap: 0.9rem; margin: 0; }
+.sala-cosa dt { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blu); }
+.sala-cosa dd { margin: 0.25rem 0 0; font-size: 0.98rem; line-height: 1.55; }
+.sala-numeri { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.45rem 1.1rem; margin: 1.2rem 0 0; padding: 1rem 0 0; list-style: none; border-top: 1px solid var(--filetto-forte); font-size: 0.88rem; color: var(--argento); }
+.sala-numeri li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+.sala-numeri b { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--grafite); }
+.sala .caso-link-riga { margin-top: 1.1rem; }
+.sala-visivo { display: grid; gap: 0.6rem; margin: 0; }
+.sala-visivo .schermate, .sala-visivo .finestra-browser { height: clamp(14rem, 30vw, 24rem); }
+.sala-visivo figcaption, .catena-didascalia { display: flex; gap: 0.6rem; align-items: center; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--argento); }
+.schermate--foto { border-radius: 0.45rem; background: #1D1F23; }
+.schermate--foto .foto { object-position: center; transform-origin: 50% 50%; }
+
+.galleria.viva .galleria-fermo { position: sticky; top: 0; height: 100vh; height: 100svh; max-width: none; padding: 0; overflow: clip; }
+.galleria.viva .galleria-scena { display: block; position: absolute; inset: 0; }
+.galleria.viva .solo-galleria { display: inline; }
+.galleria.viva .galleria-testa { position: absolute; left: var(--margine); top: clamp(6.5rem, 15vh, 9rem); max-width: min(64rem, 72vw); transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out); }
+.galleria.viva .galleria-testa .titolo-pagina { max-width: none; font-size: clamp(2.4rem, 1rem + 3.2vw, 4.4rem); }
+.galleria.viva .galleria-intro { margin-top: 1.2rem; font-size: 1.05rem; }
+.galleria.viva:not(.in-apertura) .galleria-testa { opacity: 0; transform: translateY(-1.5rem); pointer-events: none; transition-duration: 0.3s, 0.5s; }
+.galleria.viva .sale { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+.galleria.viva .sala { position: absolute; top: 50%; right: var(--margine); display: block; width: min(28.5rem, 33vw); max-height: calc(100svh - 11rem); overflow: auto; margin-top: 1.4rem; padding: clamp(1.3rem, 2vw, 2rem); opacity: 0; visibility: hidden; transform: translate(1.5rem, -50%); transition: opacity 0.45s var(--ease-out), transform 0.7s var(--ease-out), visibility 0s linear 0.7s; pointer-events: auto; }
+.galleria.viva .sala.attiva { opacity: 1; visibility: visible; transform: translate(0, -50%); transition-delay: 0s; }
+.galleria.viva .sala-visivo { display: none; }
+.galleria.viva .sala-nome { margin-bottom: 0.8rem; font-size: clamp(1.8rem, 1rem + 1.5vw, 2.5rem); }
+.galleria.viva .sala-n { font-size: 2rem; }
+.galleria.viva .sala-cosa { gap: 0.7rem; }
+.galleria.viva .sala-cosa dd { font-size: 0.93rem; line-height: 1.5; }
+.galleria.viva .sala-numeri { margin-top: 0.9rem; padding-top: 0.8rem; font-size: 0.84rem; }
+.galleria.viva .sala-numeri b { font-size: 0.98rem; }
+/* Sugli schermi bassi (un portatile a 730 punti) la scheda si stringe, per stare intera. */
+/* Sugli schermi stretti la scheda prende un po' più di spazio, e lo schermo un po' meno (disegni-3d.js). */
+@media (max-width: 80rem) {
+  .galleria.viva .sala { width: min(28.5rem, 40vw); }
+}
+@media (max-height: 50rem) {
+  .galleria.viva .sala { padding: 1.1rem 1.4rem; }
+  .galleria.viva .sala-n { font-size: 1.6rem; }
+  .galleria.viva .sala-nome { margin-bottom: 0.6rem; font-size: 1.9rem; }
+  .galleria.viva .sala-cosa { gap: 0.5rem; }
+  .galleria.viva .sala-cosa dd { font-size: 0.88rem; line-height: 1.45; }
+  .galleria.viva .sala-numeri { gap: 0.3rem 1rem; margin-top: 0.7rem; padding-top: 0.6rem; font-size: 0.8rem; }
+  .galleria.viva .sala .caso-link-riga { margin-top: 0.7rem; }
+}
+/* Il salto: la scena si spegne un attimo, si va alla porta, e si riaccende. */
+.galleria-scena { transition: opacity 0.22s var(--ease-out); }
+.galleria.stacco .galleria-scena { opacity: 0; }
+/* Dopo un salto la scheda aspetta che la porta sia aperta. */
+.galleria.apre .sala.attiva { transition-delay: 1.1s; }
+.galleria.apre .sala:not(.attiva), .galleria.stacco .sala { transition: none; }
+.galleria.stacco .sala { opacity: 0; }
+.galleria.viva .galleria-passi { display: flex; position: absolute; right: var(--margine); bottom: clamp(0.8rem, 2.4vh, 1.6rem); gap: 0.4rem; }
+.galleria-passi button { display: grid; justify-items: start; gap: 0.15rem; min-width: 3rem; min-height: var(--tocco); padding: 0.5rem 0.2rem 0.6rem; background: none; border: 0; text-align: left; font: inherit; color: var(--argento); cursor: pointer; transition: color var(--dur-fast) var(--ease-out); }
+.passo-n { font-family: var(--mono); font-size: 0.68rem; color: var(--blu); }
+.passo-riga { width: 100%; height: 1px; margin-top: 0.4rem; background: var(--filetto-forte); overflow: hidden; }
+.passo-riga > span { display: block; height: 100%; background: var(--blu); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.galleria-passi button:hover .passo-n, .galleria-passi button[aria-current="true"] .passo-n { color: var(--grafite); }
+.elenco-lavori .indice-lavori { margin-top: 0.4rem; }
+
+/* Cyberse: le schermate in una finestra del browser, che passano come un video (data-foto). */
+.finestra-browser { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; overflow: hidden; background: #FFFFFF; border: 1px solid rgba(43, 45, 49, 0.25); border-radius: 0.5rem; box-shadow: 0 24px 50px -32px rgba(60, 48, 28, 0.6); }
+.finestra-barra { display: flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.7rem; background: var(--carta-scura); border-bottom: 1px solid var(--filetto); font-family: var(--mono); font-size: 0.64rem; color: var(--argento); }
+.finestra-barra i { width: 0.55rem; height: 0.55rem; border: 1px solid var(--filetto-forte); border-radius: 50%; }
+.finestra-barra span { margin-left: 0.6rem; }
+.schermate { position: relative; overflow: hidden; background: #F6F7F9; }
+.schermate .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: 0; transform-origin: 0 0; transition: opacity 1.2s var(--ease-io); }
+.schermate .foto.attiva { opacity: 1; }
+.anim .schermate .foto:is(.attiva, .uscente) { animation: schermata 7.5s cubic-bezier(0.33, 0, 0.4, 1) both; }
+@keyframes schermata { from { transform: scale(1.06); } to { transform: none; } }
+.schermate .video-testa { top: auto; bottom: 0.7rem; left: 0.8rem; }
+.schermate .video-barre > span { background: rgba(43, 45, 49, 0.18); }
+.schermate .video-barre > span > span { background: var(--blu); }
+
+/* frGest: il giro dei documenti, dal preventivo all'incasso. Si disegna entrando (lite.js dà
+   pathLength ai tratti), poi i documenti si accendono uno alla volta, in giro: solo opacity. */
+.sala-visivo--catena { align-content: center; }
+.catena { width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--grafite); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.catena text { fill: var(--argento); stroke: none; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-anchor: middle; }
+.catena .catena-nota { fill: var(--blu); font-size: 12px; letter-spacing: 0.02em; text-transform: none; }
+.catena .catena-blu { stroke: var(--blu); }
+.catena .catena-orbita { stroke: var(--blu-tenue); stroke-dasharray: 4 6; }
+.catena .catena-luce { fill: #D9E2EE; stroke: none; opacity: 0; }
+.anim .catena .c-t { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease-io); transition-delay: calc(var(--d, 0) * 160ms); }
+.anim .catena.visto .c-t { stroke-dashoffset: 0; }
+.anim .catena.visto .catena-luce { animation: documento 5s var(--ease-io) infinite; animation-delay: calc(1.8s + var(--d, 0) * 1s); }
+@keyframes documento { 0%, 30%, 100% { opacity: 0; } 8%, 18% { opacity: 1; } }
+
+/* 02 — Il metodo: le due frasi d'ingresso, poi le tappe una alla volta (la stessa fascia dei clienti
+   della home, data-casi): il numero grande, la tappa, e il timbro che cade quando la tappa arriva. */
+.metodo-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2rem); }
+.metodo-lead { font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--grafite); }
+.tappa-grande { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+/* Geist e non Geist Mono: a questa misura lo zero barrato del mono fa leggere «Ø1». */
+.tappa-grande-n { font-family: var(--sans); font-variant-numeric: tabular-nums; font-weight: 200; font-size: clamp(7rem, 3rem + 13vw, 17rem); line-height: 0.82; letter-spacing: -0.07em; color: var(--blu); }
+.tappa-grande-testo { max-width: 36rem; }
+.tappa-grande-testo h3 { margin-bottom: 1.2rem; font-size: clamp(1.9rem, 1.2rem + 2vw, 3.1rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02; color: var(--grafite); }
+.tappa-grande-testo p { max-width: 46ch; font-size: 1.12rem; }
+.tappa-grande .tappa-timbro { position: static; display: inline-block; margin-top: 1.8rem; transform-origin: left center; }
+.anim .grande-caso.entra .tappa-grande-n, .anim .grande-caso.entra .tappa-grande-testo > :not(.tappa-timbro) { animation: sale 0.8s var(--ease-out) both; animation-delay: calc(var(--k, 0) * 70ms); }
+.anim .grande-caso.entra .tappa-timbro { animation: timbro 0.55s var(--ease-timbro) 0.6s both; }
+@keyframes timbro { from { opacity: 0; transform: rotate(-6deg) scale(1.9); } to { opacity: 0.9; transform: rotate(-6deg); } }
+
+/* 03 — Le regole: un foglio chiaro, senza riquadri. Il numero grande e la regola accanto. */
+.regole { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--filetto-forte); }
+.regola { display: grid; grid-template-columns: 7rem minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: baseline; padding-block: clamp(1.3rem, 2.5vw, 2rem); border-bottom: 1px solid var(--filetto); }
+.regola-n { font-family: var(--sans); font-variant-numeric: tabular-nums; font-weight: 300; font-size: clamp(2.4rem, 1.6rem + 2vw, 3.6rem); letter-spacing: -0.05em; line-height: 1; color: var(--blu); transition: transform var(--dur-slow) var(--ease-out); }
+.regola:hover .regola-n { transform: translateX(6px); }
+.regola h3 { font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: var(--grafite); }
+.regola p { max-width: 52ch; }
+
+/* 04 — Il confronto: la tabella del prima e dopo, più larga. */
+.cambi--largo .cambi-riga { grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem; padding-block: 1.15rem; }
+.cambi--largo .cambi-prima, .cambi--largo .cambi-dopo { font-size: 1.08rem; }
+
+/* 05 — Un esempio, misurato: l'introduzione su carta, poi le foto di Gamma come un video a tutta
+   larghezza, coi numeri del collaudo sopra, a destra, sul velo scuro. */
+.sw-prova-testo { max-width: 52ch; font-size: 1.1rem; }
+.esempio-fascia { position: relative; height: min(78vh, 46rem); margin-top: clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
+.esempio-fascia .grande-video { position: absolute; inset: 0; height: auto; }
+.esempio-fascia .grande-video::after { background: linear-gradient(90deg, rgba(24, 26, 30, 0.08) 0%, rgba(24, 26, 30, 0.22) 40%, rgba(24, 26, 30, 0.8) 62%, rgba(24, 26, 30, 0.9) 100%); }
+.esempio-fascia .video-testa { top: 1.4rem; left: max(var(--margine), calc((100% - 80rem) / 2 + var(--margine))); }
+.esempio-numeri { position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-end; height: 100%; }
+.cliente-numeri--tre { grid-column: auto; grid-template-columns: minmax(0, 1fr); width: min(28rem, 100%); }
+.cliente-numeri--tre > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: 1.1rem 0; background: transparent; border: 0; border-top: 1px solid var(--filetto-forte); border-radius: 0; }
+.cliente-numeri--tre dd { margin: 0; }
+
+/* --- Il piede: la consulenza, poi l'ufficio in prospetto ------------------------------------- */
+
+/* Al buio (classe notte, proposta 2 del 2026-11-29): la chiusura è un momento forte, e l'ufficio è
+   disegnato in linee chiare, come una cianografia. */
+.piede { overflow: hidden; padding-bottom: 2rem; border-top: 1px solid var(--filetto); }
+/* L'ufficio: a tutta larghezza; sul telefono si vede la parte centrale (slice), la scrivania. */
+.piede-ufficio { margin: 0; }
+.ufficio { display: block; width: 100%; max-width: 110rem; height: auto; aspect-ratio: 1600 / 380; margin-inline: auto; fill: none; stroke: var(--grafite); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ufficio pattern line { stroke: var(--grafite); stroke-width: 1; }
+.ufficio .u-blu { stroke: var(--blu); }
+.ufficio .u-ombra { fill: url(#u-tratteggio); stroke: none; opacity: 0.5; }
+.ufficio .u-luce { stroke: var(--blu-tenue); stroke-dasharray: 3 6; }
+.ufficio .u-led, .ufficio .u-cursore { fill: var(--blu); stroke: none; }
+.piede-ufficio figcaption { display: flex; gap: 0.6rem; align-items: center; padding: 0.7rem var(--margine) 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--argento); }
+
+/* Si disegna: i tratti come le costruzioni, gruppo dopo gruppo da sinistra; ombre, luce, led e
+   cursore compaiono sfumando alla fine. */
+.anim .ufficio .u-t { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-io); transition-delay: calc(var(--i, 0) * 110ms); }
+.anim .piede-ufficio.visto .ufficio .u-t { stroke-dashoffset: 0; }
+.anim .piede-ufficio.vivo .ufficio .u-t { stroke-dasharray: none; }
+.ufficio :is(.u-ombra, .u-luce, .u-led, .u-cursore) { transition: opacity 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms + 1000ms); }
+.anim .piede-ufficio:not(.visto) .ufficio :is(.u-ombra, .u-luce, .u-led, .u-cursore) { opacity: 0; }
+
+/* Poi vive, solo in vista (classe vivo, da lite.js): il codice si scrive, il cursore lampeggia, i led
+   lampeggiano, il caffè fuma, la lancetta gira, la stampante fa uscire un foglio, la pianta ondeggia. */
+.u-codice line:nth-child(2) { --k: 1; } .u-codice line:nth-child(3) { --k: 2; } .u-codice line:nth-child(4) { --k: 3; } .u-codice line:nth-child(5) { --k: 4; } .u-codice line:nth-child(6) { --k: 5; }
+.ufficio .u-foglio { opacity: 0; }
+.ufficio .u-vapore { opacity: 0.7; }
+.anim .piede-ufficio.vivo .u-codice line { transform-box: fill-box; transform-origin: left center; animation: scrive 7s var(--ease-out) infinite; animation-delay: calc(var(--k, 0) * 0.4s); }
+.anim .piede-ufficio.vivo .u-cursore { animation: lampeggia 1.1s steps(2, jump-none) infinite; }
+.anim .piede-ufficio.vivo .u-led { animation: led 1.7s steps(1) infinite; }
+.anim .piede-ufficio.vivo .u-led--2 { animation-duration: 2.3s; }
+.anim .piede-ufficio.vivo .u-led--3 { animation-duration: 1.2s; animation-delay: 0.4s; }
+.anim .piede-ufficio.vivo .u-led--4 { animation-duration: 2.9s; }
+.anim .piede-ufficio.vivo .u-vapore { animation: vapore 3.4s var(--ease-out) infinite; }
+.anim .piede-ufficio.vivo .u-vapore--2 { animation-delay: 1.7s; }
+.anim .piede-ufficio.vivo .u-lancetta { transform-origin: 735px 96px; animation: gira 60s linear infinite; }
+.anim .piede-ufficio.vivo .u-foglio { animation: stampa 8s var(--ease-io) infinite; animation-delay: 1s; }
+.anim .piede-ufficio.vivo .u-foglie { transform-origin: 148px 279px; animation: ondeggia 5s var(--ease-io) infinite alternate; }
+@keyframes scrive { 0%, 6% { transform: scaleX(0); } 26%, 92% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes lampeggia { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes led { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes vapore { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-16px); } }
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes stampa { 0%, 55% { opacity: 0; transform: none; } 62% { opacity: 1; } 88% { opacity: 1; transform: translate(-26px, 5px); } 100% { opacity: 0; transform: translate(-40px, 8px); } }
+@keyframes ondeggia { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+.piede-righe p { margin-top: 1.2rem; font-size: 0.8rem; color: var(--argento); }
+.piede-righe .piede-marchi { font-size: 0.68rem; line-height: 1.5; }
+
+/* --- Il sipario d'apertura (proposta 4 del 2026-11-29) ----------------------------------------- */
+/* Una volta per visita (sipario.js): sulla carta il marchio si traccia a penna, compare il motto,
+   poi la carta si alza come un sipario (solo transform) e sotto il titolo sale. In tutto 2,3 secondi,
+   e la pagina si può già scorrere. */
+.sipario { display: none; }
+.sipario-su .sipario { position: fixed; z-index: 100; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; background: var(--carta); pointer-events: none; animation: sipario-alza 1s var(--ease-io) 1.3s forwards; }
+.sipario-marchio { width: min(22rem, 72vw); height: auto; overflow: visible; }
+.sipario-marchio rect, .sipario-marchio line { fill: none; stroke: var(--grafite); stroke-width: 1; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: traccia 0.8s var(--ease-io) forwards; }
+.sipario-marchio line:nth-of-type(1) { animation-delay: 0.3s; }
+.sipario-marchio line:nth-of-type(2) { animation-delay: 0.45s; }
+.sipario-marchio text { opacity: 0; animation: compare 0.5s var(--ease-out) 0.65s forwards; }
+.sipario-motto { font-weight: 300; font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem); letter-spacing: -0.01em; color: var(--blu); opacity: 0; animation: compare 0.6s var(--ease-out) 0.85s forwards; }
+@keyframes compare { to { opacity: 1; } }
+@keyframes sipario-alza { to { transform: translateY(-100%); } }
+/* Sotto il sipario: il titolo e i bottoni salgono quando la carta si alza, e le costruzioni si
+   tracciano dopo. */
+.sipario-su .eroe-testo > *, .sipario-su .apertura-sw-testo > *, .sipario-su .galleria-testa > * { animation: sale 1s var(--ease-out) both; animation-delay: calc(1.6s + var(--n, 0) * 100ms); }
+.sipario-su .eroe-testo > :nth-child(2), .sipario-su .apertura-sw-testo > :nth-child(2), .sipario-su .galleria-testa > :nth-child(2) { --n: 1; }
+.sipario-su .eroe-testo > :nth-child(3), .sipario-su .apertura-sw-testo > :nth-child(3), .sipario-su .galleria-testa > :nth-child(3) { --n: 2; }
+.sipario-su .apertura-sw-testo > :nth-child(4) { --n: 3; }
+.sipario-su .apertura-sw-testo > :nth-child(5) { --n: 4; }
+.sipario-su .costruzioni .c { animation-delay: calc(var(--i) * 140ms + 1.6s); }
+
+/* --- Schermi medi e piccoli ------------------------------------------------------------ */
+
+@media (max-width: 64rem) {
+  .eroe { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; }
+  .eroe-testo { padding-block: 2.5rem 0.5rem; }
+  .eroe-disegno { grid-column: 1; min-height: 24rem; padding-top: 0.5rem; }
+  .numeri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numero:nth-child(even) { margin-top: 2rem; }
+  .chi-storia { grid-template-columns: minmax(0, 1fr); }
+  .timbri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Le aree in una colonna: il testo si scioglie nella griglia (contents) così il disegno sta fra
+     l'introduzione e le voci, invece che in cima o in fondo. */
+  .servizio-griglia, .servizio--sistemi .servizio-griglia, .servizio--software .servizio-griglia { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 0; }
+  .servizio-griglia > .servizio-testo { display: contents; }
+  .servizio-griglia > .servizio-testo > * { order: 4; }
+  .servizio-griglia > .servizio-testo > .sigla, .servizio-griglia > .servizio-testo > .titolo-sezione, .servizio-griglia > .servizio-testo > .servizio-intro { order: 1; }
+  .servizio-griglia > .servizio-disegno { grid-area: auto; order: 2; position: relative; top: auto; height: 22rem; margin-bottom: 2rem; }
+  .apertura-sw { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 8.5rem; }
+  .apertura-sw-disegno { height: 22rem; }
+  .sw-indice-griglia { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .metodo-intro { grid-template-columns: minmax(0, 1fr); }
+  .tappa-grande { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .sala { grid-template-columns: minmax(0, 1fr); }
+  .regola { grid-template-columns: 5rem minmax(0, 1fr); }
+  .regola p { grid-column: 2; }
+  .metodo-griglia { grid-template-columns: minmax(0, 1fr); }
+  .grande-caso { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .metodo-testa { position: static; }
+  .cliente-numeri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recapiti { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
+}
+
+/* Il menu col bottone: sotto i 1152 punti le sette voci, con «Galleria dei progetti», non stanno
+   più in una riga (2026-11-29). */
+@media (max-width: 72rem) {
+  .menu-apri { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 0.8rem; margin-left: auto; background: none; border: 1px solid var(--filetto); border-radius: var(--raggio); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grafite); cursor: pointer; }
+  .menu { position: absolute; top: calc(100% + 0.4rem); left: 0; right: 0; flex-direction: column; padding: 0.4rem; background: var(--carta-chiara); border: 1px solid var(--filetto); border-radius: 0.5rem; box-shadow: 0 14px 34px -20px rgba(60, 48, 28, 0.45); }
+  .js .menu:not(.aperto) { display: none; }
+  .pagina-notte .menu { background: #2B2D31; }
+  .menu a { min-height: var(--tocco); }
+  .menu-segno { display: none; }
+}
+
+@media (max-width: 56rem) {
+  .testata { width: calc(100% - 1.5rem); }
+}
+
+@media (max-width: 48rem) {
+  .fascia { gap: 1rem; margin-top: 4.4rem; }
+  .fascia a[href^="tel:"], .fascia-destra { display: none; }
+  .fascia-msp { margin-left: auto; }
+  .eroe-disegno { min-height: 20rem; }
+  .voci3d { display: none; }
+  .eroe-azioni .bottone { flex: 1 1 auto; }
+  .numero { min-height: 11.5rem; gap: 1.5rem; padding: 1.2rem 1rem 1rem; }
+  .numero-n { font-size: clamp(1.8rem, 0.9rem + 4vw, 2.4rem); }
+  .linea-tempo { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.6rem; }
+  .linea-tempo::before { display: none; }
+  .loghi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logo-cella { min-height: 8rem; padding: 1rem; }
+  .logo-ms { height: 2.6rem; }
+  .logo-adobe { height: 3.2rem; }
+  .logo-cella--doppia img { height: 1.7rem; }
+  .logo-cella--testo strong { font-size: 1.05rem; }
+  .timbri { grid-template-columns: minmax(0, 1fr); }
+  .timbro { min-height: 0; grid-template-columns: 4rem minmax(0, 1fr); grid-template-rows: none; align-items: center; padding-right: 6.5rem; }
+  .servizio-griglia > .servizio-disegno { height: 17rem; }
+  .apertura-sw-disegno { height: 17rem; }
+  .sala-visivo .schermate, .sala-visivo .finestra-browser { height: 13rem; }
+  .galleria-fermo { padding-top: 7.5rem; }
+  .catena text, .catena .catena-nota { font-size: 19px; letter-spacing: 0; }
+  .offerte-grandi { grid-template-columns: minmax(0, 1fr); }
+  .regola { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .regola p { grid-column: auto; }
+  .esempio-fascia { height: auto; }
+  .esempio-fascia .grande-video { position: relative; height: 16rem; }
+  .esempio-numeri { height: auto; padding-block: 1.5rem 0.5rem; }
+  .cliente-numeri--tre > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .cambi--largo .cambi-riga { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .servizio-scheda > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .ufficio { height: 12rem; aspect-ratio: auto; stroke-width: 2.6; }
+  .guilloche { top: auto; bottom: -18rem; right: -50vw; width: 125vw; transform: none; opacity: 0.6; }
+  .tappa { row-gap: 0.7rem; }
+  .tappa > div { padding-right: 0; }
+  .tappa-timbro { position: static; display: inline-block; grid-column: 2; justify-self: start; transform-origin: left center; }
+  /* Il prima e il dopo uno sotto l'altro; le intestazioni restano per chi legge con la sintesi vocale. */
+  .cambi-testa { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cambi-riga { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .cambi-dopo > span::before { content: "→ "; content: "→ " / ""; }
+  .cliente-numeri > div { padding: 1rem 0.9rem 0.9rem; }
+  .cliente-numeri dt { font-size: 1.45rem; }
+  .invito .bottone { flex: 1 1 auto; }
+  .grande-video { height: 15rem; }
+  .recapiti { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

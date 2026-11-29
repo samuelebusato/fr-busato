@@ -1,8 +1,10 @@
-I tre caratteri del sito (Sora, Instrument Sans, JetBrains Mono) sono rilasciati sotto la SIL Open Font License 1.1.
+I caratteri del sito (Sora, Instrument Sans, JetBrains Mono, Geist, Geist Mono) sono rilasciati sotto la SIL Open Font License 1.1.
+Geist e Geist Mono (variabili) vengono dal progetto portfolio-3d, che li ha copiati dal pacchetto ufficiale (2026-11-28).
 
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 Copyright 2020 The Sora Project Authors (https://github.com/SorkinType/Sora)
 Copyright 2023 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+Copyright (c) 2023 Vercel, in collaboration with basement.studio (Geist, Geist Mono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

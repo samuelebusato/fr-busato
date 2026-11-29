@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>F.R. di Busato Fausto — Software su misura e consulenza informatica · Novellara (RE)</title>
-  <meta name="description" content="F.R. di Busato Fausto: sviluppo software su misura, reti sicure, consulenza informatica e privacy (GDPR e NIS2), assistenza e formazione per le aziende dal 2000. Novellara (RE).">
+  <title>F.R. di Busato Fausto — L'informatica al tuo servizio · Novellara (RE)</title>
+  <meta name="description" content="F.R. di Busato Fausto, dal 2000 a Novellara (RE): sistemi, sicurezza e software su misura per le aziende, coi partner dei produttori e le certificazioni degli enti.">
+  <!-- PROTOTIPO «lite» del nuovo sito (ramo nuovo-sito-lite, 2026-11-29): non indicizzare finché non è approvato.
+       Lo stile, i colori e i caratteri del taccuino (prototipo 3, ramo nuovo-sito); qui il 3D è solo in
+       quattro disegni piccoli, e la pagina vive di animazioni. Il perché in REVISIONI.md. -->
+  <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://www.fr-busato.it/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="F.R. di Busato Fausto">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="F.R. di Busato Fausto — L'informatica al tuo servizio">
-  <meta property="og:description" content="Sviluppo software su misura, reti sicure, consulenza informatica e privacy (GDPR e NIS2), assistenza e formazione per le aziende dal 2000. Novellara (RE).">
+  <meta property="og:description" content="Sistemi, sicurezza e software su misura per le aziende, dal 2000. Novellara (RE).">
   <meta property="og:url" content="https://www.fr-busato.it/">
   <meta property="og:image" content="https://www.fr-busato.it/assets/img/og-card.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="F.R. di Busato Fausto — l'informatica al tuo servizio">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="F.R. di Busato Fausto — L'informatica al tuo servizio">
-  <meta name="twitter:description" content="Sviluppo software su misura, reti sicure, consulenza informatica e privacy (GDPR e NIS2), assistenza e formazione per le aziende dal 2000.">
-  <meta name="twitter:image" content="https://www.fr-busato.it/assets/img/og-card.jpg">
+  <meta name="theme-color" content="#F1EADC">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <!-- SEO: dati strutturati Schema.org — collegano l'azienda al territorio
-       (ricerca locale RE/MO) e ai suoi due marchi. Nessun impatto visivo.
-       Cyberse non ha ancora un sito: la voce "url" si aggiunge quando ci sarà. -->
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/lite.css?v=20261129ze">
+  <!-- Il sipario: va deciso prima del primo disegno, quindi senza defer (è minuscolo). -->
+  <script src="assets/js/sipario.js?v=20261129ze"></script>
+  <script src="assets/js/lite.js?v=20261129ze" defer></script>
+  <script type="module" src="assets/js/disegni-3d.js?v=20261129ze"></script>
+  <!-- SEO: i dati strutturati di prima, invariati (la scheda Google e il territorio). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,589 +41,584 @@
     "vatID": "IT01878620358",
     "foundingDate": "2000",
     "hasMap": "https://maps.google.com/maps?cid=2408211525822770398",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Via Marzabotto",
-      "addressLocality": "Novellara",
-      "addressRegion": "RE",
-      "postalCode": "42017",
-      "addressCountry": "IT"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 44.8456,
-      "longitude": 10.7312
-    },
+    "address": { "@type": "PostalAddress", "streetAddress": "Via Marzabotto", "addressLocality": "Novellara", "addressRegion": "RE", "postalCode": "42017", "addressCountry": "IT" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 44.8456, "longitude": 10.7312 },
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Provincia di Reggio Emilia" },
       { "@type": "AdministrativeArea", "name": "Provincia di Modena" }
     ],
     "knowsAbout": ["Sviluppo software su misura", "Reti aziendali e sicurezza informatica", "GDPR", "NIS2", "Assistenza informatica"],
-    "brand": [
-      {
-        "@type": "Brand",
-        "name": "HeleoX",
-        "url": "https://www.heleox.it/"
-      },
-      {
-        "@type": "Brand",
-        "name": "Cyberse"
-      }
-    ]
+    "brand": [ { "@type": "Brand", "name": "HeleoX", "url": "https://www.heleox.it/" }, { "@type": "Brand", "name": "Cyberse" } ]
   }
   </script>
 </head>
 <body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <!-- Il sipario d'apertura (proposta 4 del 2026-11-29): una volta per visita, il marchio si traccia a
+       penna e la carta si alza sulla pagina. Lo accende sipario.js, solo se il movimento ridotto è
+       spento; senza JavaScript non c'è. -->
+  <div class="sipario" aria-hidden="true">
+    <svg class="sipario-marchio" viewBox="0 0 212 44">
+      <rect x="0.5" y="0.5" width="211" height="43" pathLength="1"/>
+      <line x1="70" y1="0.5" x2="70" y2="43.5" pathLength="1"/>
+      <line x1="70" y1="22" x2="211.5" y2="22" pathLength="1"/>
+      <text x="35" y="31" text-anchor="middle" class="m-sigla">F.R.</text>
+      <text x="80" y="15.5" class="m-dato">di Busato Fausto</text>
+      <text x="80" y="36.5" class="m-dato">dal 2000 · Novellara</text>
+    </svg>
+    <p class="sipario-motto">l'informatica al tuo servizio</p>
+  </div>
+  <!-- Quanto si è letto della pagina: una riga blu in cima. lite.js la allunga. -->
+  <div class="avanzamento" aria-hidden="true"><span></span></div>
 
-  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-
-  <div class="progresso" id="progresso" aria-hidden="true"></div>
-  <div class="sfondo" aria-hidden="true"></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="orb orb-a" aria-hidden="true"></div>
-  <div class="orb orb-b" aria-hidden="true"></div>
-
-  <header class="header">
-    <nav class="nav container" aria-label="Navigazione principale">
-      <a class="marchio" href="index.html">
-        <span class="marchio-logo">F.R.</span>
-        <span class="marchio-testo">
-          <strong>F.R. di Busato Fausto</strong>
-          <span>l'informatica al tuo servizio</span>
-        </span>
+  <!-- La testata: una pillola ferma in alto, come un'etichetta sul taccuino. Il segno blu sotto
+       la voce scivola sulla sezione in cui si è (lite.js). Sul telefono le voci stanno in un menu. -->
+  <header class="testata">
+    <div class="pillola">
+      <a class="marchio" href="#inizio" aria-label="F.R. di Busato Fausto, torna all'inizio">
+        <!-- Proposta A del marchio, «Cartiglio»: ancora da scegliere con Fausto. -->
+        <svg class="marchio-a" viewBox="0 0 212 44" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="211" height="43" class="m-cornice"/>
+          <line x1="70" y1="0.5" x2="70" y2="43.5" class="m-filetto"/>
+          <line x1="70" y1="22" x2="211.5" y2="22" class="m-filetto"/>
+          <text x="35" y="31" text-anchor="middle" class="m-sigla">F.R.</text>
+          <text x="80" y="15.5" class="m-dato">di Busato Fausto</text>
+          <text x="80" y="36.5" class="m-dato">dal 2000 · Novellara</text>
+        </svg>
       </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="menu">
-        <li><a href="#azienda">L'Azienda</a></li>
-        <li><a href="#servizi">Servizi</a></li>
-        <li class="nav-gruppo">
-          <a href="#prodotti">Prodotti</a>
-          <ul class="nav-sotto">
-            <li><a href="cyberse.html">Cyberse</a></li>
-            <li><a href="frgest.html">frGest</a></li>
-          </ul>
-        </li>
-        <li><a href="#certificazioni">Certificazioni</a></li>
-        <li><a href="sviluppo-software.html">Sviluppo Software</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="#recensioni">Recensioni</a></li>
-        <li><a class="nav-cta" href="#contatti">Contatti</a></li>
-        <li class="nav-voce-portale"><a class="nav-cta nav-portale" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a></li>
-      </ul>
-    </nav>
+      <button class="menu-apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Principale">
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#partner">Partner</a>
+        <a href="#sistemi">Sistemi</a>
+        <a href="#sicurezza">Sicurezza</a>
+        <a href="#software">Software house</a>
+        <a href="galleria-progetti.html">Galleria dei progetti</a>
+        <a href="#clienti">Clienti</a>
+        <span class="menu-segno" aria-hidden="true"></span>
+      </nav>
+      <a class="bottone bottone--piccolo" href="#contatti" data-magnete>Consulenza</a>
+    </div>
   </header>
 
   <main id="contenuto">
 
-    <!-- ================= HERO ================= -->
-    <section class="hero container">
-      <div>
-        <p class="eyebrow entra">Dal 2000 · Novellara (RE)</p>
-        <h1 class="entra" data-passo="1"><span class="tw-word-h1" id="tw-title-word" aria-hidden="true">L'informatica</span><span class="tw-caret-h1" aria-hidden="true"></span><span class="sr-only">L'informatica</span><br>al <span class="gradiente">tuo servizio</span>.</h1>
-        <p class="hero-lead entra" data-passo="2">
-          Sviluppo software su misura, reti sicure e consulenza informatica e privacy
-          per la tua azienda. Oltre venticinque anni di esperienza al fianco delle imprese,
-          con soluzioni concrete e un supporto sempre raggiungibile.
-        </p>
-        <div class="hero-azioni entra" data-passo="3">
-          <a class="btn btn-pieno" href="#servizi">Scopri i servizi</a>
-          <a class="btn btn-vuoto" href="sviluppo-software.html">Sviluppo software →</a>
-        </div>
-        <p class="hero-nota entra" data-passo="4">
-          <span><b>25+</b> anni di attività</span>
-          <span><b>Software</b> su misura</span>
-          <span><b>Reti sicure</b> &amp; privacy</span>
-        </p>
+    <!-- L'apertura: il nome e lo slogan, e accanto il disegno vivo del portatile. Nessuna entrata
+         qui: ciò che si vede al caricamento c'è già; si muovono solo il disegno e le costruzioni. -->
+    <section class="eroe" id="inizio" aria-labelledby="titolo">
+      <svg class="costruzioni" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle class="c" style="--i:0" pathLength="1" cx="1120" cy="520" r="380"/>
+        <rect class="c" style="--i:1" pathLength="1" x="740" y="140" width="760" height="760"/>
+        <line class="c c-tratto" style="--i:2" pathLength="1" x1="0" y1="520" x2="1600" y2="520"/>
+        <line class="c c-tratto" style="--i:3" pathLength="1" x1="1120" y1="20" x2="1120" y2="1000"/>
+        <circle class="c" style="--i:4" pathLength="1" cx="1120" cy="520" r="250"/>
+        <path class="c" style="--i:5" pathLength="1" d="M120 860 A210 210 0 0 1 330 650"/>
+        <path class="c c-blu" style="--i:6" pathLength="1" d="M1560 160 A120 120 0 0 0 1440 40"/>
+        <circle class="c c-blu" style="--i:7" pathLength="1" cx="1120" cy="520" r="6"/>
+        <text x="1250" y="168">F.R. · taccuino di progetto</text>
+        <text x="130" y="835">studio delle proporzioni, 2026</text>
+      </svg>
+
+      <div class="fascia">
+        <a class="stato" href="https://logins.livecare.net/liveletexecustomunified/DDG7D1416OT0S9K1" target="_blank" rel="noopener noreferrer"><span class="stato-led" aria-hidden="true"></span>Assistenza remota</a>
+        <a href="tel:+393291586865">329 158 6865</a>
+        <a class="fascia-destra" href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a>
+        <a class="fascia-msp" href="https://msp.fr-busato.it/accesso">Accedi a MSP →</a>
       </div>
 
-      <div class="terminale entra" data-passo="5" id="terminale" aria-hidden="true">
-        <div class="terminale-barra">
-          <i></i><i></i><i></i>
-          <em>fr-busato — console</em>
+      <div class="eroe-testo">
+        <p class="sigla"><span class="croce" aria-hidden="true"></span>Novellara (RE) · dal 2000</p>
+        <h1 id="titolo"><span class="titolo-marchio">FR-BUSATO</span><span class="titolo-slogan">l'informatica al tuo servizio</span></h1>
+        <div class="eroe-azioni">
+          <a class="bottone" href="#contatti" data-magnete>Richiedi una consulenza <span class="freccia" aria-hidden="true">→</span></a>
+          <a class="bottone bottone--vuoto" href="#sistemi">Che cosa facciamo <span class="freccia freccia--giu" aria-hidden="true">↓</span></a>
         </div>
-        <div class="terminale-corpo" id="term-body"></div>
       </div>
+
+      <figure class="eroe-disegno">
+        <!-- Il disegno vivo: un portatile a tratteggio di grafite (disegni-3d.js), che si disegna da sé e
+             si separa nei suoi pezzi, come un disegno di montaggio: da sé ogni tanto, al passaggio del
+             puntatore e scorrendo (Samuele, 2026-11-29: «invece di una casa potrebbe esserci un computer
+             portatile che si separa nelle varie componenti»). Dentro, il disegno fermo per chi non ha
+             WebGL: si nasconde quando il disegno vivo parte. -->
+        <div class="disegno3d disegno3d--portatile" data-disegno="portatile" data-carta="#F1EADC">
+          <svg class="riserva" viewBox="0 0 400 460" aria-hidden="true">
+            <rect x="80" y="30" width="240" height="150" rx="6"/>
+            <rect x="92" y="42" width="216" height="126"/>
+            <line class="r-blu" x1="108" y1="70" x2="200" y2="70"/><line x1="120" y1="88" x2="250" y2="88"/>
+            <line x1="120" y1="106" x2="210" y2="106"/><line class="r-blu" x1="132" y1="124" x2="240" y2="124"/>
+            <path d="M60 230 H340 L320 256 H80 Z"/>
+            <rect x="90" y="292" width="220" height="8"/><rect class="r-blu" x="150" y="282" width="24" height="10"/>
+            <circle cx="118" cy="286" r="9"/><rect x="230" y="286" width="50" height="6"/>
+            <rect x="130" y="336" width="140" height="14"/>
+            <path d="M50 386 V406 H350 V386"/>
+            <line class="r-asse" x1="80" y1="256" x2="80" y2="386"/><line class="r-asse" x1="320" y1="256" x2="320" y2="386"/>
+          </svg>
+        </div>
+        <figcaption><span class="croce" aria-hidden="true"></span>fig. 1 — il portatile, in vista esplosa: lo schermo, la tastiera, la scheda madre, la batteria, la scocca</figcaption>
+      </figure>
+
+      <!-- Il nastro dei servizi: scorre piano, si ferma sotto il puntatore. -->
+      <div class="nastro" role="region" aria-label="I servizi in breve">
+        <div class="nastro-traccia">
+          <ul>
+            <li>Postazioni e licenze</li><li>Server e virtualizzazione</li><li>La rete e il Wi-Fi</li>
+            <li>Backup e protezione dei dati</li><li>Firewall</li><li>Privacy, GDPR e NIS2</li>
+            <li>Il monitoraggio dei siti</li><li>Il gestionale frGest</li><li>Software su misura</li>
+            <li>Assistenza remota</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Postazioni e licenze</li><li>Server e virtualizzazione</li><li>La rete e il Wi-Fi</li>
+            <li>Backup e protezione dei dati</li><li>Firewall</li><li>Privacy, GDPR e NIS2</li>
+            <li>Il monitoraggio dei siti</li><li>Il gestionale frGest</li><li>Software su misura</li>
+            <li>Assistenza remota</li>
+          </ul>
+        </div>
+      </div>
+
     </section>
 
-    <!-- ================= PARTNER STRISCIA =================
-         Regole dei produttori: Second Brain, 01 Tecnica/marchi-dei-partner-punto-di-ingresso.
-         - Logo solo dove è concesso, dal file ufficiale e senza modifiche, filtri, forme
-           attorno o animazioni: Microsoft (senza licenza solo accanto al logo di un altro
-           fornitore con un rapporto simile, qui Acronis) e Acronis.
-         - Acronis: un badge per ciascuna delle due posizioni di F.R., Authorized Service
-           Provider (dal 2026-10-30; prima Registered) e Authorized Reseller, dal Partner
-           Portal, ridotti in proporzione dai file
-           @4x. Contengono il simbolo Acronis, la «A» a doppia barra, e reggono la condizione di
-           Microsoft. Livello cambiato → badge nuovo.
-         - Dell, WatchGuard (fino al livello Silver) e Lenovo: solo il nome, in testo, finché
-           non c'è il logo del livello scaricato dal loro portale partner.
-         - Adobe: il badge del livello, «Registered Reseller», dal portale Partner Connection,
-           ridotto in proporzione e mai ritagliato. Guida del marchio per i partner (22/06/2026):
-           ogni uso si fa approvare prima da brand@adobe.com; altezza minima del riquadro 54px
-           (il PNG ha attorno l'ombra trasparente: a 68px il riquadro ne fa circa 57); spazio
-           libero pari a metà dell'altezza; da solo, secondario al marchio di F.R.
-         - Niente link ai siti dei produttori: Dell vieta i marchi come link senza approvazione.
-         - Accanto a ciascuno, il rapporto vero col suo nome. -->
-    <div class="partner-striscia" id="partner">
-      <div class="container">
-        <p class="partner-titolo">Rivenditori e partner di canale</p>
-        <ul class="partner-elenco" aria-label="Rivenditori e partner di canale">
-          <li class="partner">
-            <img class="partner-logo" src="assets/img/partner/microsoft-logo.png" alt="Microsoft" width="2008" height="900" decoding="async">
-            <span class="partner-rapporto">Rivenditore</span>
-          </li>
-          <li class="partner">
-            <img class="partner-badge partner-badge-adobe" src="assets/img/partner/adobe-registered-reseller.png" alt="Adobe Registered Reseller" width="320" height="136" decoding="async">
-          </li>
-          <li class="partner">
-            <span class="partner-nome">Dell Technologies</span>
-            <span class="partner-rapporto">Authorized Partner</span>
-          </li>
-          <li class="partner">
-            <span class="partner-nome">WatchGuard<sup>®</sup></span>
-            <span class="partner-rapporto">Partner WatchGuardONE</span>
-          </li>
-          <li class="partner">
-            <span class="partner-nome">Lenovo</span>
-            <span class="partner-rapporto">Business Partner</span>
-          </li>
-          <!-- Acronis in fondo: una voce sola con le due posizioni di F.R. -->
-          <li class="partner partner-badge-coppia">
-            <img class="partner-badge" src="assets/img/partner/acronis-authorized-service-provider.png" alt="Acronis® Authorized Service Provider" width="454" height="128" decoding="async">
-            <img class="partner-badge" src="assets/img/partner/acronis-authorized-reseller.png" alt="Acronis® Authorized Reseller" width="454" height="128" decoding="async">
-          </li>
+    <!-- 01 — Chi siamo: la frase si accende parola per parola mentre la si scorre; poi i numeri,
+         che ruotano come un contachilometri, e le date su una riga che si traccia. -->
+    <section class="sezione chi" id="chi-siamo" aria-labelledby="t-chi">
+      <div class="contenitore">
+        <p class="sigla" data-rivela><span class="croce" aria-hidden="true"></span>01 — Chi siamo</p>
+        <div class="manifesto-cornice">
+          <span class="croce croce--angolo croce--tl" aria-hidden="true"></span>
+          <span class="croce croce--angolo croce--tr" aria-hidden="true"></span>
+          <h2 id="t-chi" class="manifesto" data-accendi>Dal 2000 al fianco delle aziende. Un partner informatico, non un semplice fornitore.</h2>
+          <span class="croce croce--angolo croce--bl" aria-hidden="true"></span>
+          <span class="croce croce--angolo croce--br" aria-hidden="true"></span>
+        </div>
+
+        <ul class="numeri" data-gruppo aria-label="I numeri">
+          <li class="numero" data-rivela><span class="numero-n" data-conta="26">26</span><span class="numero-t">anni di attività</span></li>
+          <li class="numero" data-rivela><span class="numero-n" data-conta="30">30</span><span class="numero-t">anni nell'informatica</span></li>
+          <li class="numero" data-rivela><span class="numero-n" data-conta="99,45 %">99,45 %</span><span class="numero-t">dei prodotti già realizzati ricalcolati identici, nel caso Compono</span></li>
+          <li class="numero" data-rivela><span class="numero-n" data-conta="1.000+">1.000+</span><span class="numero-t">test automatici, ripetuti a ogni modifica, nel caso Compono</span></li>
         </ul>
-      </div>
-    </div>
 
-    <!-- ================= AZIENDA ================= -->
-    <section class="sezione container" id="azienda">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">L'Azienda</p>
-        <h2>Un partner informatico, non un semplice fornitore.</h2>
-      </div>
-      <div class="azienda-griglia">
-        <div class="azienda-testo rivela">
-          <p>
-            <strong>F.R. di Busato Fausto</strong> è un'impresa individuale nata nel marzo 2000
-            in provincia di Reggio Emilia. Il titolare, Fausto Busato, lavora in ambito informatico dal 1996 al fianco
-            di aziende del territorio.
-          </p>
-          <p>
-            Negli anni l'attività si è ampliata: consulenza per l'acquisto di prodotti informatici,
-            realizzazione di reti, pagine web, <strong>software personalizzato e soluzioni AI su misura</strong>.
-          </p>
-          <p>
-            Oggi, anche grazie a diverse collaborazioni, siamo in grado di affiancare il cliente
-            in un mondo — quello informatico — in continua evoluzione, individuando le soluzioni
-            più consone al suo modo di lavorare.
-          </p>
-        </div>
-        <div class="pannello-dati rivela" data-ritardo="1">
-          <div class="dato">
-            <span class="dato-num" data-conta="2000">2000</span>
-            <span class="dato-desc">Anno di fondazione dell'azienda a Novellara, nel cuore della provincia reggiana.</span>
-          </div>
-          <div class="dato">
-            <span class="dato-num" data-conta="1996">1996</span>
-            <span class="dato-desc">Inizio delle prime collaborazioni informatiche e di disegno tecnico con le aziende del territorio.</span>
-          </div>
-          <div class="dato">
-            <span class="dato-num" data-conta="6">6</span>
-            <span class="dato-desc">Rivenditori e partner di canale di Microsoft, Adobe, Dell Technologies, WatchGuard, Acronis e Lenovo.</span>
-          </div>
-          <div class="dato">
-            <span class="dato-num" data-conta="5">5</span>
-            <span class="dato-desc">Certificazioni ufficiali su protezione dei dati e virtualizzazione (Acronis e VMware) e sul BIM: Fausto Busato è CDE Manager certificato ICMQ, n° 26-02391. Per privacy e NIS2, la formazione con Federprivacy e Wolters Kluwer.</span>
-          </div>
+        <div class="chi-storia">
+          <p data-rivela>F.R. di Busato Fausto nasce nel marzo 2000 a Novellara. Fausto Busato lavora nell'informatica dal 1996, con le aziende di Reggio Emilia e Modena; Samuele Busato segue lo sviluppo del software.</p>
+          <ol class="linea-tempo" data-traccia aria-label="Le date">
+            <li><b>1996</b> l'informatica e il disegno tecnico</li>
+            <li><b>2000</b> nasce F.R. di Busato Fausto</li>
+            <li><b>2025</b> lo sviluppo software</li>
+            <li><b>2026</b> sistemi, sicurezza, software</li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ================= SERVIZI ================= -->
-    <section class="sezione container" id="servizi">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Prodotti e Servizi</p>
-        <h2>Tutto ciò che serve alla tua infrastruttura.</h2>
-        <p class="sottotitolo">Dall'assistenza quotidiana allo sviluppo di soluzioni su misura: un unico interlocutore che segue a 360 gradi l'informatica, la sicurezza e la conformità della tua azienda.</p>
-      </div>
+    <!-- 02 — Partner e certificazioni. Regole dei loghi (il commento sopra la striscia dei partner
+         nell'index.html di main): solo i file ufficiali, senza modifiche, nessun logo come
+         collegamento; Microsoft accanto ad Acronis; Dell, WatchGuard e Lenovo in testo finché non ci
+         sono i badge del livello; il badge Adobe come sul sito di oggi (⬜ il nuovo uso va approvato da
+         Adobe). Le animazioni muovono le celle, mai i loghi: niente rotazioni, filtri o colori. -->
+    <section class="sezione partner" id="partner" aria-labelledby="t-partner">
+      <div class="contenitore">
+        <p class="sigla" data-rivela><span class="croce" aria-hidden="true"></span>02 — Partner e certificazioni</p>
+        <h2 id="t-partner" class="titolo-sezione" data-parole>Partner dei produttori, competenze verificate</h2>
 
-      <!-- Servizi in evidenza -->
-      <div class="servizi-evidenza">
-        <a class="servizio servizio-focus rivela" href="sviluppo-software.html">
-          <span class="servizio-focus-tag">In evidenza</span>
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <h3>Sviluppo Software</h3>
-          <p>Gestionali, automazioni, applicazioni web, soluzioni cloud e di intelligenza artificiale (AI): software su misura progettato attorno al tuo modo di lavorare, dall'analisi dei requisiti fino all'implementazione.</p>
-          <span class="servizio-link">Scopri i progetti →</span>
-        </a>
-        <a class="servizio servizio-focus rivela" href="servizio.html?id=consulenza-assistenza" data-ritardo="1">
-          <span class="servizio-focus-tag">In evidenza</span>
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3>Consulenza e Assistenza</h3>
-          <p>Individuiamo con te le soluzioni più consone alle tue esigenze e ti seguiamo nella loro realizzazione, con interventi rapidi anche in assistenza remota.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-        <a class="servizio servizio-focus rivela" href="servizio.html?id=fornitura-hardware" data-ritardo="2">
-          <span class="servizio-focus-tag">In evidenza</span>
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
-          </div>
-          <h3>Fornitura Hardware e Software</h3>
-          <p>Dopo un'attenta valutazione delle esigenze forniamo PC, server, componenti e accessori dei marchi più prestigiosi, insieme ai software più adatti alla tua attività.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-        <a class="servizio servizio-focus rivela" href="servizio.html?id=privacy-conformita" data-ritardo="3">
-          <span class="servizio-focus-tag">In evidenza</span>
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          </div>
-          <h3>Consulenza Privacy e GDPR</h3>
-          <p>Ti affianchiamo nell'adeguamento a GDPR e alla direttiva NIS2: analisi dei rischi, procedure e misure di sicurezza per la protezione dei dati aziendali.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-      </div>
-
-      <!-- Altri servizi -->
-      <div class="servizi-secondari">
-        <a class="servizio rivela" href="servizio.html?id=reti-sicure">
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h3>Reti sicure</h3>
-          <p>Progettazione e gestione di reti aziendali protette: segmentazione, backup, filtro dei contenuti e difesa dei dati con soluzioni WatchGuard e Acronis.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-        <a class="servizio rivela" href="servizio.html?id=privacy-conformita" data-ritardo="1">
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </div>
-          <h3>Monitoraggio siti web e conformità</h3>
-          <p>Teniamo sotto controllo domini e siti web e ti segnaliamo con regolarità i problemi di sicurezza e di conformità alle norme, con indicazioni chiare su come intervenire.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-        <a class="servizio rivela" href="servizio.html?id=assistenza-hardware" data-ritardo="2">
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          </div>
-          <h3>Assistenza Hardware</h3>
-          <p>Ricerca e soluzione dei guasti negli apparati informatici aziendali, primi fra tutti PC e server, con interventi puntuali e celeri.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-      </div>
-
-
-      <!-- ===== Cyberse: il nostro prodotto per la documentazione di rete =====
-           Testi solo su cose costruite e in esercizio (vedi le regole in testa
-           a cyberse.html). La scheda completa è cyberse.html.
-           La voce «Prodotti» del menu punta qui. -->
-      <div class="richiamo rivela" id="prodotti">
-        <div class="richiamo-testo">
-          <p class="eyebrow">Prodotto · Cyberse</p>
-          <h3 class="richiamo-titolo"><span class="gradiente">Cyberse</span>: la documentazione di rete che si aggiorna da sola</h3>
-          <p>Chi gestisce l'informatica di altre aziende custodisce decine di reti, e di solito le affida a documenti che invecchiano il giorno dopo averli scritti. Cyberse li sostituisce con un archivio vivo: legge da solo le console e gli apparati già in uso, tiene le password in una cassaforte a parte e segnala da solo backup saltati, PC senza antivirus e account a rischio.</p>
-          <div class="richiamo-annuncio">
-            <span class="richiamo-badge">✦ In esercizio</span>
-            <p>Lo usiamo ogni giorno sulle reti dei nostri clienti. <strong>Sei un MSP?</strong> Proviamolo su un tuo cliente.</p>
-          </div>
-          <div class="richiamo-azioni">
-            <a class="btn btn-pieno" href="cyberse.html">Scopri Cyberse →</a>
-            <a class="btn btn-vuoto" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a>
-          </div>
-        </div>
-        <div class="richiamo-vetrina" aria-hidden="true">
-          <div class="richiamo-marchio">
-            <img src="assets/img/cyberse-logo.jpg" alt="Cyberse" width="1200" height="630" decoding="async">
-          </div>
-          <ul class="richiamo-check">
-            <li><i></i>Si aggiorna leggendo la rete</li>
-            <li><i></i>Password in cassaforte</li>
-            <li><i></i>Segnala da solo che cosa non va</li>
-            <li><i></i>Ogni cliente separato dagli altri</li>
+        <div class="griglia-loghi" data-traccia>
+          <ul class="loghi" data-gruppo aria-label="Partner di canale">
+            <li class="logo-cella" data-rivela><img class="logo-ms" src="assets/img/partner/microsoft-logo.png" alt="Microsoft" width="2008" height="900"><span>Rivenditore</span></li>
+            <li class="logo-cella" data-rivela><img class="logo-adobe" src="assets/img/partner/adobe-registered-reseller.png" alt="Adobe Registered Reseller" width="320" height="136"></li>
+            <li class="logo-cella logo-cella--doppia" data-rivela><img src="assets/img/partner/acronis-authorized-service-provider.png" alt="Acronis® Authorized Service Provider" width="454" height="128"><img src="assets/img/partner/acronis-authorized-reseller.png" alt="Acronis® Authorized Reseller" width="454" height="128"></li>
+            <li class="logo-cella logo-cella--testo" data-rivela><strong>Dell Technologies</strong><span>Authorized Partner</span></li>
+            <li class="logo-cella logo-cella--testo" data-rivela><strong>Lenovo</strong><span>Business Partner</span></li>
+            <li class="logo-cella logo-cella--testo" data-rivela><strong>WatchGuard<sup>®</sup></strong><span>Partner WatchGuardONE</span></li>
           </ul>
+          <!-- Le croci di registro agli incroci della griglia: le mette lite.js, che sa quante colonne ci sono. -->
+          <div class="croci" aria-hidden="true"></div>
         </div>
+
+        <h3 class="sottotitolo" data-rivela>Le certificazioni</h3>
+        <ul class="timbri" data-gruppo aria-label="Certificazioni">
+          <li class="timbro" data-rivela><img src="assets/img/cert-acronis-cyber-protect-sales-pro.png" alt="" width="96" height="96"><span><strong>Acronis Cyber Protect Sales Pro</strong>Acronis Academy</span><span class="timbro-inchiostro" aria-hidden="true">certificato</span></li>
+          <li class="timbro" data-rivela><img src="assets/img/cert-acronis-edr-pro-cloud-tech.png" alt="" width="96" height="96"><span><strong>EDR Pro</strong>Acronis Academy · Cloud Tech</span><span class="timbro-inchiostro" aria-hidden="true">certificato</span></li>
+          <li class="timbro" data-rivela><img src="assets/img/cert-vmware.svg" alt="" width="96" height="40"><span><strong>VTSP e VSP</strong>VMware</span><span class="timbro-inchiostro" aria-hidden="true">certificato</span></li>
+          <li class="timbro" data-rivela><span class="certificato-sigillo" aria-hidden="true">ICMQ</span><span><strong>CDE Manager · BIM</strong>Fausto Busato, n° 26-02391 · <a href="https://www.icmq.it/ricerca-persone.php" target="_blank" rel="noopener noreferrer">verifica ↗</a></span><span class="timbro-inchiostro" aria-hidden="true">certificato</span></li>
+        </ul>
+        <p class="formazione" data-rivela><span class="formazione-sigla">Formazione</span><img src="assets/img/federprivacy-logo.png" alt="Federprivacy" height="28"> Socio Federprivacy · Master per Privacy Officer, 2020 · Direttiva NIS2, Wolters Kluwer, 2025</p>
+      </div>
+    </section>
+
+    <!-- Le tre aree, una sezione ciascuna, ognuna con la sua carta (Samuele, 2026-11-29: «invece dei
+         servizi uno a fianco all'altro ogni servizio ha la sua sezione con magari uno sfondo
+         personalizzato»): la carta quadrettata per i sistemi, la carta di sicurezza per la sicurezza,
+         la carta a puntini per il software, che qui è in breve e ha anche una pagina sua, software-house.html,
+         col metodo per intero. I testi vengono dalle pagine dei servizi di oggi
+         (servizi-dati.js, progetti.js, sviluppo-software.html). ⬜ L'abbinamento dei partner alle aree
+         lo conferma Fausto (guida d'identità §2). -->
+
+    <!-- 03 — Sistemi: le voci si leggono una alla volta, e il cassetto dell'armadio che le corrisponde
+         esce (lite.js segna la voce, disegni-3d.js muove il cassetto). -->
+    <section class="sezione servizio servizio--sistemi" id="sistemi" aria-labelledby="t-sistemi">
+      <div class="contenitore servizio-griglia">
+        <div class="servizio-testo">
+          <p class="sigla" data-rivela><span class="croce" aria-hidden="true"></span>03 — Sistemi</p>
+          <h2 id="t-sistemi" class="titolo-sezione" data-parole>Ciò che fa lavorare l'ufficio</h2>
+          <p class="servizio-intro" data-rivela>Postazioni, server e rete: li scegliamo con te, li installiamo e li seguiamo nel tempo. In sede quando serve mettere le mani sugli apparati, da remoto per tutto il resto.</p>
+          <ol class="voci" data-voci="#d-sistemi" data-gruppo>
+            <li class="voce" data-rivela><span class="voce-n" aria-hidden="true">1</span><div><h3><a href="servizio.html?id=fornitura-hardware">Postazioni e licenze</a></h3><p>PC e portatili, sistemi operativi e programmi da ufficio, con le licenze in regola e già configurate.</p></div></li>
+            <li class="voce" data-rivela><span class="voce-n" aria-hidden="true">2</span><div><h3>Server e virtualizzazione</h3><p>Il server dell'azienda e le sue macchine virtuali, scelti per crescere: si aggiungono memoria e dischi, senza ricominciare da capo.</p></div></li>
+            <li class="voce" data-rivela><span class="voce-n" aria-hidden="true">3</span><div><h3>La rete e il Wi-Fi</h3><p>La rete dell'ufficio e della produzione, con gli ospiti su una rete a parte.</p></div></li>
+            <li class="voce" data-rivela><span class="voce-n" aria-hidden="true">4</span><div><h3><a href="servizio.html?id=assistenza-hardware">L'assistenza</a></h3><p>Un guasto ferma il lavoro: da remoto si interviene subito, in sede quando serve mettere le mani sull'hardware.</p></div></li>
+          </ol>
+          <dl class="servizio-scheda" data-rivela>
+            <div><dt>Partner</dt><dd>Dell · Lenovo · Microsoft · Adobe</dd></div>
+            <div><dt>Certificazioni</dt><dd>VMware VTSP e VSP</dd></div>
+          </dl>
+        </div>
+        <figure class="servizio-disegno" data-zona>
+          <div class="disegno3d" id="d-sistemi" data-disegno="server" data-carta="#F9F5ED">
+            <svg class="riserva" viewBox="0 0 200 200" aria-hidden="true">
+              <rect x="50" y="20" width="100" height="160"/>
+              <rect x="58" y="30" width="84" height="22"/><rect x="58" y="60" width="84" height="22"/><rect x="58" y="90" width="84" height="22"/><rect x="58" y="120" width="84" height="22"/><rect x="58" y="150" width="84" height="22"/>
+              <circle class="r-blu" cx="132" cy="41" r="3"/><circle class="r-blu" cx="132" cy="71" r="3"/><circle class="r-blu" cx="132" cy="101" r="3"/>
+            </svg>
+          </div>
+          <figcaption><span class="croce" aria-hidden="true"></span>fig. 2 — l'armadio dei server: per ogni voce, un cassetto</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 — Sicurezza, al buio (proposta 1 del 2026-11-29: un ritmo di chiaro e scuro): la carta di
+         sicurezza in negativo, coi fili intrecciati delle banconote e dei certificati in linee chiare
+         (la rosetta la disegna lite.js, e i suoi anelli girano come la manopola di una cassaforte
+         mentre si scorre). Le voci si spuntano mentre si leggono, e il lucchetto si chiude un poco a
+         ogni spunta: chiuso quando sono spuntate tutte. Cyberse resta una pagina a sé, collegata da qui
+         (guida §2). -->
+    <section class="sezione servizio servizio--sicurezza notte" id="sicurezza" aria-labelledby="t-sicurezza">
+      <div class="guilloche" data-guilloche data-traccia aria-hidden="true"></div>
+      <div class="contenitore servizio-griglia">
+        <div class="servizio-testo">
+          <p class="sigla" data-rivela><span class="croce" aria-hidden="true"></span>04 — Sicurezza</p>
+          <h2 id="t-sicurezza" class="titolo-sezione" data-parole>I tuoi dati protetti, anche davanti alla legge</h2>
+          <p class="servizio-intro" data-rivela>Si parte da ciò che hai già, e si cambia solo dove serve davvero. Poi la protezione si segue nel tempo: aggiornamenti, controlli, backup provati.</p>
+          <ol class="voci voci--spunta" data-voci="#d-sicurezza" data-modo="somma" data-gruppo>
+            <li class="voce" data-rivela><span class="voce-spunta" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5 L8.5 15 L16 5"/></svg></span><div><h3><a href="servizio.html?id=reti-sicure">Backup e protezione dei dati</a></h3><p>Backup automatici e un ripristino rapido: dopo un guasto, un errore o un ransomware si riparte, senza pagare riscatti.</p></div></li>
+            <li class="voce" data-rivela><span class="voce-spunta" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5 L8.5 15 L16 5"/></svg></span><div><h3><a href="servizio.html?id=reti-sicure">Il firewall e la rete in zone</a></h3><p>Il firewall lascia passare solo ciò che è autorizzato; le zone separate tengono un problema dove è nato.</p></div></li>
+            <li class="voce" data-rivela><span class="voce-spunta" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5 L8.5 15 L16 5"/></svg></span><div><h3><a href="servizio.html?id=privacy-conformita">Privacy, GDPR e NIS2</a></h3><p>Ti affianchiamo nell'adeguamento al GDPR e alla NIS2, con indicazioni chiare su che cosa fare.</p></div></li>
+            <li class="voce" data-rivela><span class="voce-spunta" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5 L8.5 15 L16 5"/></svg></span><div><h3><a href="https://www.heleox.it/">Il monitoraggio dei siti, HeleoX</a></h3><p>Tiene d'occhio il tuo sito a ogni giro: dice che cosa lo espone, che cosa non rispetta le regole e come si sistema.</p></div></li>
+          </ol>
+          <dl class="servizio-scheda" data-rivela>
+            <div><dt>Partner</dt><dd>Acronis · WatchGuard</dd></div>
+            <div><dt>Certificazioni</dt><dd>Acronis Cyber Protect Sales Pro · EDR Pro</dd></div>
+            <div><dt>Formazione</dt><dd>Federprivacy · la direttiva NIS2</dd></div>
+          </dl>
+          <p class="servizio-nota" data-rivela>Fai l'informatica per conto di altri? <a href="cyberse.html">Cyberse, la documentazione di rete che si aggiorna da sola <span class="freccia" aria-hidden="true">→</span></a></p>
+        </div>
+        <figure class="servizio-disegno" data-zona>
+          <div class="disegno3d" id="d-sicurezza" data-disegno="lucchetto" data-carta="#2B2D31" data-inchiostro="#E9E2D3" data-blu="#9FB3CD" data-totale="4">
+            <svg class="riserva" viewBox="0 0 200 200" aria-hidden="true">
+              <path d="M75 90 V65 A25 25 0 0 1 125 65 V90"/>
+              <rect x="60" y="90" width="80" height="70" rx="6"/>
+              <circle class="r-blu" cx="100" cy="118" r="6"/><rect class="r-blu" x="97" y="122" width="6" height="14"/>
+            </svg>
+          </div>
+          <figcaption><span class="croce" aria-hidden="true"></span>fig. 3 — il lucchetto: si chiude un poco a ogni voce</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 05 — Software house: nella home come le altre aree (Samuele, 2026-11-29: «il servizio software
+         house deve comunque esserci nella homepage tra gli altri»), in breve; il metodo per intero sta
+         nella sua pagina, software-house.html. La carta è quella a puntini, su cui si schizzano le
+         interfacce dei programmi. Le voci si accendono mentre si
+         leggono, e le finestre del programma si aprono a ventaglio e riscrivono il codice. -->
+    <section class="sezione servizio servizio--software" id="software" aria-labelledby="t-software">
+      <div class="contenitore servizio-griglia">
+        <div class="servizio-testo">
+          <p class="sigla" data-rivela><span class="croce" aria-hidden="true"></span>05 — Software house</p>
+          <h2 id="t-software" class="titolo-sezione" data-parole>Il programma che serve al tuo lavoro</h2>
+          <p class="servizio-intro" data-rivela>Gestionali, automazioni e strumenti nati dal lavoro vero delle aziende. Prima di scrivere il codice studiamo come lavori; prima di consegnarlo verifichiamo, sui tuoi dati, che tutto torni.</p>
+          <ol class="voci" data-voci="#d-software" data-gruppo>
+            <li class="voce" data-rivela><span class="voce-n" aria-hidden="true">1</span><div><h3><a href="software-house.html">Software su misura</a></h3><p>Gestionali e automazioni costruiti sul modo in cui lavora la tua azienda, dall'ufficio al magazzino.</p></div></li>
+            <li class="voce" data-rivela><span class="voce-n" aria-hidden="true">2</span><div><h3><a href="frgest.html">Il gestionale frGest</a></h3><p>Dal preventivo all'incasso, tutto il giro dei documenti in un posto solo: dal browser, in più persone insieme.</p></div></li>
+            <li class="voce" data-rivela><span class="voce-n" aria-hidden="true">3</span><div><h3><a href="software-house.html#metodo">Il metodo</a></h3><p>I criteri scritti prima, le prove sui dati veri, una revisione indipendente, e sempre la strada per tornare indietro.</p></div></li>
+          </ol>
+          <dl class="servizio-scheda" data-rivela>
+            <div><dt>Gestionale</dt><dd>frGest, nato sul campo nel 2002, rinato sul web</dd></div>
+            <div><dt>Un esempio</dt><dd>Compono: 517 distinte ricostruite, regola per regola</dd></div>
+          </dl>
+          <p class="servizio-nota" data-rivela><a href="software-house.html">La software house, per intero <span class="freccia" aria-hidden="true">→</span></a><a href="galleria-progetti.html">La galleria dei progetti <span class="freccia" aria-hidden="true">→</span></a></p>
+        </div>
+        <figure class="servizio-disegno" data-zona>
+          <div class="disegno3d" id="d-software" data-disegno="finestre" data-carta="#FFFEFB">
+            <svg class="riserva" viewBox="0 0 200 200" aria-hidden="true">
+              <rect x="70" y="40" width="110" height="80"/><rect x="55" y="55" width="110" height="80"/><rect x="40" y="70" width="110" height="80"/>
+              <line x1="40" y1="84" x2="150" y2="84"/>
+              <line class="r-blu" x1="52" y1="100" x2="100" y2="100"/><line x1="52" y1="112" x2="128" y2="112"/><line x1="64" y1="124" x2="112" y2="124"/><line class="r-blu" x1="52" y1="136" x2="88" y2="136"/>
+            </svg>
+          </div>
+          <figcaption><span class="croce" aria-hidden="true"></span>fig. 4 — le finestre del programma: si aprono voce dopo voce, e il codice si riscrive</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 — I clienti, coi loro nomi (Samuele, 2026-11-29: Gamma Insonorizzazioni, «sono i clienti di
+         Compono. Puoi scaricare immagini e video da questo sito da usare per la scheda dei "clienti" e
+         citarli»; Restart Engineering, «per cui gestiamo l'intera struttura server»; Historica Selecta,
+         «per cui ci occupiamo della rete e del gestionale e pagine web»). Il caso in grande: la fascia si
+         ferma (sticky) e, scorrendo, passa da un cliente all'altro; nel caso di Gamma, scorrendo, passano
+         anche le foto. Sul telefono e col movimento ridotto i casi stanno uno sotto l'altro. I fatti sui
+         clienti vengono dai loro siti (2026-11-29); che cosa facciamo per loro, da Samuele. Le foto sono dei
+         clienti, dai loro siti, con l'autorizzazione data a Samuele (Gamma; poi «fa le stesse cose anche per
+         restart e historicaSelecta»), e passano come un video, in una fascia che lascia la carta sopra e sotto. ⬜ Prima di pubblicare: il sì
+         scritto dei tre clienti a essere citati (per Compono il contratto prometteva riservatezza,
+         progetti.js) e all'uso delle foto. -->
+    <section class="sezione clienti" id="clienti" aria-labelledby="t-clienti">
+      <div class="contenitore">
+        <p class="sigla" data-rivela><span class="croce" aria-hidden="true"></span>06 — Clienti</p>
+        <h2 id="t-clienti" class="titolo-sezione" data-parole>Che cosa facciamo, per chi lavora con noi</h2>
+        <p class="clienti-intro" data-rivela>Tre aziende, tre lavori diversi: un programma su misura, i server e la rete di un gruppo con sedi in tutta Italia, la rete e il gestionale di chi racconta il mercato delle auto d'epoca.</p>
       </div>
 
-      <!-- ===== frGest: il nostro gestionale per le piccole aziende =====
-           Testi solo su cose costruite e in esercizio (vedi le regole in testa
-           a frgest.html). La scheda completa è frgest.html -->
-      <div class="richiamo richiamo-frgest rivela">
-        <div class="richiamo-testo">
-          <p class="eyebrow">Prodotto · frGest</p>
-          <h3 class="richiamo-titolo"><span class="gradiente">frGest</span>: dal preventivo all'incasso, tutto in un posto solo</h3>
-          <p>Una piccola azienda scrive bolle e fatture, e poi rifà su un foglio a parte scadenze, IVA e previsione della banca. Con frGest un documento, quando lo si emette, muove da solo magazzino, IVA e scadenze, e le fatture dei fornitori si caricano dai file dell'intermediario invece di ribatterle. Si lavora dal browser, anche in più persone insieme.</p>
-          <div class="richiamo-annuncio">
-            <span class="richiamo-badge">✦ Nuova versione web</span>
-            <p>Rifatto da capo e online da settembre 2026. <strong>Usi già il frGest di prima?</strong> Si parte da una prova sul tuo archivio.</p>
-          </div>
-          <div class="richiamo-azioni">
-            <a class="btn btn-pieno" href="frgest.html">Scopri frGest →</a>
-            <a class="btn btn-vuoto" href="https://frgest.fr-busato.it/">Accedi a frGest</a>
-          </div>
-        </div>
-        <div class="richiamo-vetrina" aria-hidden="true">
-          <div class="richiamo-marchio fg-marchio">
-            <img src="assets/img/frgest.svg" alt="" width="48" height="48" decoding="async">
-            <div>
-              <strong>frGest</strong>
-              <span>Preventivo → Fattura → Incasso</span>
+      <div class="grande-fascia">
+        <div class="grande-pista" data-casi>
+          <div class="grande-fermo">
+            <div class="contenitore grande">
+              <div class="casi-schede" role="tablist" aria-label="Clienti" hidden>
+                <button type="button" role="tab" id="gs-gamma" aria-controls="g-gamma" aria-selected="true"><span class="casi-n">01</span>Gamma<span class="casi-riga"><span></span></span></button>
+                <button type="button" role="tab" id="gs-restart" aria-controls="g-restart" aria-selected="false" tabindex="-1"><span class="casi-n">02</span>Restart<span class="casi-riga"><span></span></span></button>
+                <button type="button" role="tab" id="gs-historica" aria-controls="g-historica" aria-selected="false" tabindex="-1"><span class="casi-n">03</span>Historica<span class="casi-riga"><span></span></span></button>
+                <span class="casi-guida" aria-hidden="true">scorri per passare al prossimo ↓</span>
+              </div>
+
+              <article class="grande-caso grande-caso--foto" id="g-gamma" role="tabpanel" aria-labelledby="gs-gamma">
+                <!-- Le foto come un video (Samuele, 2026-11-29: «invece di un "elenco" di foto potremmo
+                     renderle una sorta di "video" … Se guardi il sito di webion la parte dedicata ai
+                     clienti è più suggestiva»): a tutta fascia, una dopo l'altra, ognuna con un movimento
+                     lento di camera; il testo sopra, su un velo scuro. Le barre dicono a che foto si è. -->
+                <figure class="grande-video" data-foto>
+                  <img class="foto attiva" src="assets/img/clienti/gamma/gamma-impianto.jpg" alt="Un'insonorizzazione Gamma con le finestre, sotto un impianto industriale" width="1200" height="900" decoding="async">
+                  <img class="foto" src="assets/img/clienti/gamma/gamma-cabina.jpg" alt="Una cabina insonorizzante Gamma, a pannelli, in un capannone" width="1200" height="900" loading="lazy" decoding="async">
+                  <img class="foto" src="assets/img/clienti/gamma/gamma-barriera.jpg" alt="Una barriera antirumore fissa Gamma su un edificio industriale" width="1200" height="900" loading="lazy" decoding="async">
+                  <img class="foto" src="assets/img/clienti/gamma/gamma-silenziatore.jpg" alt="Un silenziatore industriale Gamma all'esterno di un capannone" width="1123" height="844" loading="lazy" decoding="async">
+                  <figcaption class="video-testa"><span class="video-barre" aria-hidden="true"><span><span></span></span><span><span></span></span><span><span></span></span><span><span></span></span></span><span class="video-credito">foto Gamma Insonorizzazioni</span></figcaption>
+                </figure>
+                <div class="grande-testo">
+                  <p class="cliente-chi">Cliente · Cavriago (RE)</p>
+                  <h3>Gamma Insonorizzazioni</h3>
+                  <p>Dal 1996 progetta e produce insonorizzazioni industriali su misura: cabine, barriere, silenziatori. Per loro abbiamo costruito Compono: le regole di ogni prodotto, chiuse in un programma di fine anni Novanta, sono diventate distinte che l'azienda modifica da sé.</p>
+                  <p class="grande-numero" data-rivela data-conta="517">517</p>
+                  <p class="grande-didascalia">distinte ricostruite, regola per regola, e provate su decine di migliaia di prodotti già realizzati</p>
+                  <p class="caso-link-riga"><a class="caso-link" href="progetto.html?id=distinta-base-parametrica">Il caso Compono <span class="freccia" aria-hidden="true">→</span></a><a class="caso-link caso-link--fuori" href="https://www.gammainsonorizzazioni.it/" target="_blank" rel="noopener noreferrer">gammainsonorizzazioni.it ↗</a></p>
+                </div>
+              </article>
+
+              <article class="grande-caso grande-caso--foto" id="g-restart" role="tabpanel" aria-labelledby="gs-restart">
+                <figure class="grande-video" data-foto>
+                  <img class="foto attiva" src="assets/img/clienti/restart/restart-illuminazione.jpg" alt="Una città di notte lungo la costa, con l'illuminazione pubblica accesa" width="1599" height="1066" decoding="async">
+                  <img class="foto" src="assets/img/clienti/restart/restart-fotovoltaico.jpg" alt="Pannelli fotovoltaici sul tetto di un capannone" width="1176" height="784" loading="lazy" decoding="async">
+                  <img class="foto" src="assets/img/clienti/restart/restart-efficienza.jpg" alt="Le caldaie di una centrale termica" width="1176" height="784" loading="lazy" decoding="async">
+                  <img class="foto" src="assets/img/clienti/restart/restart-citta.jpg" alt="Una città vista dall'alto, coi grattacieli sullo sfondo" width="1600" height="1067" loading="lazy" decoding="async">
+                  <figcaption class="video-testa"><span class="video-barre" aria-hidden="true"><span><span></span></span><span><span></span></span><span><span></span></span><span><span></span></span></span><span class="video-credito">foto Restart Engineering</span></figcaption>
+                </figure>
+                <div class="grande-testo">
+                  <p class="cliente-chi">Cliente · Reggio Emilia</p>
+                  <h3>Restart Engineering</h3>
+                  <p>Una società d'ingegneria per la transizione energetica: illuminazione pubblica, fonti rinnovabili, efficienza energetica, smart city. Per loro seguiamo l'intera struttura dei server, i computer e la manutenzione della rete.</p>
+                  <p class="grande-numero" data-rivela data-conta="9">9</p>
+                  <p class="grande-didascalia">città con una sede del gruppo: otto in Italia, da Reggio Emilia a Viagrande, e una a Johannesburg</p>
+                  <p class="caso-link-riga"><a class="caso-link caso-link--fuori" href="https://restartengineering.it/" target="_blank" rel="noopener noreferrer">restartengineering.it ↗</a></p>
+                </div>
+              </article>
+
+              <article class="grande-caso grande-caso--foto" id="g-historica" role="tabpanel" aria-labelledby="gs-historica">
+                <figure class="grande-video" data-foto>
+                  <img class="foto attiva" src="assets/img/clienti/historica/historica-yearbook.jpg" alt="Il Classic Car Auction Yearbook 2025-2026 su un tavolo di legno" width="1600" height="601" decoding="async">
+                  <img class="foto" src="assets/img/clienti/historica/historica-auto.jpg" alt="Le pagine del Yearbook coi risultati delle aste e le foto delle auto" width="768" height="507" loading="lazy" decoding="async">
+                  <img class="foto" src="assets/img/clienti/historica/historica-classifica.jpg" alt="La classifica delle 281 auto della stagione 2024-2025, nel Yearbook" width="1600" height="632" loading="lazy" decoding="async">
+                  <img class="foto" src="assets/img/clienti/historica/historica-cobra.jpg" alt="Le pagine del Yearbook su una Shelby American Cobra Daytona Coupé del 1964" width="768" height="507" loading="lazy" decoding="async">
+                  <figcaption class="video-testa"><span class="video-barre" aria-hidden="true"><span><span></span></span><span><span></span></span><span><span></span></span><span><span></span></span></span><span class="video-credito">foto Historica Selecta</span></figcaption>
+                </figure>
+                <div class="grande-testo">
+                  <p class="cliente-chi">Cliente · Classic Car Auction Yearbook</p>
+                  <h3>Historica Selecta</h3>
+                  <p>Il loro Classic Car Auction Yearbook racconta il mercato delle auto da collezione coi risultati delle più importanti aste internazionali. Per loro seguiamo la rete, il gestionale delle aste e le pagine web.</p>
+                  <p class="grande-numero" data-rivela data-conta="1994">1994</p>
+                  <p class="grande-didascalia">l'anno del primo Yearbook: da allora, i prezzi di decine di migliaia di vetture, riconosciute dal numero di telaio</p>
+                  <p class="caso-link-riga"><a class="caso-link" href="progetto.html?id=gestionale-aste-dati">Il gestionale delle aste <span class="freccia" aria-hidden="true">→</span></a><a class="caso-link caso-link--fuori" href="https://www.classiccarauctionyearbook.com/it/" target="_blank" rel="noopener noreferrer">classiccarauctionyearbook.com ↗</a></p>
+                </div>
+              </article>
             </div>
           </div>
-          <ul class="richiamo-check">
-            <li><i></i>Dal browser, in più persone insieme</li>
-            <li><i></i>Fatture elettroniche, nei due sensi</li>
-            <li><i></i>IVA e scadenze dagli stessi documenti</li>
-            <li><i></i>Il magazzino, col suo costo vero</li>
-          </ul>
         </div>
       </div>
 
-    </section>
-
-    <!-- ================= CERTIFICAZIONI ================= -->
-    <section class="sezione container" id="certificazioni" data-cert-sezione hidden>
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Certificazioni e formazione</p>
-        <h2>Competenze documentate, non solo dichiarate.</h2>
-        <p class="sottotitolo">Certificazioni ufficiali rilasciate da enti e produttori riconosciuti e formazione specialistica: privacy e conformità normativa, protezione dei dati, continuità operativa, virtualizzazione e gestione delle informazioni nel BIM.</p>
-      </div>
-      <div class="certificazioni-griglia rivela" data-ritardo="1"></div>
-    </section>
-
-    <!-- ================= SVILUPPO SOFTWARE (anteprima) ================= -->
-    <section class="sezione container" id="sviluppo-software">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Sviluppo Software</p>
-        <h2>Progetti nati dalle esigenze reali delle aziende.</h2>
-        <p class="sottotitolo">Una selezione dei software che abbiamo sviluppato. Ogni progetto racconta un problema concreto e la soluzione costruita su misura per risolverlo.</p>
-      </div>
-      <div class="bento" id="featured-grid" aria-label="Progetti in evidenza"></div>
-      <p style="margin-top:2.2rem" class="rivela">
-        <a class="btn btn-vuoto" href="sviluppo-software.html">Vedi tutti i progetti →</a>
-      </p>
-
-    </section>
-
-    <!-- ================= ASSISTENZA REMOTA ================= -->
-    <section class="sezione container">
-      <div class="callout rivela">
-        <div>
-          <p class="eyebrow">Assistenza Remota</p>
-          <h2>Un problema urgente? Ci colleghiamo subito.</h2>
-          <p>Il servizio di assistenza remota consente di risolvere i piccoli problemi in modo rapido e con la partecipazione dell'operatore, senza attendere un intervento in sede.</p>
-        </div>
-        <a class="btn btn-pieno" href="https://logins.livecare.net/liveletexecustomunified/DDG7D1416OT0S9K1" target="_blank" rel="noopener noreferrer">Contatta un operatore</a>
-      </div>
-    </section>
-
-    <!-- ================= BLOG / ANNUNCI ================= -->
-    <section class="sezione container" id="blog">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Blog &amp; Annunci</p>
-        <h2>Ultime novità.</h2>
-        <p class="sottotitolo">Progetti, servizi e iniziative: gli annunci più recenti di F.R. di Busato Fausto.</p>
-      </div>
-      <div class="blog-griglia blog-anteprima" id="blog-anteprima" data-limite="2" aria-label="Ultimi annunci"></div>
-      <p class="blog-vuoto" id="blog-vuoto" hidden></p>
-      <p style="margin-top:2.2rem" class="rivela">
-        <a class="btn btn-vuoto" href="blog.html">Vai al blog →</a>
-      </p>
-    </section>
-
-    <!-- ================= FAQ ================= -->
-    <section class="sezione container" id="faq">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Domande frequenti</p>
-        <h2>Le risposte alle domande più comuni.</h2>
-      </div>
-      <div class="faq rivela">
-        <details class="faq-item">
-          <summary>Da quando siete attivi e dove operate?</summary>
-          <p>Siamo attivi dal 2000, con sede a Novellara (RE). Lavoriamo al fianco delle aziende del territorio reggiano e non solo, anche da remoto.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Lavorate solo con grandi aziende?</summary>
-          <p>No. Ci rivolgiamo soprattutto a piccole e medie imprese, studi professionali e attività che cercano un riferimento informatico affidabile.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Offrite assistenza da remoto?</summary>
-          <p>Sì. Per gli interventi urgenti ci colleghiamo subito al tuo computer, con il tuo consenso e la partecipazione dell'operatore.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Sviluppate software su misura?</summary>
-          <p>Sì. Realizziamo gestionali, automazioni e applicazioni web e cloud costruite sulle esigenze reali della tua azienda.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Vi occupate anche di privacy e sicurezza?</summary>
-          <p>Sì. Ci occupiamo di reti sicure, adeguamento a GDPR e NIS2 e monitoraggio di siti e domini per sicurezza e conformità.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Avete certificazioni ufficiali?</summary>
-          <p>Sì: certificazioni sulla protezione dei dati e sul rilevamento delle minacce (Acronis Cyber Protect ed EDR) e sulla virtualizzazione (VMware). Fausto Busato ha la certificazione del personale ICMQ di Esperto in Building Information Modeling, specializzazione CDE Manager (UNI 11337-7:2018 e UNI/PdR 78:2020), certificato n° 26-02391 con scadenza 27/10/2031: gestisce l'ambiente di condivisione dei dati di una commessa BIM. Per la privacy e la NIS2, Fausto Busato ha frequentato il Master per Privacy Officer e Consulente della Privacy di Federprivacy, di cui è Socio Membro, e il corso «Direttiva NIS2: indicazioni operative» di Wolters Kluwer. Le trovi tutte nella sezione <a href="#certificazioni">Certificazioni</a>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Come posso richiedere un preventivo?</summary>
-          <p>Scrivici a <a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a> o vieni a trovarci: valuteremo insieme la soluzione più adatta, senza impegno.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- ================= RECENSIONI ================= -->
-    <!-- Le recensioni mostrate vivono in assets/data/recensioni.json (curate:
-         pubblichi solo quelle approvate). Il form NON salva nulla e non
-         traccia: compone un'email precompilata verso fausto@fr-busato.it.
-         Logica in assets/js/recensioni.js. -->
-    <section class="sezione container" id="recensioni">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Recensioni</p>
-        <h2>La parola ai nostri clienti.</h2>
-        <p class="sottotitolo">Hai lavorato con noi? Raccontaci com'è andata. Le recensioni vengono pubblicate dopo una verifica.</p>
-      </div>
-
-      <!-- Riepilogo media: nascosto finché non c'è almeno una recensione -->
-      <div class="recensioni-riepilogo rivela" id="recensioni-riepilogo" hidden>
-        <span class="recensioni-media" id="recensioni-media">0,0</span>
-        <span class="recensioni-media-stelle" id="recensioni-media-stelle" aria-hidden="true"></span>
-        <span class="recensioni-conteggio" id="recensioni-conteggio"></span>
-      </div>
-
-      <div class="recensioni-griglia" id="recensioni-griglia" aria-label="Recensioni dei clienti"></div>
-      <p class="recensioni-vuoto" id="recensioni-vuoto" hidden>Non ci sono ancora recensioni pubblicate. Vuoi essere il primo?</p>
-
-      <!-- Form: lascia una recensione (compone un'email, non salva dati) -->
-      <div class="recensione-form-box rivela">
-        <h3>Lascia una recensione</h3>
-        <form class="recensione-form" id="recensione-form" novalidate>
-          <div class="rec-riga">
-            <label class="rec-campo" for="rec-nome">
-              <span>Nome</span>
-              <input type="text" id="rec-nome" name="nome" maxlength="60" placeholder="Come vuoi comparire" autocomplete="name" required>
-            </label>
-            <div class="rec-campo rec-stelle-campo">
-              <span class="rec-etichetta">Valutazione</span>
-              <div class="rec-stelle-input" id="rec-stelle-input" role="radiogroup" aria-label="Valutazione da 1 a 5 stelle"></div>
-            </div>
-          </div>
-          <label class="rec-campo" for="rec-commento">
-            <span>Commento</span>
-            <textarea id="rec-commento" name="commento" rows="4" maxlength="600" placeholder="La tua esperienza con F.R. di Busato Fausto" required></textarea>
-          </label>
-          <p class="rec-errore" id="rec-errore" role="alert" hidden></p>
-          <p class="rec-ok" id="rec-ok" hidden>Si apre la tua email con la recensione già compilata: inviala e la pubblicheremo dopo una verifica. Grazie!</p>
-          <div class="rec-piede">
-            <p class="rec-nota">Inviando si apre la tua email con la recensione già scritta: la pubblichiamo dopo una verifica. <strong>Il sito non salva alcun dato.</strong></p>
-            <button type="submit" class="btn btn-pieno">Invia la recensione →</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ================= CONTATTI ================= -->
-    <section class="sezione container" id="contatti">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Contatti</p>
-        <h2>Parliamo del tuo progetto.</h2>
-        <p class="sottotitolo">Scrivici o vieni a trovarci: individueremo insieme la soluzione più adatta alla tua azienda.</p>
-      </div>
-      <div class="contatti-griglia">
-        <div class="contatto rivela">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Dove siamo
-          </h3>
-          <p>Via Marzabotto<br>42017 Novellara (RE)<br><a href="https://maps.google.com/maps?cid=2408211525822770398" target="_blank" rel="noopener noreferrer">Apri in Google Maps →</a></p>
-        </div>
-        <div class="contatto rivela" data-ritardo="1">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-            Scrivici o chiamaci
-          </h3>
-          <p>Per informazioni, preventivi<br>o richieste di assistenza:<br><a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a><br><a href="tel:+393291586865">329 158 6865</a></p>
-        </div>
-        <div class="contatto rivela" data-ritardo="2">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Assistenza remota
-          </h3>
-          <p>Per gli interventi urgenti è attivo il collegamento remoto con operatore.<br><a href="https://logins.livecare.net/liveletexecustomunified/DDG7D1416OT0S9K1" target="_blank" rel="noopener noreferrer">Avvia la sessione →</a></p>
+      <div class="contenitore">
+        <div class="invito" data-rivela>
+          <p>Hai lavorato con noi? Raccontaci com'è andata: le recensioni si pubblicano dopo una verifica.</p>
+          <a class="bottone bottone--vuoto" href="mailto:fausto@fr-busato.it?subject=Una%20recensione%20per%20F.R.%20di%20Busato%20Fausto">Scrivi una recensione <span class="freccia" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-griglia">
-        <div class="footer-col">
-          <a class="marchio" href="index.html">
-            <span class="marchio-logo">F.R.</span>
-            <span class="marchio-testo">
-              <strong>F.R. di Busato Fausto</strong>
-              <span>l'informatica al tuo servizio</span>
-            </span>
-          </a>
-          <p style="max-width:22rem; margin-top:1rem;">Sviluppo software su misura, reti sicure, consulenza informatica e privacy, assistenza e formazione per le aziende dal 2000.</p>
-        </div>
-        <div class="footer-col">
-          <h3>Navigazione</h3>
-          <ul>
-            <li><a href="index.html#azienda">L'Azienda</a></li>
-            <li><a href="index.html#servizi">Servizi</a></li>
-            <li><a href="index.html#certificazioni">Certificazioni</a></li>
-            <li><a href="sviluppo-software.html">Sviluppo Software</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="index.html#contatti">Contatti</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3>Informazioni legali</h3>
-          <ul>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="cookie-policy.html">Cookie Policy</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-legale">
-        <span>© <span id="anno-corrente"></span> F.R. di Busato Fausto — Via Marzabotto, 42017 Novellara (RE)</span>
-        <span>Tel. <a href="tel:+393291586865">329 158 6865</a> · P.IVA 01878620358</span>
-      </div>
-      <p class="footer-marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
+  <!-- Il piede: la consulenza e i recapiti, poi il nome grande. Non è una sezione del menu (le sezioni
+       le ha scelte Samuele, 2026-11-29), ma il bottone «Consulenza» della testata porta qui. -->
+  <footer class="piede notte">
+    <div class="contenitore piede-contatti" id="contatti">
+      <p class="sigla" data-rivela><span class="croce" aria-hidden="true"></span>Consulenza</p>
+      <h2 class="titolo-grande" data-parole>Si comincia da un'analisi</h2>
+      <p class="contatti-testo" data-rivela>Ci racconti come lavora la tua azienda, e ti diciamo che cosa faremmo. Poi lo facciamo, e lo seguiamo nel tempo.</p>
+      <p data-rivela><a class="bottone bottone--grande" href="mailto:fausto@fr-busato.it?subject=Richiesta%20di%20una%20consulenza" data-magnete>Richiedi una consulenza <span class="freccia" aria-hidden="true">→</span></a></p>
+      <dl class="recapiti" data-gruppo>
+        <div data-rivela><dt>Dove</dt><dd>Via Marzabotto, 42017 Novellara (RE) · <a href="https://maps.google.com/maps?cid=2408211525822770398" target="_blank" rel="noopener noreferrer">mappa ↗</a></dd></div>
+        <div data-rivela><dt>Scrivi</dt><dd><a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a></dd></div>
+        <div data-rivela><dt>Chiama</dt><dd><a href="tel:+393291586865">329 158 6865</a></dd></div>
+        <div data-rivela><dt>Assistenza</dt><dd><a href="https://logins.livecare.net/liveletexecustomunified/DDG7D1416OT0S9K1" target="_blank" rel="noopener noreferrer">Avvia la sessione remota ↗</a></dd></div>
+      </dl>
+    </div>
+    <!-- L'ufficio, in prospetto: al posto del nome grande (Samuele, 2026-11-29: «magari invece della
+         scritta si potrebbe essere il "profilo" di un ufficio con un computer»). Si disegna tratto per
+         tratto quando arriva in vista (lite.js dà a ogni tratto pathLength="1"); poi vive appena: il codice
+         si scrive sullo schermo, i led dell'armadio lampeggiano, il caffè fuma, la lancetta gira, la
+         stampante fa uscire un foglio, la pianta ondeggia. Solo transform e opacity; col movimento ridotto
+         è fermo e intero. È decorazione: per chi legge con la sintesi vocale non c'è. -->
+    <figure class="piede-ufficio" data-traccia aria-hidden="true">
+      <svg class="ufficio" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <pattern id="u-tratteggio" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7"/></pattern>
+        </defs>
+        <!-- il pavimento -->
+        <g style="--i:0">
+          <line x1="30" y1="340" x2="1570" y2="340"/>
+          <rect class="u-ombra" x="30" y="341" width="1540" height="9"/>
+        </g>
+        <!-- la pianta -->
+        <g class="u-pianta" style="--i:1">
+          <path d="M108 340 L101 288 H195 L188 340 Z"/>
+          <rect x="96" y="280" width="104" height="8"/>
+          <path class="u-ombra" d="M170 289 L176 289 L170 339 L164 339 Z"/>
+          <g class="u-foglie">
+            <path d="M148 279 Q114 250 90 214 Q136 226 148 279 Z"/><line x1="148" y1="279" x2="98" y2="222"/>
+            <path d="M148 279 Q146 226 170 180 Q178 236 148 279 Z"/><line x1="148" y1="279" x2="168" y2="190"/>
+            <path d="M148 279 Q182 248 216 238 Q188 270 148 279 Z"/><line x1="148" y1="279" x2="208" y2="242"/>
+            <path d="M148 279 Q160 238 198 208 Q192 254 148 279 Z"/>
+            <path d="M148 279 Q124 254 108 252 Q120 274 148 279 Z"/>
+          </g>
+        </g>
+        <!-- l'attestato alla parete -->
+        <g style="--i:2">
+          <rect x="268" y="66" width="92" height="64"/>
+          <rect x="276" y="74" width="76" height="48"/>
+          <line x1="288" y1="88" x2="330" y2="88"/><line x1="288" y1="98" x2="340" y2="98"/><line x1="288" y1="108" x2="318" y2="108"/>
+          <circle class="u-blu" cx="336" cy="111" r="6"/>
+        </g>
+        <!-- la libreria, coi raccoglitori -->
+        <g style="--i:3">
+          <rect x="250" y="150" width="170" height="190"/>
+          <line x1="250" y1="213" x2="420" y2="213"/><line x1="250" y1="276" x2="420" y2="276"/>
+          <rect x="262" y="161" width="19" height="52"/><rect x="284" y="157" width="19" height="56"/><rect class="u-ombra" x="306" y="163" width="19" height="50"/><rect x="328" y="157" width="19" height="56"/>
+          <rect class="u-blu" x="350" y="160" width="19" height="53"/>
+          <path d="M374 213 L396 166 L412 172 L392 213"/>
+          <line x1="271" y1="170" x2="271" y2="182"/><line x1="293" y1="166" x2="293" y2="178"/><line x1="337" y1="166" x2="337" y2="178"/>
+          <rect x="262" y="262" width="62" height="14"/><rect x="266" y="248" width="56" height="14"/><rect class="u-ombra" x="270" y="236" width="48" height="12"/>
+          <rect x="340" y="222" width="18" height="54"/><rect x="361" y="226" width="18" height="50"/><rect x="382" y="222" width="18" height="54"/>
+          <rect x="258" y="284" width="154" height="48"/><line x1="335" y1="284" x2="335" y2="332"/>
+          <circle cx="326" cy="308" r="3"/><circle cx="344" cy="308" r="3"/>
+        </g>
+        <!-- la finestra, con la tenda alzata a metà -->
+        <g style="--i:4">
+          <rect x="470" y="60" width="220" height="170"/>
+          <rect x="480" y="70" width="200" height="150"/>
+          <line x1="580" y1="138" x2="580" y2="220"/>
+          <rect x="462" y="230" width="236" height="8"/>
+          <line x1="480" y1="78" x2="680" y2="78"/><line x1="480" y1="86" x2="680" y2="86"/><line x1="480" y1="94" x2="680" y2="94"/><line x1="480" y1="102" x2="680" y2="102"/><line x1="480" y1="110" x2="680" y2="110"/><line x1="480" y1="118" x2="680" y2="118"/><line x1="480" y1="126" x2="680" y2="126"/>
+          <rect x="480" y="130" width="200" height="6"/>
+          <line x1="664" y1="136" x2="664" y2="176"/><circle cx="664" cy="180" r="3"/>
+          <line class="u-luce" x1="500" y1="196" x2="530" y2="156"/><line class="u-luce" x1="512" y1="210" x2="556" y2="152"/><line class="u-luce" x1="600" y1="206" x2="640" y2="152"/>
+        </g>
+        <!-- l'orologio -->
+        <g style="--i:5">
+          <circle cx="735" cy="96" r="26"/>
+          <line x1="735" y1="74" x2="735" y2="79"/><line x1="757" y1="96" x2="752" y2="96"/><line x1="735" y1="118" x2="735" y2="113"/><line x1="713" y1="96" x2="718" y2="96"/>
+          <line class="u-ore" x1="735" y1="96" x2="735" y2="83"/>
+          <line class="u-lancetta u-blu" x1="735" y1="96" x2="753" y2="96"/>
+          <circle cx="735" cy="96" r="2"/>
+        </g>
+        <!-- la scrivania -->
+        <g style="--i:6">
+          <rect x="700" y="236" width="410" height="12"/>
+          <rect x="716" y="248" width="12" height="92"/>
+          <rect x="980" y="248" width="116" height="92"/>
+          <line x1="980" y1="278" x2="1096" y2="278"/><line x1="980" y1="308" x2="1096" y2="308"/>
+          <line x1="1028" y1="263" x2="1048" y2="263"/><line x1="1028" y1="293" x2="1048" y2="293"/><line x1="1028" y1="323" x2="1048" y2="323"/>
+          <rect class="u-ombra" x="728" y="248" width="252" height="10"/>
+        </g>
+        <!-- il computer -->
+        <g style="--i:7">
+          <path d="M845 236 H915 L908 228 H852 Z"/>
+          <rect x="874" y="198" width="12" height="30"/>
+          <rect x="780" y="88" width="200" height="120" rx="5"/>
+          <rect x="790" y="98" width="180" height="100"/>
+          <g class="u-codice">
+            <line class="u-blu" x1="802" y1="114" x2="880" y2="114"/>
+            <line x1="814" y1="128" x2="930" y2="128"/>
+            <line x1="814" y1="142" x2="896" y2="142"/>
+            <line class="u-blu" x1="826" y1="156" x2="940" y2="156"/>
+            <line x1="814" y1="170" x2="870" y2="170"/>
+            <line class="u-blu" x1="802" y1="184" x2="838" y2="184"/>
+          </g>
+          <rect class="u-cursore" x="842" y="179" width="6" height="10"/>
+          <rect x="820" y="228" width="110" height="8"/>
+          <line x1="834" y1="228" x2="834" y2="236"/><line x1="848" y1="228" x2="848" y2="236"/><line x1="862" y1="228" x2="862" y2="236"/><line x1="876" y1="228" x2="876" y2="236"/><line x1="890" y1="228" x2="890" y2="236"/><line x1="904" y1="228" x2="904" y2="236"/><line x1="918" y1="228" x2="918" y2="236"/>
+          <ellipse cx="952" cy="232" rx="10" ry="4"/>
+        </g>
+        <!-- la tazza, che fuma -->
+        <g style="--i:8">
+          <rect x="736" y="214" width="20" height="22" rx="2"/>
+          <path d="M756 219 C766 219 766 231 756 231"/>
+          <path class="u-vapore" d="M742 206 C736 196 748 190 742 180"/>
+          <path class="u-vapore u-vapore--2" d="M750 206 C744 194 756 188 750 176"/>
+        </g>
+        <!-- la lampada -->
+        <g style="--i:9">
+          <rect x="1044" y="229" width="38" height="7"/>
+          <path d="M1063 229 L1040 172 L1084 130"/>
+          <circle cx="1040" cy="172" r="3"/><circle cx="1084" cy="130" r="3"/>
+          <path d="M1084 130 L1112 142 L1100 162 L1074 148 Z"/>
+          <line class="u-luce" x1="1088" y1="156" x2="1066" y2="234"/><line class="u-luce" x1="1100" y1="160" x2="1104" y2="234"/>
+        </g>
+        <!-- la sedia -->
+        <g style="--i:10">
+          <path d="M1126 262 H1214 L1218 272 H1122 Z"/>
+          <path d="M1208 262 C1224 230 1226 192 1218 160 H1234 C1242 196 1238 236 1222 266"/>
+          <path d="M1142 262 V246 H1196"/>
+          <rect x="1164" y="272" width="12" height="36"/>
+          <path d="M1120 318 L1170 308 L1220 318"/>
+          <circle cx="1120" cy="328" r="7"/><circle cx="1170" cy="328" r="7"/><circle cx="1220" cy="328" r="7"/>
+          <path class="u-ombra" d="M1220 162 H1232 C1238 196 1236 230 1222 262 L1214 262 C1226 232 1228 196 1220 162 Z"/>
+        </g>
+        <!-- l'armadio dei server, coi led -->
+        <g style="--i:11">
+          <rect x="1290" y="150" width="90" height="190"/>
+          <rect x="1298" y="162" width="74" height="22"/><rect x="1298" y="192" width="74" height="22"/><rect x="1298" y="222" width="74" height="22"/><rect x="1298" y="252" width="74" height="22"/>
+          <line x1="1306" y1="168" x2="1306" y2="178"/><line x1="1312" y1="168" x2="1312" y2="178"/><line x1="1318" y1="168" x2="1318" y2="178"/><line x1="1306" y1="198" x2="1306" y2="208"/><line x1="1312" y1="198" x2="1312" y2="208"/><line x1="1318" y1="198" x2="1318" y2="208"/><line x1="1306" y1="228" x2="1306" y2="238"/><line x1="1312" y1="228" x2="1312" y2="238"/><line x1="1318" y1="228" x2="1318" y2="238"/>
+          <circle class="u-led" cx="1362" cy="173" r="3"/><circle class="u-led u-led--2" cx="1362" cy="203" r="3"/><circle class="u-led u-led--3" cx="1362" cy="233" r="3"/><circle class="u-led u-led--4" cx="1362" cy="263" r="3"/>
+          <rect class="u-ombra" x="1298" y="284" width="74" height="48"/>
+        </g>
+        <!-- la stampante, sul mobiletto -->
+        <g style="--i:12">
+          <rect x="1418" y="272" width="142" height="68"/>
+          <line x1="1489" y1="272" x2="1489" y2="340"/><circle cx="1480" cy="306" r="3"/><circle cx="1498" cy="306" r="3"/>
+          <rect x="1430" y="226" width="118" height="46" rx="4"/>
+          <path d="M1446 226 L1452 204 H1526 L1532 226"/>
+          <line x1="1440" y1="250" x2="1538" y2="250"/>
+          <circle class="u-blu" cx="1530" cy="238" r="3"/>
+          <path class="u-foglio" d="M1450 251 H1528 L1534 262 H1444 Z"/>
+        </g>
+      </svg>
+      <figcaption><span class="croce"></span>fig. — l'ufficio, in prospetto</figcaption>
+    </figure>
+    <div class="contenitore piede-righe">
+      <p>© F.R. di Busato Fausto — Via Marzabotto, 42017 Novellara (RE) · Tel. 329 158 6865 · P.IVA 01878620358 · <a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie</a> · <a href="blog.html">Blog</a></p>
+      <p class="piede-marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. VMware è un marchio di Broadcom. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
     </div>
   </footer>
-
-  <!-- ================= POP-UP ANNUNCIO ================= -->
-  <dialog class="annuncio-modal" id="annuncio-modal" aria-labelledby="annuncio-modal-titolo">
-    <button class="annuncio-modal-chiudi" type="button" aria-label="Chiudi">&times;</button>
-    <div class="annuncio-meta">
-      <span class="annuncio-data annuncio-modal-data"></span>
-      <span class="annuncio-tag annuncio-modal-tag"></span>
-    </div>
-    <h2 class="annuncio-modal-titolo" id="annuncio-modal-titolo"></h2>
-    <div class="annuncio-modal-corpo"></div>
-    <a class="btn btn-pieno annuncio-modal-link" href="#" hidden></a>
-  </dialog>
-
-  <!-- ================= AVVISO COOKIE ================= -->
-  <div class="avviso-cookie" id="avviso-cookie" role="region" aria-label="Informativa sui cookie" hidden>
-    <p>Questo sito non utilizza cookie di profilazione. Vengono impiegati solo strumenti tecnici necessari al funzionamento. Maggiori dettagli nella <a href="cookie-policy.html">Cookie Policy</a>.</p>
-    <button class="btn btn-pieno" id="chiudi-cookie">Ho capito</button>
-  </div>
-
-  <script src="assets/js/progetti.js"></script>
-  <script src="assets/js/motivi.js"></script>
-  <script src="assets/js/portfolio.js"></script>
-  <script src="assets/js/blog.js"></script>
-  <script src="assets/js/servizi-dati.js"></script>
-  <script src="assets/js/certificazioni.js"></script>
-  <script src="assets/js/recensioni.js"></script>
-  <script src="assets/js/main.js"></script>
 </body>
 </html>
