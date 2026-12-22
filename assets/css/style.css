@@ -271,26 +271,26 @@ h3{ font-size:1.18rem; font-weight:600; }
   padding:.8rem 1.5rem; border-radius:999px;
   font-family:var(--font-body); font-weight:600; font-size:.97rem;
   cursor:pointer; border:1px solid transparent;
-  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  transition:transform .2s ease, background .2s ease;
 }
 .btn:hover{ text-decoration:none; transform:translateY(-2px); }
+/* Pulsante principale: piatto, un colore solo, senza gradiente né ombra (Fausto, 2026-12-22).
+   --pieno è l'accento della pagina, scurito se è troppo chiaro per il testo bianco: a luminosità
+   .55 tutti gli accenti di oggi stanno sopra il contrasto 4,5. Un verde acceso no (scende a 4,0):
+   se un progetto ne avrà uno, va misurato. Chi non conosce oklch(from …) usa --accent-2. */
 .btn-pieno{
-  background:linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 78%, #6ea8ff));
-  color:#ffffff;
-  box-shadow:0 8px 26px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+  --pieno:var(--accent-2);
+  background:var(--pieno); color:#ffffff;
 }
-.btn-pieno:hover{ box-shadow:0 12px 32px -8px color-mix(in srgb, var(--accent) 75%, transparent); }
+@supports (color:oklch(from red l c h)){
+  .btn-pieno{ --pieno:oklch(from var(--accent) min(l, .55) c h); }
+}
+.btn-pieno:hover{ background:color-mix(in srgb, var(--pieno) 78%, #0a1220); }
 .btn-vuoto{
   border-color:var(--line-forte); color:var(--text);
   background:rgba(37,99,235,.04);
 }
 .btn-vuoto:hover{ border-color:var(--accent-line); background:var(--accent-soft); }
-/* Pulsante principale piatto: un colore solo, senza gradiente né ombra colorata
-   (decisione di Fausto del 2026-12-01). Dal 2026-12-22 lo usa solo 404.html: gli altri
-   pulsanti principali del sito sono ancora .btn-pieno. */
-.btn-piatto{ background:var(--accent); color:#ffffff; }
-.btn-piatto:hover{ background:var(--accent-2); }
-.btn-piatto:active{ transform:none; }
 
 /* Animazioni di comparsa allo scroll */
 .rivela{
@@ -2454,7 +2454,7 @@ h3{ font-size:1.18rem; font-weight:600; }
 .blocco-notte .blocco-eyebrow::before{ color:rgba(200,210,226,.45); }
 .prova-notte h3{ color:#fff; font-size:clamp(1.35rem, 2.6vw, 1.85rem); line-height:1.25; }
 .prova-testo p:not(.eyebrow){ margin:1rem 0 1.6rem; color:var(--notte-testo); }
-.btn-notte{ background:#fff; color:var(--notte); box-shadow:0 10px 28px -12px rgba(134,168,242,.6); }
+.btn-notte{ background:#fff; color:var(--notte); }
 .btn-notte:hover{ background:#eef3fd; }
 .prova-cifre{ margin:0; display:grid; }
 .prova-cifre div{

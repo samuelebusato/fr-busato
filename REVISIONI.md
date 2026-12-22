@@ -5,6 +5,35 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-22 — I pulsanti principali del sito sono piatti
+
+- **Richiesta di Fausto**: «sì, proponi i pulsanti piatti per il resto del sito», e sulla proposta
+  «Sì, procedi».
+- **Che cosa cambia per chi visita**: i pulsanti principali di tutte le pagine sono di un colore solo,
+  senza gradiente e senza ombra colorata. Dove il colore era troppo chiaro per la scritta bianca, ora
+  è più scuro. Il blu della home e di frGest è quello di prima; l'indaco di Cyberse si scurisce poco;
+  cambiano di più gli azzurri di Second Brain e del gestionale aste, e l'arancio dei resi AWS. Al
+  passaggio del mouse il pulsante si scurisce e sale di 2 punti. Forma, misure e testi non cambiano.
+  - `style.css`: `.btn-pieno` ricava il colore dall'accento della pagina, con la luminosità portata al
+    massimo a .55 (`oklch(from …)`). I browser che non la conoscono usano `--accent-2`.
+  - Il pulsante bianco «Scopri Compono» (`.btn-notte`) perde l'ombra azzurra.
+  - `404.html` torna a `.btn-pieno`, e `.btn-piatto`, nato la mattina stessa, non c'è più.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale, su 15 pagine (le fisse coi pulsanti, la 404, un servizio, i sei progetti con
+  la loro scheda, «Servizio non trovato» e «Progetto non trovato»):
+  - nessun pulsante principale ha più gradiente o ombra;
+  - contrasto della scritta fra 4,57 e 5,43, e fra 6,38 e 7,78 al passaggio del mouse (soglia 4,5).
+    Prima, sette degli otto colori erano sotto, fino a 2,14;
+  - altezze di sempre (53 px; 38 nell'avviso cookie); fuoco da tastiera visibile; a 375 px nessuno
+    scorrimento orizzontale;
+  - col colore di riserva, 3,29 per Second Brain, 4,11 per il gestionale aste e 4,50 per i resi AWS:
+    sotto o al limite della soglia, ma meglio di prima. Le altre pagine stanno sopra.
+- **In esercizio**: vedi la nota di progetto.
+- **Resta fuori**:
+  - la regola non basta per un verde acceso (scende a 4,01): oggi nessun progetto è verde;
+  - Safari e Firefox non sono stati provati;
+  - il gradiente su titoli, icone e schede, e l'ordine dei pulsanti (il principale sta a sinistra).
+
 ## 2026-12-22 — Una pagina «non trovata» del sito, al posto del messaggio di S3
 
 - **Richiesta di Fausto**: «proponi la pagina 404 personalizzata», e sulla proposta «Sì, procedi».
