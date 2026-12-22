@@ -4,9 +4,9 @@
    con i lati che si invertono a ogni riga (zig-zag).
    Il colore del progetto diventa l'accento dell'intera pagina.
 
-   Immagini per convenzione: assets/img/progetti/image_<id>/
-   con file 1,2,3 (jpg/jpeg/png/webp). L'immagine N accompagna
-   la riga N. Se manca, la riga occupa tutta la larghezza col
+   Le immagini sono quelle del campo "immagini" in progetti.js:
+   la pagina non ne cerca altre. La voce N accompagna la
+   riga N. Se manca, la riga occupa tutta la larghezza col
    solo testo; nella prima riga, in assenza di immagine, appare
    il motivo animato del progetto come pannello decorativo.
    ============================================================ */
@@ -319,26 +319,27 @@
     rigaDuo(bloccoTesto(prossimoNumero(), progetto.titoloFunzionalita || "Funzionalità principali", ul, "blocco-funzioni"), false);
   }
 
-  /* -------- Immagini: la N-esima accompagna la riga N -------- */
-  var base = "assets/img/progetti/image_" + progetto.id + "/";
-  var exts = ["webp", "jpg", "jpeg", "png"];
+  /* -------- Immagini: la voce N di "immagini" (progetti.js) accompagna la riga N -------- */
+  var immagini = progetto.immagini || [];
 
-  righe.forEach(function (r, i) { provaImmagine(r, i + 1); });
+  righe.forEach(function (r, i) {
+    if (immagini[i]) conImmagine(r, i + 1, immagini[i]);
+    else senzaImmagine(r, i + 1);
+  });
 
-  function provaImmagine(riga, idx) {
-    var e = 0;
-    (function next() {
-      if (e >= exts.length) { senzaImmagine(riga, idx); return; }
-      var img = new Image();
-      img.onload = function () {
-        img.alt = progetto.nome + " — immagine " + idx;
-        img.loading = "lazy";
-        riga.fig.appendChild(img);
-        riga.row.classList.add("con-img");
-      };
-      img.onerror = function () { e++; next(); };
-      img.src = base + idx + "." + exts[e];
-    })();
+  function conImmagine(riga, idx, percorso) {
+    var img = document.createElement("img");
+    img.alt = progetto.nome + " — immagine " + idx;
+    img.loading = "lazy";
+    /* Se il file non c'è, la riga torna come senza immagine */
+    img.onerror = function () {
+      img.remove();
+      riga.row.classList.remove("con-img");
+      senzaImmagine(riga, idx);
+    };
+    img.src = percorso;
+    riga.fig.appendChild(img);
+    riga.row.classList.add("con-img");
   }
 
   function senzaImmagine(riga, idx) {

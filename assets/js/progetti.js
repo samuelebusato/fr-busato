@@ -48,14 +48,17 @@
    inBreve     → (opzionale) tre numeri in testa alla pagina di dettaglio,
                  [{ valore, testo }], prima delle tecnologie
 
-   IMMAGINI (2-3 per progetto):
-   Ogni progetto ha una sua cartella in
-       assets/img/progetti/image_<id>/
-   Basta metterci le immagini nominate 1, 2, 3 (es. 1.jpg, 2.png):
-   compaiono da sole, in un layout dinamico, nella pagina del
-   progetto. Formati: jpg, jpeg, png, webp. Finché la cartella è
-   vuota viene mostrato un segnaposto elegante — nessuna immagine
-   rotta. Vedi il file LEGGIMI.txt dentro ogni cartella.
+   immagini    → i percorsi delle immagini del progetto, fino a tre:
+                 la prima accompagna "Il contesto", la seconda "La
+                 soluzione", la terza le funzionalità. Per saltare una
+                 riga si mette "" al suo posto. Vuoto = nessuna immagine.
+
+   IMMAGINI, come aggiungerne una:
+   1. il file va in assets/img/progetti/image_<id>/ (webp, jpg, png)
+   2. il suo percorso va scritto nel campo "immagini" del progetto, es.
+        immagini: ["assets/img/progetti/image_second-brain/1.png"]
+   Un'immagine non scritta qui non compare (dal 2026-12-22: prima la
+   pagina provava da sola tutti i nomi possibili).
 
    NOTA: i primi 3 progetti dell'array compaiono anche tra i
    "progetti in evidenza" nella home page.
@@ -95,7 +98,7 @@ const PROGETTI = [
       "Sempre allineato e sincronizzato su più dispositivi"
     ],
     tecnologie: ["Knowledge base", "Markdown & Obsidian", "Automazioni", "AI assistant", "Git"],
-    immagini: []
+    immagini: ["assets/img/progetti/image_second-brain/1.png"]
   },
   {
     id: "heleox",

@@ -58,7 +58,7 @@ aggiorna da solo.
 |---|---|---|
 | Progetti | `assets/js/progetti.js`, array `PROGETTI` | I campi sono descritti in testa al file. I **primi 3** dell'array compaiono anche in home. |
 | Il metodo | `sviluppo-software.html`, sezione `#metodo` | Testo fisso nella pagina, dopo la griglia. Le regole sui testi sono nel commento in testa alla sezione: discorsivo, onesto sull'intelligenza artificiale (la usiamo, e lo si dice), nessuna promessa che il lavoro non mantenga. |
-| Immagini di un progetto | `assets/img/progetti/image_<id>/` | File `1`, `2`, `3` (webp, jpg, jpeg o png): l'immagine N accompagna la riga N della pagina. Senza immagini si vede un segnaposto. |
+| Immagini di un progetto | `assets/img/progetti/image_<id>/` | Il file va nella cartella **e** il suo percorso va scritto nel campo `immagini` del progetto, in `assets/js/progetti.js`: la voce N accompagna la riga N della pagina. Un'immagine non scritta lì non compare. |
 | Servizi | `assets/js/servizi-dati.js`, array `SERVIZI` | Un servizio nuovo va aggiunto anche a `sitemap.xml`. Il campo opzionale `azioni` sostituisce i pulsanti in testa alla pagina. Titolo («… a Reggio Emilia»), descrizione e indirizzo canonico li mette `servizio.js`, e lo stesso fa `progetto.js` per i progetti: per questo `servizio.html` e `progetto.html` **non devono avere** un `rel="canonical"` loro. |
 | Indirizzo e telefono | Piè di pagina di **ogni** pagina, card «Dove siamo» e «Scrivici o chiamaci» nei Contatti di `index.html`, dati strutturati (JSON-LD) in testa a `index.html` | Devono dire **esattamente** ciò che dice la scheda Google dell'azienda (Via Marzabotto senza civico, 42017 Novellara, 329 158 6865): per la ricerca locale conta che coincidano. Se cambia uno, si cambiano tutti. |
 | Cyberse | `cyberse.html` (la scheda, dalla presentazione ai clienti) + riquadro `.richiamo` nella sezione Servizi di `index.html` + card in `progetti.js` (prima voce, «Disponibile per MSP», campo `pagina` verso la scheda) | Le regole sui testi sono in testa a `cyberse.html`. Le schermate in `assets/img/cyberse/` vengono solo dall'ambiente dimostrativo. `progetto.html?id=cyberse` e `servizio.html?id=cyberse` rimandano alla scheda. Il bottone «Accedi a MSP» nel menu di ogni pagina, dopo «Contatti» e con lo stesso stile, porta a `https://msp.fr-busato.it/accesso`. |
@@ -84,7 +84,7 @@ Esempio di progetto:
   soluzione: "Paragrafo 'La soluzione'.",
   funzionalita: ["Funzione 1", "Funzione 2"],
   tecnologie: ["VB.NET", "SQL"],
-  immagini: []                    // anteprima sulla card, se il progetto non ha un motivo animato
+  immagini: []                    // percorsi delle immagini, una per riga della pagina di dettaglio
 }
 ```
 

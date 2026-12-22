@@ -5,6 +5,32 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-22 — Le schede progetto non cercano più le immagini per tentativi
+
+- **Richiesta di Fausto**: «Sì, proponi» (la correzione delle immagini cercate a vuoto), e sulla
+  proposta «Sì, procedi».
+- **Che cosa cambia per chi visita**: le sei schede progetto si dispongono subito. Prima, per 0,6–1,2
+  secondi, le righe restavano su due colonne con un posto vuoto, poi si allargavano e la pagina si
+  accorciava di 110–320 px. Non ci sono più le 11 o 12 richieste a vuoto per visita, che dalla
+  mattina scaricavano ognuna l'intera pagina 404 (circa 50 KB in tutto). A pagina caricata le schede
+  sono come prima.
+- **Che cosa cambia per chi aggiorna il sito**: un'immagine nuova va messa nella cartella **e** scritta
+  nel campo `immagini` del progetto, in `progetti.js`. Una non scritta lì non compare.
+  - `progetto.js` legge quel campo: la voce N va con la riga N. Se il file indicato non esiste, la riga
+    si mostra come senza immagine.
+  - `progetti.js`: Second Brain dichiara la sua foto, l'unica che c'è. Istruzioni in testa rifatte.
+  - Tolti i sette `LEGGIMI.txt` nelle cartelle delle immagini: dicevano che le immagini «compaiono da
+    sole», e si potevano aprire dal sito.
+  - `README.md` aggiornato.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale:
+  - le sei schede a 1280 e a 375 px: nessuna richiesta a vuoto, righe a posto da subito, altezze uguali
+    a quelle del codice di prima, nessuno scorrimento orizzontale;
+  - con un file dichiarato e mancante torna il motivo animato;
+  - home, Sviluppo Software, «Progetto non trovato» e il rimando a Cyberse come prima.
+- **In esercizio**: vedi la nota di progetto.
+- **Resta fuori**: la foto di Second Brain pesa 471 KB e si può alleggerire.
+
 ## 2026-12-22 — I pulsanti principali del sito sono piatti
 
 - **Richiesta di Fausto**: «sì, proponi i pulsanti piatti per il resto del sito», e sulla proposta
