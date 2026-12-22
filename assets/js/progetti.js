@@ -56,7 +56,7 @@
    IMMAGINI, come aggiungerne una:
    1. il file va in assets/img/progetti/image_<id>/ (webp, jpg, png)
    2. il suo percorso va scritto nel campo "immagini" del progetto, es.
-        immagini: ["assets/img/progetti/image_second-brain/1.png"]
+        immagini: ["assets/img/progetti/image_second-brain/1.webp"]
    Un'immagine non scritta qui non compare (dal 2026-12-22: prima la
    pagina provava da sola tutti i nomi possibili).
 
@@ -98,7 +98,7 @@ const PROGETTI = [
       "Sempre allineato e sincronizzato su più dispositivi"
     ],
     tecnologie: ["Knowledge base", "Markdown & Obsidian", "Automazioni", "AI assistant", "Git"],
-    immagini: ["assets/img/progetti/image_second-brain/1.png"]
+    immagini: ["assets/img/progetti/image_second-brain/1.webp"]
   },
   {
     id: "heleox",

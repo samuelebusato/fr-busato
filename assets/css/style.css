@@ -94,7 +94,7 @@ a:hover{ text-decoration:underline; }
 ::selection{ background:var(--accent); color:#ffffff; }
 
 :focus-visible{
-  outline:2px solid var(--accent);
+  outline:2px solid var(--accent-scuro); /* definito con .btn-pieno */
   outline-offset:3px;
   border-radius:4px;
 }
@@ -275,17 +275,16 @@ h3{ font-size:1.18rem; font-weight:600; }
 }
 .btn:hover{ text-decoration:none; transform:translateY(-2px); }
 /* Pulsante principale: piatto, un colore solo, senza gradiente né ombra (Fausto, 2026-12-22).
-   --pieno è l'accento della pagina, scurito se è troppo chiaro per il testo bianco: a luminosità
-   .55 tutti gli accenti di oggi stanno sopra il contrasto 4,5. Un verde acceso no (scende a 4,0):
-   se un progetto ne avrà uno, va misurato. Chi non conosce oklch(from …) usa --accent-2. */
-.btn-pieno{
-  --pieno:var(--accent-2);
-  background:var(--pieno); color:#ffffff;
-}
+   --accent-scuro è l'accento della pagina, scurito se è troppo chiaro per il testo bianco: a
+   luminosità .55 tutti gli accenti di oggi stanno sopra il contrasto 4,5. Un verde acceso no
+   (scende a 4,0): se un progetto ne avrà uno, va misurato. Chi non conosce oklch(from …) usa
+   --accent-2. Lo usa anche il contorno del fuoco da tastiera (:focus-visible, in alto). */
+.btn-pieno, :focus-visible{ --accent-scuro:var(--accent-2); }
 @supports (color:oklch(from red l c h)){
-  .btn-pieno{ --pieno:oklch(from var(--accent) min(l, .55) c h); }
+  .btn-pieno, :focus-visible{ --accent-scuro:oklch(from var(--accent) min(l, .55) c h); }
 }
-.btn-pieno:hover{ background:color-mix(in srgb, var(--pieno) 78%, #0a1220); }
+.btn-pieno{ background:var(--accent-scuro); color:#ffffff; }
+.btn-pieno:hover{ background:color-mix(in srgb, var(--accent-scuro) 78%, #0a1220); }
 .btn-vuoto{
   border-color:var(--line-forte); color:var(--text);
   background:rgba(37,99,235,.04);
@@ -711,7 +710,7 @@ h3{ font-size:1.18rem; font-weight:600; }
   box-shadow:0 24px 60px -20px rgba(0,0,0,.7);
 }
 .avviso-cookie p{ margin:0; font-size:.88rem; color:var(--muted); flex:1 1 22rem; }
-.avviso-cookie .btn{ padding:.55rem 1.2rem; font-size:.88rem; }
+.avviso-cookie .btn{ min-height:44px; padding:.55rem 1.2rem; font-size:.88rem; }
 .avviso-cookie[hidden]{ display:none; }
 
 /* ------------------------------------------------------------

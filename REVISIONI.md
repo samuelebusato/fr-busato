@@ -5,6 +5,30 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-22 — Foto più leggera, «Ho capito» più alto, contorno del fuoco più scuro
+
+- **Richiesta di Fausto**: «proponi la correzione dei tre punti rimasti aperti», e sulla proposta
+  «Sì, procedi».
+- **Che cosa cambia per chi visita**:
+  - la foto della scheda Second Brain pesa 86 KB invece di 471, con le stesse dimensioni: `1.webp`,
+    qualità 0,9, al posto di `1.png`;
+  - «Ho capito», nell'avviso cookie, è alto 44 px invece di 38. L'avviso cresce di 6 px sul telefono e
+    non cambia sul computer;
+  - chi si sposta con la tastiera vede meglio il contorno dell'elemento scelto. Prima era sotto il
+    contrasto 3 in tre schede (Second Brain 1,88, gestionale aste 2,43, resi AWS 2,64); ora il minimo
+    è 4,00. Le pagine blu sono come prima.
+  - `style.css`: il contorno usa lo stesso colore scurito dei pulsanti principali. La variabile, che
+    ora serve a due cose, si chiama `--accent-scuro` invece di `--pieno`.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale: 14 pagine a 1280 px e due a 375 px (pulsanti dello stesso colore di prima,
+  avviso, nessuna richiesta a vuoto); il fuoco col tasto Tab vero su sette pagine, compresi un
+  pulsante di Cyberse nella home e quello bianco sul riquadro scuro.
+- **In esercizio**: vedi la nota di progetto.
+- **Resta fuori**:
+  - altri elementi sotto i 44 px: «Apri il menu» sul telefono (41×40), «Contatti» e «Accedi a MSP» nel
+    menu da computer (37), i filtri per anno (33), le stelle delle recensioni (29×34);
+  - Safari e Firefox non sono stati provati.
+
 ## 2026-12-22 — Le schede progetto non cercano più le immagini per tentativi
 
 - **Richiesta di Fausto**: «Sì, proponi» (la correzione delle immagini cercate a vuoto), e sulla
