@@ -21,6 +21,7 @@ Completamente responsive; le animazioni si disattivano per chi ha attivo
 ├── frgest.html              → la scheda di frGest
 ├── privacy.html             → informativa privacy (GDPR)
 ├── cookie-policy.html       → cookie policy (Linee guida Garante)
+├── 404.html                 → pagina non trovata (la restituisce CloudFront, col codice 404)
 ├── robots.txt, sitemap.xml
 ├── assets/
 │   ├── css/style.css        → tutti gli stili, compresi i @font-face
@@ -63,6 +64,7 @@ aggiorna da solo.
 | Cyberse | `cyberse.html` (la scheda, dalla presentazione ai clienti) + riquadro `.richiamo` nella sezione Servizi di `index.html` + card in `progetti.js` (prima voce, «Disponibile per MSP», campo `pagina` verso la scheda) | Le regole sui testi sono in testa a `cyberse.html`. Le schermate in `assets/img/cyberse/` vengono solo dall'ambiente dimostrativo. `progetto.html?id=cyberse` e `servizio.html?id=cyberse` rimandano alla scheda. Il bottone «Accedi a MSP» nel menu di ogni pagina, dopo «Contatti» e con lo stesso stile, porta a `https://msp.fr-busato.it/accesso`. |
 | frGest | `frgest.html` (la scheda, stessi blocchi `.cy-*` di Cyberse) + riquadro `.richiamo-frgest` nella sezione Servizi di `index.html` + card in `progetti.js` (campo `pagina`). Il segno è `assets/img/frgest.svg`, copia di quello del programma. Le regole sui testi sono nel commento in testa alla pagina. |
 | Menu «Prodotti» | La voce `.nav-gruppo` nel menu di **ogni** pagina, a fianco di «Servizi» | Porta a `#prodotti` nella home (il riquadro di Cyberse), il sottomenu alle schede. Una voce in più può schiacciare il marchio: si rimisura la barra, come dice il commento in `style.css`. |
+| Pagina non trovata | `404.html`. CloudFront la restituisce, col codice 404, per ogni indirizzo che non esiste (scheda «Error pages» della distribuzione, `docs/deploy-aws.md`) | **Tutti i percorsi partono da `/`**, perché la pagina compare a qualunque indirizzo, anche annidato come `/servizi/reti-sicure`: con un percorso relativo il CSS non si caricherebbe. Ha il menu e il piè di pagina delle altre pagine, e quando cambiano si cambiano anche qui. Ha `noindex`: niente canonico e niente `sitemap.xml`. |
 | Certificazioni | `assets/js/servizi-dati.js`, array `CERTIFICAZIONI` | Con l'array vuoto la sezione resta nascosta. |
 | Annunci del blog | `assets/data/annunci.json` | I campi sono descritti in testa a `blog.js`. |
 | Recensioni | `assets/data/recensioni.json` | Si pubblicano solo quelle approvate. Il modulo sul sito non salva nulla: apre un'email precompilata verso fausto@fr-busato.it. |

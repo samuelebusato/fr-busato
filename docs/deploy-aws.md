@@ -72,6 +72,11 @@ sull'account di default (HeleoX).
   `X-XSS-Protection`. Col piano flat-rate **Free** si possono usare solo le politiche gestite da
   AWS: una politica propria, per aggiungere `Content-Security-Policy` per esempio, chiede il
   piano Business.
+- **Error pages**, dal 2026-12-22: una risposta personalizzata per il codice **404**, con la
+  pagina `/404.html` e il codice di risposta **404** (non 200, che Google conterebbe come
+  «soft 404»), cache dell'errore 10 secondi (il valore predefinito). Si imposta solo quando
+  `404.html` è già nel bucket. Gli altri codici restano quelli di CloudFront e di S3. Per tornare
+  al messaggio di S3 si cancella la risposta nella stessa scheda.
 
 Il sito usa link espliciti `.html` e query string: nessuna rewrite necessaria.
 

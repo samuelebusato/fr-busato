@@ -5,6 +5,39 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-22 — Una pagina «non trovata» del sito, al posto del messaggio di S3
+
+- **Richiesta di Fausto**: «proponi la pagina 404 personalizzata», e sulla proposta «Sì, procedi».
+- **Che cosa cambia per chi visita**: un indirizzo che non esiste non mostra più il messaggio in
+  XML di S3 (`NoSuchKey`), ma una pagina del sito, col menu e il piè di pagina di sempre:
+  «Questa pagina non c'è», due righe su perché può succedere (un collegamento al sito di prima o
+  un errore di battitura) e due pulsanti, «Scrivici» e «Torna alla home». Il codice resta 404.
+  - `404.html`, nuova, con `noindex` e senza canonico, fuori da `sitemap.xml`. Tutti i percorsi
+    partono da `/`, perché la pagina compare anche a indirizzi annidati.
+  - `style.css`: il blocco `.non-trovata` e la variante **`.btn-piatto`**, il pulsante principale
+    pieno e piatto (un colore solo, senza gradiente né ombra colorata), come Fausto ha deciso il
+    2026-12-01. La usa solo questa pagina: gli altri pulsanti principali sono ancora `.btn-pieno`.
+  - In CloudFront, dopo il deploy, la scheda «Error pages» restituisce `/404.html` per il 404.
+- **Nel repository**: il README dice dove sta la pagina e che i suoi percorsi sono assoluti;
+  `docs/deploy-aws.md` descrive la risposta d'errore.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con un piccolo server che risponde come CloudFront (la pagina d'errore col
+  codice 404 per ogni indirizzo che non esiste):
+  - a `/servizi/reti-sicure` CSS, script, caratteri e icona si caricano;
+  - righe del testo fra 53 e 59 caratteri; pulsanti alti 53 px;
+  - nessuno scorrimento orizzontale a 300, 375 e 1280 px; a 300 px i pulsanti vanno a capo e il
+    principale sta sopra; il titolo è bilanciato su due righe a 375 px;
+  - con la tastiera il fuoco va da «Scrivici» a «Torna alla home», è visibile, e Invio porta alla home.
+- **In esercizio**: vedi la nota di progetto. Si verifica che tre indirizzi inesistenti, anche
+  annidati, rispondano 404 con la pagina nuova, che `/joomlaCMS/…` porti ancora alla home e che
+  `servizio.html?id=…` inesistente non cambi.
+- **Resta fuori**:
+  - i pulsanti principali del resto del sito, compresi quelli dei messaggi «Servizio non trovato»
+    e «Progetto non trovato», hanno ancora il gradiente;
+  - la copia su GitHub Pages userà da sola `404.html`, ma lì i percorsi assoluti non trovano il
+    CSS, perché la copia sta sotto `/fr-busato/`. Va spenta comunque;
+  - gli altri codici d'errore (403, 5xx) restano quelli di CloudFront e di S3.
+
 ## 2026-12-22 — Le intestazioni di sicurezza sono attive su CloudFront
 
 - **Richiesta di Fausto**: «proponi le intestazioni di sicurezza su CloudFront», e sulla proposta

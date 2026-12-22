@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagina non trovata — F.R. di Busato Fausto</title>
+  <meta name="robots" content="noindex">
+  <!-- La pagina d'errore del sito. CloudFront la restituisce, col codice 404, per ogni
+       indirizzo che non esiste (scheda «Error pages» della distribuzione, dal 2026-12-22).
+       Compare quindi a qualunque indirizzo, anche annidato come /servizi/reti-sicure: per
+       questo TUTTI i percorsi partono da "/". Con un percorso relativo il CSS verrebbe
+       cercato in /servizi/assets/…, arriverebbe questa stessa pagina in HTML, e con
+       X-Content-Type-Options: nosniff il browser lo scarterebbe.
+       Niente canonico, niente sitemap. Il menu va tenuto uguale a quello delle altre pagine. -->
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="sfondo" aria-hidden="true"></div>
+
+  <header class="header">
+    <nav class="nav container" aria-label="Navigazione principale">
+      <a class="marchio" href="/index.html">
+        <span class="marchio-logo">F.R.</span>
+        <span class="marchio-testo">
+          <strong>F.R. di Busato Fausto</strong>
+          <span>l'informatica al tuo servizio</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="menu">
+        <li><a href="/index.html#azienda">L'Azienda</a></li>
+        <li><a href="/index.html#servizi">Servizi</a></li>
+        <li class="nav-gruppo">
+          <a href="/index.html#prodotti">Prodotti</a>
+          <ul class="nav-sotto">
+            <li><a href="/cyberse.html">Cyberse</a></li>
+            <li><a href="/frgest.html">frGest</a></li>
+          </ul>
+        </li>
+        <li><a href="/index.html#certificazioni">Certificazioni</a></li>
+        <li><a href="/sviluppo-software.html">Sviluppo Software</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a class="nav-cta" href="/index.html#contatti">Contatti</a></li>
+        <li class="nav-voce-portale"><a class="nav-cta nav-portale" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenuto">
+    <section class="non-trovata container">
+      <p class="eyebrow">Errore 404</p>
+      <h1>Questa pagina non c'è</h1>
+      <p>L'indirizzo che hai aperto non corrisponde a nessuna pagina del sito. Forse viene da un collegamento al sito di prima, che abbiamo rifatto nel 2026, oppure contiene un errore di battitura.</p>
+      <p>Dalla home trovi servizi, prodotti e contatti. Se cercavi qualcosa di preciso, scrivici.</p>
+      <div class="non-trovata-azioni">
+        <a class="btn btn-vuoto" href="mailto:fausto@fr-busato.it">Scrivici</a>
+        <a class="btn btn-piatto" href="/index.html">Torna alla home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-legale">
+        <span>© <span id="anno-corrente"></span> F.R. di Busato Fausto — Via Marzabotto, 42017 Novellara (RE)</span>
+        <span>Tel. <a href="tel:+393291586865">329 158 6865</a> · P.IVA 01878620358</span>
+      </div>
+      <p class="footer-marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

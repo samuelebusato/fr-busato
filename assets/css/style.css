@@ -285,6 +285,12 @@ h3{ font-size:1.18rem; font-weight:600; }
   background:rgba(37,99,235,.04);
 }
 .btn-vuoto:hover{ border-color:var(--accent-line); background:var(--accent-soft); }
+/* Pulsante principale piatto: un colore solo, senza gradiente né ombra colorata
+   (decisione di Fausto del 2026-12-01). Dal 2026-12-22 lo usa solo 404.html: gli altri
+   pulsanti principali del sito sono ancora .btn-pieno. */
+.btn-piatto{ background:var(--accent); color:#ffffff; }
+.btn-piatto:hover{ background:var(--accent-2); }
+.btn-piatto:active{ transform:none; }
 
 /* Animazioni di comparsa allo scroll */
 .rivela{
@@ -679,6 +685,16 @@ h3{ font-size:1.18rem; font-weight:600; }
 .legale .aggiornamento{
   font-family:var(--font-mono); font-size:.8rem; color:var(--faint);
 }
+
+/* ------------------------------------------------------------
+   Pagina non trovata (404.html)
+   ------------------------------------------------------------ */
+.non-trovata{ max-width:40rem; padding:6rem 0 4rem; }
+.non-trovata h1{ font-size:clamp(2rem, 5vw, 3rem); margin-bottom:1.5rem; text-wrap:balance; }
+.non-trovata p:not(.eyebrow){ color:var(--muted); max-width:28rem; margin:0 0 1rem; }
+/* Il principale sta a destra; se i pulsanti vanno a capo, wrap-reverse lo porta sopra.
+   L'ordine del codice resta quello di lettura, e la tastiera lo segue. */
+.non-trovata-azioni{ display:flex; flex-wrap:wrap-reverse; gap:1rem; margin-top:2rem; }
 
 /* ------------------------------------------------------------
    Avviso cookie
