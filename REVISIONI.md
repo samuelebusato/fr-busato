@@ -5,6 +5,47 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-22 — Le intestazioni di sicurezza sono attive su CloudFront
+
+- **Richiesta di Fausto**: «proponi le intestazioni di sicurezza su CloudFront», e sulla proposta
+  «Sì, procedi».
+- **Che cosa cambia**: dalle 07:24 UTC del 2026-12-22, il comportamento predefinito della
+  distribuzione del sito (`E26HZ7V1ZVYHL1`) usa la politica gestita «SecurityHeadersPolicy»
+  (id `67f7725c-6f97-4210-82d7-5512b31e9d03`). La modifica è stata fatta dalla console AWS, non
+  dal codice. Ogni risposta di www.fr-busato.it ha ora:
+  - `Strict-Transport-Security: max-age=31536000`;
+  - `X-Content-Type-Options: nosniff`;
+  - `X-Frame-Options: SAMEORIGIN`;
+  - `Referrer-Policy: strict-origin-when-cross-origin`;
+  - `X-XSS-Protection: 1; mode=block`.
+
+  Chi visita il sito non vede differenze. Il browser che ha ricevuto HSTS usa solo HTTPS per un
+  anno. Senza `includeSubDomains`, gli altri sottodomini non cambiano.
+- **Nel repository**: `docs/profilo.md` dice che le intestazioni ci sono e che la verifica di SI3
+  passa. `docs/deploy-aws.md` dà la politica come attiva, con il limite del piano Free.
+- **Migrazioni**: nessuna.
+- **Prove**, prima di cambiare (2026-12-21):
+  - tutti i file JS e CSS del sito, e un file per ogni altro tipo, sono serviti col `Content-Type`
+    giusto, quindi `nosniff` non blocca niente;
+  - nessuna pagina del sito, di frGest o di MSP incorpora www.fr-busato.it in un iframe;
+  - `fr-busato.it` senza www è reindirizzato da Aruba (`aruba-proxy`) con un certificato suo: non
+    passa da CloudFront.
+- **In esercizio**, verificato dopo il salvataggio:
+  - le cinque intestazioni compaiono su 12 risposte: home, Cyberse, frGest, una pagina servizio,
+    JS, CSS, JSON, font, immagine, `sitemap.xml`, `robots.txt` e la 404, anche su quelle servite
+    dalla cache di CloudFront;
+  - le ETag sono le stesse di prima, e la home risponde ancora 304 alla richiesta condizionata;
+  - nel browser, home, Cyberse e la pagina «Fornitura hardware e software» si caricano senza
+    errori in console e senza risorse fallite;
+  - i reindirizzamenti HTTP → HTTPS, di Aruba e di CloudFront, funzionano come prima.
+- **Per tornare indietro**: nella console AWS, comportamento predefinito → «Response headers
+  policy» → None. Resta solo il ricordo di HSTS nei browser che l'hanno ricevuto.
+- **Resta fuori**:
+  - `Content-Security-Policy` e `Permissions-Policy`, che chiedono una politica propria, quindi
+    il piano Business;
+  - HSTS su `fr-busato.it` senza www, che dipende dal reindirizzamento di Aruba;
+  - la pagina 404, ancora quella grezza di S3.
+
 ## 2026-11-18 — Il profilo non dice più che ci sono le intestazioni di sicurezza
 
 - **Richiesta di Fausto**: «Sì, correggi», sulla riga di `docs/profilo.md` trovata falsa durante il

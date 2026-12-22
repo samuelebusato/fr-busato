@@ -65,8 +65,13 @@ sull'account di default (HeleoX).
   **Custom SSL certificate** (quello del §4).
 - **Default root object**: `index.html`.
 - **Price class**: North America and Europe.
-- Consigliato — **Response headers policy: SecurityHeadersPolicy** (managed):
-  HSTS, X-Content-Type-Options, X-Frame-Options ecc.
+- **Response headers policy: SecurityHeadersPolicy** (managed), attiva dal 2026-12-22 sul
+  comportamento predefinito della distribuzione del sito. Mette su ogni risposta, 404 comprese:
+  HSTS (`max-age=31536000`, senza `includeSubDomains`), `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin` e
+  `X-XSS-Protection`. Col piano flat-rate **Free** si possono usare solo le politiche gestite da
+  AWS: una politica propria, per aggiungere `Content-Security-Policy` per esempio, chiede il
+  piano Business.
 
 Il sito usa link espliciti `.html` e query string: nessuna rewrite necessaria.
 
