@@ -5,6 +5,55 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-24 — Il sito rifatto da capo nell'aspetto (sul ramo `nuova-veste`, non in esercizio)
+
+- **Richiesta di Fausto**: «provi a farmi una proposta per un aspetto grafico premium e che non sembri
+  fatto da una AI?», poi «deve essere professionale, elegante, chiaro». Sul disegno: «i loghi di partner
+  e certificazioni devono rimanere», «sotto al logo mantieni lo slogan», «rendiamo meno piatto l'aspetto
+  complessivo», «certificazioni subito dopo cosa facciamo», «stringi le certificazioni», «metti anche una
+  schermata di frgest». Il via al codice: «procedi con il codice sul ramo a parte».
+- **Che cosa cambia per chi visita**:
+  - un'idea sola, tante cose bianche e una blu, in diciassette immagini 3D fatte per il sito, tutte con la
+    stessa luce. Il blu resta per ciò su cui si agisce;
+  - la home ha testi nuovi e più corti, in quest'ordine: apertura, partner, servizi, certificazioni,
+    prodotti, progetti, azienda, domande frequenti, contatti. Le altre pagine tengono i loro testi e
+    cambiano impaginazione;
+  - il menu ha sei voci e nessun sottomenu; sul telefono si apre con «Menu»;
+  - i progetti sono un elenco, intero anche in home, col filtro per anno in Sviluppo software;
+  - gli annunci del blog si aprono sul posto; le recensioni hanno la loro pagina, `recensioni.html`,
+    e il modulo dice campo per campo che cosa manca;
+  - `frgest.html` ha la sua prima schermata, il cruscotto dell'azienda dimostrativa;
+  - non ci sono più lo sfondo animato, il terminale, i contatori, la barra di avanzamento e le comparse
+    allo scorrimento;
+  - indirizzi, titoli, descrizioni, canonici e dati strutturati sono quelli di prima.
+- **Che cosa cambia per chi aggiorna il sito**:
+  - `style.css` riscritto (1.090 righe invece di 2.590): i colori stanno solo nei nomi dichiarati in testa;
+  - nuovo `pezzi.js`, con i blocchi che le pagine generate hanno in comune; tolti `motivi.js` e
+    `metodo.js`;
+  - in `progetti.js` ci sono `sintesi` e `foto`, e `immagini` porta anche testo alternativo e misure;
+    non ci sono più `colore`, `dimensione` ed `evidenza`. In `servizi-dati.js` c'è `foto` e non c'è più
+    `azioni`. I testi non sono cambiati. `README.md` aggiornato.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome:
+  - 22 indirizzi (le undici pagine, i servizi, i progetti, gli `id` inesistenti) a 23 larghezze da 320 a
+    2560 px: nessuno scorrimento orizzontale, niente testo tagliato, corpo mai sotto i 16 px salvo la nota
+    sui marchi, aree di tocco di almeno 44 px, contrasto minimo 5,17, un solo `h1`, nessuna immagine
+    mancante, nessun collegamento o ancora interna a vuoto;
+  - teste a confronto con quelle di `main` su 24 indirizzi: uguali, dati strutturati compresi;
+  - i rimandi di Cyberse e frGest; il menu del telefono (scelta, Esc, tocco fuori); il filtro per anno;
+    il modulo delle recensioni coi campi vuoti; l'avviso cookie, che si ricorda di essere stato chiuso;
+    il tasto Tab; la console senza errori;
+  - parole di privacy e cookie policy uguali a prima.
+- **In esercizio**: no. Va online tutto insieme, quando Fausto lo dice.
+- **Resta fuori**:
+  - Safari, Firefox e un telefono vero non sono stati provati;
+  - l'email composta dal modulo delle recensioni non è stata aperta in un programma di posta;
+  - le cinque schermate interne di Cyberse hanno l'aspetto che il programma aveva prima;
+  - i testi di `frgest.html` non parlano ancora del menu ad aree e dei moduli da accendere per azienda;
+  - file rimasti senza uso, non cancellati: `jetbrains-mono-latin-ext.woff2`, `heleox-logo.png`,
+    `acronis-logo.svg`;
+  - la brochure e i programmi Cyberse e frGest restano col loro aspetto.
+
 ## 2026-12-22 — Foto più leggera, «Ho capito» più alto, contorno del fuoco più scuro
 
 - **Richiesta di Fausto**: «proponi la correzione dei tre punti rimasti aperti», e sulla proposta

@@ -74,555 +74,351 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-  <div class="progresso" id="progresso" aria-hidden="true"></div>
-  <div class="sfondo" aria-hidden="true"></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="orb orb-a" aria-hidden="true"></div>
-  <div class="orb orb-b" aria-hidden="true"></div>
-
-  <header class="header">
-    <nav class="nav container" aria-label="Navigazione principale">
-      <a class="marchio" href="index.html">
-        <span class="marchio-logo">F.R.</span>
-        <span class="marchio-testo">
-          <strong>F.R. di Busato Fausto</strong>
-          <span>l'informatica al tuo servizio</span>
-        </span>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="menu">
-        <li><a href="#azienda">L'Azienda</a></li>
-        <li><a href="#servizi">Servizi</a></li>
-        <li class="nav-gruppo">
-          <a href="#prodotti">Prodotti</a>
-          <ul class="nav-sotto">
-            <li><a href="cyberse.html">Cyberse</a></li>
-            <li><a href="frgest.html">frGest</a></li>
+  <div class="pagina" id="inizio">
+    <header class="testata dentro">
+      <a class="marchio" href="#inizio"><img src="assets/img/favicon.svg" alt="" width="40" height="40"><span class="nome-ditta">F.R. di Busato Fausto<small>l’informatica al tuo servizio</small></span></a>
+      <nav class="voci" aria-label="Navigazione principale">
+        <a href="#servizi">Servizi</a>
+        <a href="#prodotti">Prodotti</a>
+        <a href="#progetti">Progetti</a>
+        <a href="#azienda">L’azienda</a>
+        <a href="#contatti">Contatti</a>
+        <a class="accesso" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Navigazione principale">
+          <ul>
+            <li><a href="#servizi">Servizi</a></li>
+            <li><a href="#prodotti">Prodotti</a></li>
+            <li><a href="#progetti">Progetti</a></li>
+            <li><a href="#azienda">L’azienda</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+            <li><a href="https://msp.fr-busato.it/accesso">Accedi a MSP</a></li>
           </ul>
-        </li>
-        <li><a href="#certificazioni">Certificazioni</a></li>
-        <li><a href="sviluppo-software.html">Sviluppo Software</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="#recensioni">Recensioni</a></li>
-        <li><a class="nav-cta" href="#contatti">Contatti</a></li>
-        <li class="nav-voce-portale"><a class="nav-cta nav-portale" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="contenuto">
-
-    <!-- ================= HERO ================= -->
-    <section class="hero container">
-      <div>
-        <p class="eyebrow entra">Dal 2000 · Novellara (RE)</p>
-        <h1 class="entra" data-passo="1"><span class="tw-word-h1" id="tw-title-word" aria-hidden="true">L'informatica</span><span class="tw-caret-h1" aria-hidden="true"></span><span class="sr-only">L'informatica</span><br>al <span class="gradiente">tuo servizio</span>.</h1>
-        <p class="hero-lead entra" data-passo="2">
-          Sviluppo software su misura, reti sicure e consulenza informatica e privacy
-          per la tua azienda. Oltre venticinque anni di esperienza al fianco delle imprese,
-          con soluzioni concrete e un supporto sempre raggiungibile.
-        </p>
-        <div class="hero-azioni entra" data-passo="3">
-          <a class="btn btn-pieno" href="#servizi">Scopri i servizi</a>
-          <a class="btn btn-vuoto" href="sviluppo-software.html">Sviluppo software →</a>
+        </nav>
+      </details>
+    </header>
+    <main id="contenuto">
+      <div class="apertura">
+        <picture>
+          <source media="(max-width:760px)" srcset="assets/img/foto/apertura-telefono.webp" width="1170" height="983">
+          <img class="foto" src="assets/img/foto/apertura.webp" alt="" width="2560" height="1350" fetchpriority="high">
+        </picture>
+        <div class="parole dentro">
+          <h1>L’informatica della tua azienda, in ordine.</h1>
+          <p>Reti, programmi su misura, assistenza e privacy per le imprese di Reggio Emilia e Modena.</p>
+          <div class="gesti">
+            <a class="btn" href="tel:+393291586865">Chiama 329 158 6865</a>
+            <a class="btn btn-blu" href="mailto:fausto@fr-busato.it?subject=Richiesta%20di%20preventivo">Chiedi un preventivo</a>
+          </div>
         </div>
-        <p class="hero-nota entra" data-passo="4">
-          <span><b>25+</b> anni di attività</span>
-          <span><b>Software</b> su misura</span>
-          <span><b>Reti sicure</b> &amp; privacy</span>
-        </p>
       </div>
 
-      <div class="terminale entra" data-passo="5" id="terminale" aria-hidden="true">
-        <div class="terminale-barra">
-          <i></i><i></i><i></i>
-          <em>fr-busato — console</em>
-        </div>
-        <div class="terminale-corpo" id="term-body"></div>
-      </div>
-    </section>
-
-    <!-- ================= PARTNER STRISCIA =================
-         Regole dei produttori: Second Brain, 01 Tecnica/marchi-dei-partner-punto-di-ingresso.
-         - Logo solo dove è concesso, dal file ufficiale e senza modifiche, filtri, forme
+      <!-- ================= PARTNER =================
+           Regole dei produttori: Second Brain, 01 Tecnica/marchi-dei-partner-punto-di-ingresso.
+           - Logo solo dove è concesso, dal file ufficiale e senza modifiche, filtri, forme
            attorno o animazioni: Microsoft (senza licenza solo accanto al logo di un altro
            fornitore con un rapporto simile, qui Acronis) e Acronis.
-         - Acronis: un badge per ciascuna delle due posizioni di F.R., Authorized Service
+           - Acronis: un badge per ciascuna delle due posizioni di F.R., Authorized Service
            Provider (dal 2026-10-30; prima Registered) e Authorized Reseller, dal Partner
            Portal, ridotti in proporzione dai file
            @4x. Contengono il simbolo Acronis, la «A» a doppia barra, e reggono la condizione di
            Microsoft. Livello cambiato → badge nuovo.
-         - Dell, WatchGuard (fino al livello Silver) e Lenovo: solo il nome, in testo, finché
+           - Dell, WatchGuard (fino al livello Silver) e Lenovo: solo il nome, in testo, finché
            non c'è il logo del livello scaricato dal loro portale partner.
-         - Adobe: il badge del livello, «Registered Reseller», dal portale Partner Connection,
+           - Adobe: il badge del livello, «Registered Reseller», dal portale Partner Connection,
            ridotto in proporzione e mai ritagliato. Guida del marchio per i partner (22/06/2026):
            ogni uso si fa approvare prima da brand@adobe.com; altezza minima del riquadro 54px
            (il PNG ha attorno l'ombra trasparente: a 68px il riquadro ne fa circa 57); spazio
            libero pari a metà dell'altezza; da solo, secondario al marchio di F.R.
-         - Niente link ai siti dei produttori: Dell vieta i marchi come link senza approvazione.
-         - Accanto a ciascuno, il rapporto vero col suo nome. -->
-    <div class="partner-striscia" id="partner">
-      <div class="container">
-        <p class="partner-titolo">Rivenditori e partner di canale</p>
-        <ul class="partner-elenco" aria-label="Rivenditori e partner di canale">
-          <li class="partner">
-            <img class="partner-logo" src="assets/img/partner/microsoft-logo.png" alt="Microsoft" width="2008" height="900" decoding="async">
-            <span class="partner-rapporto">Rivenditore</span>
+           - Niente link ai siti dei produttori: Dell vieta i marchi come link senza approvazione.
+           - Accanto a ciascuno, il rapporto vero col suo nome. -->
+      <section class="partner dentro" id="partner">
+        <h2>Rivenditori e partner di canale</h2>
+        <ul>
+          <li class="p-ms">
+            <img src="assets/img/partner/microsoft-logo.png" alt="Microsoft" width="2008" height="900" loading="lazy">
+            <span>Rivenditore</span>
           </li>
-          <li class="partner">
-            <img class="partner-badge partner-badge-adobe" src="assets/img/partner/adobe-registered-reseller.png" alt="Adobe Registered Reseller" width="320" height="136" decoding="async">
+          <li class="p-ad"><img src="assets/img/partner/adobe-registered-reseller.png" alt="Adobe Registered Reseller" width="320" height="136" loading="lazy"></li>
+          <li class="p-de">
+            <strong>Dell Technologies</strong>
+            <span>Authorized Partner</span>
           </li>
-          <li class="partner">
-            <span class="partner-nome">Dell Technologies</span>
-            <span class="partner-rapporto">Authorized Partner</span>
+          <li class="p-wg">
+            <strong>WatchGuard<sup>®</sup></strong>
+            <span>Partner WatchGuardONE</span>
           </li>
-          <li class="partner">
-            <span class="partner-nome">WatchGuard<sup>®</sup></span>
-            <span class="partner-rapporto">Partner WatchGuardONE</span>
+          <li class="p-le">
+            <strong>Lenovo</strong>
+            <span>Business Partner</span>
           </li>
-          <li class="partner">
-            <span class="partner-nome">Lenovo</span>
-            <span class="partner-rapporto">Business Partner</span>
-          </li>
-          <!-- Acronis in fondo: una voce sola con le due posizioni di F.R. -->
-          <li class="partner partner-badge-coppia">
-            <img class="partner-badge" src="assets/img/partner/acronis-authorized-service-provider.png" alt="Acronis® Authorized Service Provider" width="454" height="128" decoding="async">
-            <img class="partner-badge" src="assets/img/partner/acronis-authorized-reseller.png" alt="Acronis® Authorized Reseller" width="454" height="128" decoding="async">
-          </li>
+          <li class="p-as"><img src="assets/img/partner/acronis-authorized-service-provider.png" alt="Acronis® Authorized Service Provider" width="454" height="128" loading="lazy"></li>
+          <li class="p-ar"><img src="assets/img/partner/acronis-authorized-reseller.png" alt="Acronis® Authorized Reseller" width="454" height="128" loading="lazy"></li>
         </ul>
-      </div>
-    </div>
+      </section>
 
-    <!-- ================= AZIENDA ================= -->
-    <section class="sezione container" id="azienda">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">L'Azienda</p>
-        <h2>Un partner informatico, non un semplice fornitore.</h2>
-      </div>
-      <div class="azienda-griglia">
-        <div class="azienda-testo rivela">
-          <p>
-            <strong>F.R. di Busato Fausto</strong> è un'impresa individuale nata nel marzo 2000
-            in provincia di Reggio Emilia. Il titolare, Fausto Busato, lavora in ambito informatico dal 1996 al fianco
-            di aziende del territorio.
-          </p>
-          <p>
-            Negli anni l'attività si è ampliata: consulenza per l'acquisto di prodotti informatici,
-            realizzazione di reti, pagine web, <strong>software personalizzato e soluzioni AI su misura</strong>.
-          </p>
-          <p>
-            Oggi, anche grazie a diverse collaborazioni, siamo in grado di affiancare il cliente
-            in un mondo — quello informatico — in continua evoluzione, individuando le soluzioni
-            più consone al suo modo di lavorare.
-          </p>
-        </div>
-        <div class="pannello-dati rivela" data-ritardo="1">
-          <div class="dato">
-            <span class="dato-num" data-conta="2000">2000</span>
-            <span class="dato-desc">Anno di fondazione dell'azienda a Novellara, nel cuore della provincia reggiana.</span>
-          </div>
-          <div class="dato">
-            <span class="dato-num" data-conta="1996">1996</span>
-            <span class="dato-desc">Inizio delle prime collaborazioni informatiche e di disegno tecnico con le aziende del territorio.</span>
-          </div>
-          <div class="dato">
-            <span class="dato-num" data-conta="6">6</span>
-            <span class="dato-desc">Rivenditori e partner di canale di Microsoft, Adobe, Dell Technologies, WatchGuard, Acronis e Lenovo.</span>
-          </div>
-          <div class="dato">
-            <span class="dato-num" data-conta="5">5</span>
-            <span class="dato-desc">Certificazioni ufficiali su protezione dei dati e virtualizzazione (Acronis e VMware) e sul BIM: Fausto Busato è CDE Manager certificato ICMQ, n° 26-02391. Per privacy e NIS2, la formazione con Federprivacy e Wolters Kluwer.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SERVIZI ================= -->
-    <section class="sezione container" id="servizi">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Prodotti e Servizi</p>
-        <h2>Tutto ciò che serve alla tua infrastruttura.</h2>
-        <p class="sottotitolo">Dall'assistenza quotidiana allo sviluppo di soluzioni su misura: un unico interlocutore che segue a 360 gradi l'informatica, la sicurezza e la conformità della tua azienda.</p>
-      </div>
-
-      <!-- Servizi in evidenza -->
-      <div class="servizi-evidenza">
-        <a class="servizio servizio-focus rivela" href="sviluppo-software.html">
-          <span class="servizio-focus-tag">In evidenza</span>
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <h3>Sviluppo Software</h3>
-          <p>Gestionali, automazioni, applicazioni web, soluzioni cloud e di intelligenza artificiale (AI): software su misura progettato attorno al tuo modo di lavorare, dall'analisi dei requisiti fino all'implementazione.</p>
-          <span class="servizio-link">Scopri i progetti →</span>
-        </a>
-        <a class="servizio servizio-focus rivela" href="servizio.html?id=consulenza-assistenza" data-ritardo="1">
-          <span class="servizio-focus-tag">In evidenza</span>
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3>Consulenza e Assistenza</h3>
-          <p>Individuiamo con te le soluzioni più consone alle tue esigenze e ti seguiamo nella loro realizzazione, con interventi rapidi anche in assistenza remota.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-        <a class="servizio servizio-focus rivela" href="servizio.html?id=fornitura-hardware" data-ritardo="2">
-          <span class="servizio-focus-tag">In evidenza</span>
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
-          </div>
-          <h3>Fornitura Hardware e Software</h3>
-          <p>Dopo un'attenta valutazione delle esigenze forniamo PC, server, componenti e accessori dei marchi più prestigiosi, insieme ai software più adatti alla tua attività.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-        <a class="servizio servizio-focus rivela" href="servizio.html?id=privacy-conformita" data-ritardo="3">
-          <span class="servizio-focus-tag">In evidenza</span>
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          </div>
-          <h3>Consulenza Privacy e GDPR</h3>
-          <p>Ti affianchiamo nell'adeguamento a GDPR e alla direttiva NIS2: analisi dei rischi, procedure e misure di sicurezza per la protezione dei dati aziendali.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-      </div>
-
-      <!-- Altri servizi -->
-      <div class="servizi-secondari">
-        <a class="servizio rivela" href="servizio.html?id=reti-sicure">
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h3>Reti sicure</h3>
-          <p>Progettazione e gestione di reti aziendali protette: segmentazione, backup, filtro dei contenuti e difesa dei dati con soluzioni WatchGuard e Acronis.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-        <a class="servizio rivela" href="servizio.html?id=privacy-conformita" data-ritardo="1">
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </div>
-          <h3>Monitoraggio siti web e conformità</h3>
-          <p>Teniamo sotto controllo domini e siti web e ti segnaliamo con regolarità i problemi di sicurezza e di conformità alle norme, con indicazioni chiare su come intervenire.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-        <a class="servizio rivela" href="servizio.html?id=assistenza-hardware" data-ritardo="2">
-          <div class="servizio-icona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          </div>
-          <h3>Assistenza Hardware</h3>
-          <p>Ricerca e soluzione dei guasti negli apparati informatici aziendali, primi fra tutti PC e server, con interventi puntuali e celeri.</p>
-          <span class="servizio-link">Scopri di più →</span>
-        </a>
-      </div>
-
-
-      <!-- ===== Cyberse: il nostro prodotto per la documentazione di rete =====
-           Testi solo su cose costruite e in esercizio (vedi le regole in testa
-           a cyberse.html). La scheda completa è cyberse.html.
-           La voce «Prodotti» del menu punta qui. -->
-      <div class="richiamo rivela" id="prodotti">
-        <div class="richiamo-testo">
-          <p class="eyebrow">Prodotto · Cyberse</p>
-          <h3 class="richiamo-titolo"><span class="gradiente">Cyberse</span>: la documentazione di rete che si aggiorna da sola</h3>
-          <p>Chi gestisce l'informatica di altre aziende custodisce decine di reti, e di solito le affida a documenti che invecchiano il giorno dopo averli scritti. Cyberse li sostituisce con un archivio vivo: legge da solo le console e gli apparati già in uso, tiene le password in una cassaforte a parte e segnala da solo backup saltati, PC senza antivirus e account a rischio.</p>
-          <div class="richiamo-annuncio">
-            <span class="richiamo-badge">✦ In esercizio</span>
-            <p>Lo usiamo ogni giorno sulle reti dei nostri clienti. <strong>Sei un MSP?</strong> Proviamolo su un tuo cliente.</p>
-          </div>
-          <div class="richiamo-azioni">
-            <a class="btn btn-pieno" href="cyberse.html">Scopri Cyberse →</a>
-            <a class="btn btn-vuoto" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a>
-          </div>
-        </div>
-        <div class="richiamo-vetrina" aria-hidden="true">
-          <div class="richiamo-marchio">
-            <img src="assets/img/cyberse-logo.jpg" alt="Cyberse" width="1200" height="630" decoding="async">
-          </div>
-          <ul class="richiamo-check">
-            <li><i></i>Si aggiorna leggendo la rete</li>
-            <li><i></i>Password in cassaforte</li>
-            <li><i></i>Segnala da solo che cosa non va</li>
-            <li><i></i>Ogni cliente separato dagli altri</li>
+      <!-- ================= SERVIZI ================= -->
+      <section class="servizi" id="servizi">
+        <div class="dentro">
+          <h2>Che cosa facciamo</h2>
+          <ul>
+            <li>
+              <h3><a href="sviluppo-software.html">Sviluppo software</a></h3>
+              <p>Gestionali, automazioni e applicazioni web fatti sul tuo modo di lavorare.</p>
+            </li>
+            <li>
+              <h3><a href="servizio.html?id=reti-sicure">Reti sicure</a></h3>
+              <p>Reti separate, backup e firewall, con WatchGuard e Acronis.</p>
+            </li>
+            <li>
+              <h3><a href="servizio.html?id=consulenza-assistenza">Consulenza e assistenza</a></h3>
+              <p>Scegliamo insieme la soluzione e ti seguiamo, anche in remoto.</p>
+            </li>
+            <li>
+              <h3><a href="servizio.html?id=assistenza-hardware">Assistenza hardware</a></h3>
+              <p>Cerchiamo il guasto su PC, server e apparati, e lo risolviamo in fretta.</p>
+            </li>
+            <li>
+              <h3><a href="servizio.html?id=privacy-conformita">Privacy, GDPR e NIS2</a></h3>
+              <p>Analisi dei rischi, procedure e misure per proteggere i dati.</p>
+            </li>
+            <li>
+              <h3><a href="servizio.html?id=privacy-conformita">Monitoraggio siti e domini</a></h3>
+              <p>Li teniamo d’occhio da fuori, e ti diciamo che cosa sistemare.</p>
+            </li>
+            <li>
+              <h3><a href="servizio.html?id=fornitura-hardware">Fornitura hardware e software</a></h3>
+              <p>PC, server e programmi, scelti dopo aver guardato che cosa ti serve davvero.</p>
+            </li>
+            <li class="dubbio">
+              <h3><a href="#contatti">Non sai da dove partire?</a></h3>
+              <p>Raccontaci il problema. A capire quale servizio serve ci pensiamo noi.</p>
+            </li>
           </ul>
         </div>
-      </div>
+      </section>
 
-      <!-- ===== frGest: il nostro gestionale per le piccole aziende =====
-           Testi solo su cose costruite e in esercizio (vedi le regole in testa
-           a frgest.html). La scheda completa è frgest.html -->
-      <div class="richiamo richiamo-frgest rivela">
-        <div class="richiamo-testo">
-          <p class="eyebrow">Prodotto · frGest</p>
-          <h3 class="richiamo-titolo"><span class="gradiente">frGest</span>: dal preventivo all'incasso, tutto in un posto solo</h3>
-          <p>Una piccola azienda scrive bolle e fatture, e poi rifà su un foglio a parte scadenze, IVA e previsione della banca. Con frGest un documento, quando lo si emette, muove da solo magazzino, IVA e scadenze, e le fatture dei fornitori si caricano dai file dell'intermediario invece di ribatterle. Si lavora dal browser, anche in più persone insieme.</p>
-          <div class="richiamo-annuncio">
-            <span class="richiamo-badge">✦ Nuova versione web</span>
-            <p>Rifatto da capo e online da settembre 2026. <strong>Usi già il frGest di prima?</strong> Si parte da una prova sul tuo archivio.</p>
-          </div>
-          <div class="richiamo-azioni">
-            <a class="btn btn-pieno" href="frgest.html">Scopri frGest →</a>
-            <a class="btn btn-vuoto" href="https://frgest.fr-busato.it/">Accedi a frGest</a>
-          </div>
+      <!-- ================= CERTIFICAZIONI (le riempie certificazioni.js, dai dati di servizi-dati.js) ================= -->
+      <section class="certi" id="certificazioni" data-certificazioni="home" hidden>
+        <div class="dentro">
+          <h2>Certificazioni e formazione</h2>
+          <ul></ul>
         </div>
-        <div class="richiamo-vetrina" aria-hidden="true">
-          <div class="richiamo-marchio fg-marchio">
-            <img src="assets/img/frgest.svg" alt="" width="48" height="48" decoding="async">
+      </section>
+
+      <!-- ================= PRODOTTI =================
+           Cyberse, frGest e Compono. Testi solo su cose costruite e in esercizio: le regole sono in
+           testa a cyberse.html e a frgest.html, e nel commento di Compono in progetti.js. La voce
+           «Prodotti» del menu punta qui. -->
+      <section class="cyberse" id="prodotti">
+        <div class="dentro">
+          <div class="testa">
             <div>
-              <strong>frGest</strong>
-              <span>Preventivo → Fattura → Incasso</span>
+              <h2>Cyberse</h2>
+              <p class="guida">La documentazione di rete che si aggiorna da sola.</p>
+            </div>
+            <div>
+              <p>Legge le console e gli apparati già in uso, tiene le password in una cassaforte a parte e segnala i backup saltati, i PC senza antivirus e gli account a rischio.</p>
+              <p>Lo usiamo ogni giorno sulle reti dei nostri clienti. Se sei un MSP, si parte da una prova su un tuo cliente.</p>
+              <a class="btn" href="cyberse.html">Scopri Cyberse</a>
             </div>
           </div>
-          <ul class="richiamo-check">
-            <li><i></i>Dal browser, in più persone insieme</li>
-            <li><i></i>Fatture elettroniche, nei due sensi</li>
-            <li><i></i>IVA e scadenze dagli stessi documenti</li>
-            <li><i></i>Il magazzino, col suo costo vero</li>
-          </ul>
         </div>
-      </div>
-
-    </section>
-
-    <!-- ================= CERTIFICAZIONI ================= -->
-    <section class="sezione container" id="certificazioni" data-cert-sezione hidden>
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Certificazioni e formazione</p>
-        <h2>Competenze documentate, non solo dichiarate.</h2>
-        <p class="sottotitolo">Certificazioni ufficiali rilasciate da enti e produttori riconosciuti e formazione specialistica: privacy e conformità normativa, protezione dei dati, continuità operativa, virtualizzazione e gestione delle informazioni nel BIM.</p>
-      </div>
-      <div class="certificazioni-griglia rivela" data-ritardo="1"></div>
-    </section>
-
-    <!-- ================= SVILUPPO SOFTWARE (anteprima) ================= -->
-    <section class="sezione container" id="sviluppo-software">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Sviluppo Software</p>
-        <h2>Progetti nati dalle esigenze reali delle aziende.</h2>
-        <p class="sottotitolo">Una selezione dei software che abbiamo sviluppato. Ogni progetto racconta un problema concreto e la soluzione costruita su misura per risolverlo.</p>
-      </div>
-      <div class="bento" id="featured-grid" aria-label="Progetti in evidenza"></div>
-      <p style="margin-top:2.2rem" class="rivela">
-        <a class="btn btn-vuoto" href="sviluppo-software.html">Vedi tutti i progetti →</a>
-      </p>
-
-    </section>
-
-    <!-- ================= ASSISTENZA REMOTA ================= -->
-    <section class="sezione container">
-      <div class="callout rivela">
-        <div>
-          <p class="eyebrow">Assistenza Remota</p>
-          <h2>Un problema urgente? Ci colleghiamo subito.</h2>
-          <p>Il servizio di assistenza remota consente di risolvere i piccoli problemi in modo rapido e con la partecipazione dell'operatore, senza attendere un intervento in sede.</p>
-        </div>
-        <a class="btn btn-pieno" href="https://logins.livecare.net/liveletexecustomunified/DDG7D1416OT0S9K1" target="_blank" rel="noopener noreferrer">Contatta un operatore</a>
-      </div>
-    </section>
-
-    <!-- ================= BLOG / ANNUNCI ================= -->
-    <section class="sezione container" id="blog">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Blog &amp; Annunci</p>
-        <h2>Ultime novità.</h2>
-        <p class="sottotitolo">Progetti, servizi e iniziative: gli annunci più recenti di F.R. di Busato Fausto.</p>
-      </div>
-      <div class="blog-griglia blog-anteprima" id="blog-anteprima" data-limite="2" aria-label="Ultimi annunci"></div>
-      <p class="blog-vuoto" id="blog-vuoto" hidden></p>
-      <p style="margin-top:2.2rem" class="rivela">
-        <a class="btn btn-vuoto" href="blog.html">Vai al blog →</a>
-      </p>
-    </section>
-
-    <!-- ================= FAQ ================= -->
-    <section class="sezione container" id="faq">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Domande frequenti</p>
-        <h2>Le risposte alle domande più comuni.</h2>
-      </div>
-      <div class="faq rivela">
-        <details class="faq-item">
-          <summary>Da quando siete attivi e dove operate?</summary>
-          <p>Siamo attivi dal 2000, con sede a Novellara (RE). Lavoriamo al fianco delle aziende del territorio reggiano e non solo, anche da remoto.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Lavorate solo con grandi aziende?</summary>
-          <p>No. Ci rivolgiamo soprattutto a piccole e medie imprese, studi professionali e attività che cercano un riferimento informatico affidabile.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Offrite assistenza da remoto?</summary>
-          <p>Sì. Per gli interventi urgenti ci colleghiamo subito al tuo computer, con il tuo consenso e la partecipazione dell'operatore.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Sviluppate software su misura?</summary>
-          <p>Sì. Realizziamo gestionali, automazioni e applicazioni web e cloud costruite sulle esigenze reali della tua azienda.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Vi occupate anche di privacy e sicurezza?</summary>
-          <p>Sì. Ci occupiamo di reti sicure, adeguamento a GDPR e NIS2 e monitoraggio di siti e domini per sicurezza e conformità.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Avete certificazioni ufficiali?</summary>
-          <p>Sì: certificazioni sulla protezione dei dati e sul rilevamento delle minacce (Acronis Cyber Protect ed EDR) e sulla virtualizzazione (VMware). Fausto Busato ha la certificazione del personale ICMQ di Esperto in Building Information Modeling, specializzazione CDE Manager (UNI 11337-7:2018 e UNI/PdR 78:2020), certificato n° 26-02391 con scadenza 27/10/2031: gestisce l'ambiente di condivisione dei dati di una commessa BIM. Per la privacy e la NIS2, Fausto Busato ha frequentato il Master per Privacy Officer e Consulente della Privacy di Federprivacy, di cui è Socio Membro, e il corso «Direttiva NIS2: indicazioni operative» di Wolters Kluwer. Le trovi tutte nella sezione <a href="#certificazioni">Certificazioni</a>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Come posso richiedere un preventivo?</summary>
-          <p>Scrivici a <a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a> o vieni a trovarci: valuteremo insieme la soluzione più adatta, senza impegno.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- ================= RECENSIONI ================= -->
-    <!-- Le recensioni mostrate vivono in assets/data/recensioni.json (curate:
-         pubblichi solo quelle approvate). Il form NON salva nulla e non
-         traccia: compone un'email precompilata verso fausto@fr-busato.it.
-         Logica in assets/js/recensioni.js. -->
-    <section class="sezione container" id="recensioni">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Recensioni</p>
-        <h2>La parola ai nostri clienti.</h2>
-        <p class="sottotitolo">Hai lavorato con noi? Raccontaci com'è andata. Le recensioni vengono pubblicate dopo una verifica.</p>
-      </div>
-
-      <!-- Riepilogo media: nascosto finché non c'è almeno una recensione -->
-      <div class="recensioni-riepilogo rivela" id="recensioni-riepilogo" hidden>
-        <span class="recensioni-media" id="recensioni-media">0,0</span>
-        <span class="recensioni-media-stelle" id="recensioni-media-stelle" aria-hidden="true"></span>
-        <span class="recensioni-conteggio" id="recensioni-conteggio"></span>
-      </div>
-
-      <div class="recensioni-griglia" id="recensioni-griglia" aria-label="Recensioni dei clienti"></div>
-      <p class="recensioni-vuoto" id="recensioni-vuoto" hidden>Non ci sono ancora recensioni pubblicate. Vuoi essere il primo?</p>
-
-      <!-- Form: lascia una recensione (compone un'email, non salva dati) -->
-      <div class="recensione-form-box rivela">
-        <h3>Lascia una recensione</h3>
-        <form class="recensione-form" id="recensione-form" novalidate>
-          <div class="rec-riga">
-            <label class="rec-campo" for="rec-nome">
-              <span>Nome</span>
-              <input type="text" id="rec-nome" name="nome" maxlength="60" placeholder="Come vuoi comparire" autocomplete="name" required>
-            </label>
-            <div class="rec-campo rec-stelle-campo">
-              <span class="rec-etichetta">Valutazione</span>
-              <div class="rec-stelle-input" id="rec-stelle-input" role="radiogroup" aria-label="Valutazione da 1 a 5 stelle"></div>
+        <figure class="schermo">
+          <div class="banco">
+            <picture>
+              <source media="(max-width:760px)" srcset="assets/img/foto/banco-telefono.webp" width="1170" height="1122">
+              <img class="piano" src="assets/img/foto/banco.webp" alt="" width="3200" height="1024" loading="lazy">
+            </picture>
+            <div class="vetro">
+              <picture>
+                <source media="(max-width:760px)" srcset="assets/img/cyberse/riepilogo-telefono.webp" width="500" height="364">
+                <img src="assets/img/cyberse/riepilogo.webp" alt="Il riepilogo di Cyberse: per ogni cliente le segnalazioni critiche, le attenzioni e quelle aperte" width="1400" height="733" loading="lazy">
+              </picture>
             </div>
           </div>
-          <label class="rec-campo" for="rec-commento">
-            <span>Commento</span>
-            <textarea id="rec-commento" name="commento" rows="4" maxlength="600" placeholder="La tua esperienza con F.R. di Busato Fausto" required></textarea>
-          </label>
-          <p class="rec-errore" id="rec-errore" role="alert" hidden></p>
-          <p class="rec-ok" id="rec-ok" hidden>Si apre la tua email con la recensione già compilata: inviala e la pubblicheremo dopo una verifica. Grazie!</p>
-          <div class="rec-piede">
-            <p class="rec-nota">Inviando si apre la tua email con la recensione già scritta: la pubblichiamo dopo una verifica. <strong>Il sito non salva alcun dato.</strong></p>
-            <button type="submit" class="btn btn-pieno">Invia la recensione →</button>
+          <figcaption>La schermata è vera, le aziende sono inventate.</figcaption>
+        </figure>
+      </section>
+      <section class="coppia dentro" aria-label="Altri programmi">
+        <article>
+          <img class="tavolo" src="assets/img/foto/frgest.webp" alt="" width="1400" height="934" loading="lazy">
+          <h2>frGest</h2>
+          <p class="guida">Il gestionale per le piccole aziende, dal preventivo all’incasso.</p>
+          <p>Si usa dal browser, anche in più persone insieme. Quando emetti un documento, il resto si aggiorna da solo.</p>
+          <dl class="fatti">
+            <div>
+              <dt>Magazzino</dt>
+              <dd>Giacenza, ordinato, impegnato e valore</dd>
+            </div>
+            <div>
+              <dt>IVA</dt>
+              <dd>I registri e la liquidazione del periodo</dd>
+            </div>
+            <div>
+              <dt>Scadenze</dt>
+              <dd>Clienti, fornitori e previsione delle banche</dd>
+            </div>
+          </dl>
+          <a class="btn" href="frgest.html">Scopri frGest</a>
+        </article>
+        <article>
+          <img class="tavolo" src="assets/img/foto/compono.webp" alt="" width="1400" height="934" loading="lazy">
+          <h2>Compono</h2>
+          <p class="guida">Le distinte di un’azienda che produce su misura, che ora se le modifica da sé.</p>
+          <p>Sostituisce un programma di fine anni Novanta. Prima di cambiarlo abbiamo confrontato i risultati, e ogni differenza ha la sua causa scritta.</p>
+          <dl class="fatti">
+            <div>
+              <dt>43.792 combinazioni</dt>
+              <dd>Del prodotto più complesso, identiche al 99,94%</dd>
+            </div>
+            <div>
+              <dt>33.917 prodotti</dt>
+              <dd>Già realizzati, identici al 99,45%</dd>
+            </div>
+            <div>
+              <dt>17.943 formule</dt>
+              <dd>Nessun errore di calcolo</dd>
+            </div>
+          </dl>
+          <a class="btn" href="progetto.html?id=distinta-base-parametrica">Leggi la storia di Compono</a>
+        </article>
+      </section>
+
+      <!-- ================= PROGETTI (li elenca portfolio.js, dai dati di progetti.js) ================= -->
+      <section class="progetti dentro" id="progetti">
+        <h2 id="sviluppo-software">Tutti i progetti</h2>
+        <ul class="elenco" id="progetti-breve"></ul>
+      </section>
+
+      <!-- ================= L’AZIENDA ================= -->
+      <section class="azienda" id="azienda">
+        <picture>
+          <source media="(max-width:760px)" srcset="assets/img/foto/azienda-telefono.webp" width="1170" height="983">
+          <img class="foto" src="assets/img/foto/azienda.webp" alt="" width="2560" height="1350" loading="lazy">
+        </picture>
+        <div class="dentro">
+          <h2>Sette servizi diversi, una persona sola da chiamare.</h2>
+          <p>F.R. di Busato Fausto è un’impresa individuale di Novellara. Fausto Busato lavora con le aziende del territorio dal 1996, e risponde di tutto quello che trovi in questa pagina.</p>
+          <p>Lavoriamo soprattutto con piccole e medie imprese e studi professionali, in sede e da remoto.</p>
+        </div>
+      </section>
+      <section class="storia dentro" aria-label="La storia">
+        <ol class="date">
+          <li>
+            <h3>1996</h3>
+            <p>Fausto Busato comincia a lavorare con le aziende della zona, fra informatica e disegno tecnico.</p>
+          </li>
+          <li>
+            <h3>2000</h3>
+            <p>A marzo nasce F.R. di Busato Fausto, a Novellara.</p>
+          </li>
+          <li>
+            <h3>2002</h3>
+            <p>Esce la prima versione di frGest, il gestionale per le piccole aziende.</p>
+          </li>
+          <li>
+            <h3>2020</h3>
+            <p>Master per Privacy Officer e Consulente della Privacy, con Federprivacy.</p>
+          </li>
+          <li>
+            <h3>2025</h3>
+            <p>Corso sulle indicazioni operative della direttiva NIS2, con Wolters Kluwer.</p>
+          </li>
+          <li>
+            <h3>2026</h3>
+            <p>A settembre frGest torna online, rifatto per il web, e Cyberse si apre agli altri MSP. A ottobre arriva la certificazione ICMQ di CDE Manager.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ================= DOMANDE FREQUENTI ================= -->
+      <section class="cap banda" id="faq">
+        <div class="dentro">
+          <div class="cap-testa">
+            <h2>Domande frequenti</h2>
           </div>
-        </form>
-      </div>
-    </section>
+          <div class="cap-corpo">
+            <div class="domande">
+              <details>
+                <summary>Da quando siete attivi e dove operate?</summary>
+                <p>Siamo attivi dal 2000, con sede a Novellara (RE). Lavoriamo al fianco delle aziende del territorio reggiano e non solo, anche da remoto.</p>
+              </details>
+              <details>
+                <summary>Lavorate solo con grandi aziende?</summary>
+                <p>No. Ci rivolgiamo soprattutto a piccole e medie imprese, studi professionali e attività che cercano un riferimento informatico affidabile.</p>
+              </details>
+              <details>
+                <summary>Offrite assistenza da remoto?</summary>
+                <p>Sì. Per gli interventi urgenti ci colleghiamo subito al tuo computer, con il tuo consenso e la partecipazione dell’operatore.</p>
+              </details>
+              <details>
+                <summary>Sviluppate software su misura?</summary>
+                <p>Sì. Realizziamo gestionali, automazioni e applicazioni web e cloud costruite sulle esigenze reali della tua azienda.</p>
+              </details>
+              <details>
+                <summary>Vi occupate anche di privacy e sicurezza?</summary>
+                <p>Sì. Ci occupiamo di reti sicure, adeguamento a GDPR e NIS2 e monitoraggio di siti e domini per sicurezza e conformità.</p>
+              </details>
+              <details>
+                <summary>Avete certificazioni ufficiali?</summary>
+                <p>Sì: certificazioni sulla protezione dei dati e sul rilevamento delle minacce (Acronis Cyber Protect ed EDR) e sulla virtualizzazione (VMware). Fausto Busato ha la certificazione del personale ICMQ di Esperto in Building Information Modeling, specializzazione CDE Manager (UNI 11337-7:2018 e UNI/PdR 78:2020), certificato n° 26-02391 con scadenza 27/10/2031: gestisce l’ambiente di condivisione dei dati di una commessa BIM. Per la privacy e la NIS2, Fausto Busato ha frequentato il Master per Privacy Officer e Consulente della Privacy di Federprivacy, di cui è Socio Membro, e il corso «Direttiva NIS2: indicazioni operative» di Wolters Kluwer. Le trovi tutte nella sezione <a href="#certificazioni">Certificazioni</a>.</p>
+              </details>
+              <details>
+                <summary>Come posso richiedere un preventivo?</summary>
+                <p>Scrivici a <a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a> o vieni a trovarci: valuteremo insieme la soluzione più adatta, senza impegno.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <!-- ================= CONTATTI ================= -->
-    <section class="sezione container" id="contatti">
-      <div class="sezione-testa rivela">
-        <p class="eyebrow">Contatti</p>
-        <h2>Parliamo del tuo progetto.</h2>
-        <p class="sottotitolo">Scrivici o vieni a trovarci: individueremo insieme la soluzione più adatta alla tua azienda.</p>
+      <!-- ================= CONTATTI ================= -->
+      <section class="contatti" id="contatti">
+        <picture>
+          <source media="(max-width:760px)" srcset="assets/img/foto/contatti-telefono.webp" width="1170" height="983">
+          <img class="foto" src="assets/img/foto/contatti.webp" alt="" width="2560" height="1350" loading="lazy">
+        </picture>
+        <div class="dentro">
+          <h2>Raccontaci che cosa ti serve.</h2>
+          <div class="recapiti">
+            <a href="tel:+393291586865">329 158 6865</a>
+            <a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a>
+            <a href="https://maps.google.com/maps?cid=2408211525822770398">Via Marzabotto, 42017 Novellara (RE)</a>
+          </div>
+          <div class="gesti"><a class="btn btn-blu" href="mailto:fausto@fr-busato.it?subject=Richiesta%20di%20preventivo">Chiedi un preventivo</a></div>
+          <p class="adesso">Hai un problema adesso? Ci colleghiamo al tuo computer, col tuo consenso e mentre guardi.<br><a href="https://logins.livecare.net/liveletexecustomunified/DDG7D1416OT0S9K1">Avvia l’assistenza remota</a></p>
+        </div>
+      </section>
+    </main>
+    <footer class="piede">
+      <div class="dentro">
+        <p>© <span id="anno-corrente">2026</span> F.R. di Busato Fausto, Via Marzabotto, 42017 Novellara (RE)<br>Tel. <a href="tel:+393291586865">329 158 6865</a>, P.IVA 01878620358</p>
+        <ul>
+          <li><a id="blog" href="blog.html">Blog</a></li>
+          <li><a id="recensioni" href="recensioni.html">Recensioni</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookie-policy.html">Cookie</a></li>
+        </ul>
+        <p class="marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
       </div>
-      <div class="contatti-griglia">
-        <div class="contatto rivela">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Dove siamo
-          </h3>
-          <p>Via Marzabotto<br>42017 Novellara (RE)<br><a href="https://maps.google.com/maps?cid=2408211525822770398" target="_blank" rel="noopener noreferrer">Apri in Google Maps →</a></p>
-        </div>
-        <div class="contatto rivela" data-ritardo="1">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-            Scrivici o chiamaci
-          </h3>
-          <p>Per informazioni, preventivi<br>o richieste di assistenza:<br><a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a><br><a href="tel:+393291586865">329 158 6865</a></p>
-        </div>
-        <div class="contatto rivela" data-ritardo="2">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Assistenza remota
-          </h3>
-          <p>Per gli interventi urgenti è attivo il collegamento remoto con operatore.<br><a href="https://logins.livecare.net/liveletexecustomunified/DDG7D1416OT0S9K1" target="_blank" rel="noopener noreferrer">Avvia la sessione →</a></p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-griglia">
-        <div class="footer-col">
-          <a class="marchio" href="index.html">
-            <span class="marchio-logo">F.R.</span>
-            <span class="marchio-testo">
-              <strong>F.R. di Busato Fausto</strong>
-              <span>l'informatica al tuo servizio</span>
-            </span>
-          </a>
-          <p style="max-width:22rem; margin-top:1rem;">Sviluppo software su misura, reti sicure, consulenza informatica e privacy, assistenza e formazione per le aziende dal 2000.</p>
-        </div>
-        <div class="footer-col">
-          <h3>Navigazione</h3>
-          <ul>
-            <li><a href="index.html#azienda">L'Azienda</a></li>
-            <li><a href="index.html#servizi">Servizi</a></li>
-            <li><a href="index.html#certificazioni">Certificazioni</a></li>
-            <li><a href="sviluppo-software.html">Sviluppo Software</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="index.html#contatti">Contatti</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3>Informazioni legali</h3>
-          <ul>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="cookie-policy.html">Cookie Policy</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-legale">
-        <span>© <span id="anno-corrente"></span> F.R. di Busato Fausto — Via Marzabotto, 42017 Novellara (RE)</span>
-        <span>Tel. <a href="tel:+393291586865">329 158 6865</a> · P.IVA 01878620358</span>
-      </div>
-      <p class="footer-marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
-    </div>
-  </footer>
-
-  <!-- ================= POP-UP ANNUNCIO ================= -->
-  <dialog class="annuncio-modal" id="annuncio-modal" aria-labelledby="annuncio-modal-titolo">
-    <button class="annuncio-modal-chiudi" type="button" aria-label="Chiudi">&times;</button>
-    <div class="annuncio-meta">
-      <span class="annuncio-data annuncio-modal-data"></span>
-      <span class="annuncio-tag annuncio-modal-tag"></span>
-    </div>
-    <h2 class="annuncio-modal-titolo" id="annuncio-modal-titolo"></h2>
-    <div class="annuncio-modal-corpo"></div>
-    <a class="btn btn-pieno annuncio-modal-link" href="#" hidden></a>
-  </dialog>
-
-  <!-- ================= AVVISO COOKIE ================= -->
-  <div class="avviso-cookie" id="avviso-cookie" role="region" aria-label="Informativa sui cookie" hidden>
-    <p>Questo sito non utilizza cookie di profilazione. Vengono impiegati solo strumenti tecnici necessari al funzionamento. Maggiori dettagli nella <a href="cookie-policy.html">Cookie Policy</a>.</p>
-    <button class="btn btn-pieno" id="chiudi-cookie">Ho capito</button>
+    </footer>
   </div>
 
+  <div class="avviso-cookie" id="avviso-cookie" role="region" aria-label="Informativa sui cookie" hidden>
+    <p>Questo sito non utilizza cookie di profilazione. Vengono impiegati solo strumenti tecnici necessari al funzionamento. Maggiori dettagli nella <a href="cookie-policy.html">Cookie Policy</a>.</p>
+    <button type="button" class="btn" id="chiudi-cookie">Ho capito</button>
+  </div>
+
+  <script src="assets/js/pezzi.js"></script>
   <script src="assets/js/progetti.js"></script>
-  <script src="assets/js/motivi.js"></script>
   <script src="assets/js/portfolio.js"></script>
-  <script src="assets/js/blog.js"></script>
   <script src="assets/js/servizi-dati.js"></script>
   <script src="assets/js/certificazioni.js"></script>
-  <script src="assets/js/recensioni.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

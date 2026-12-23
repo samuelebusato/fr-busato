@@ -4,19 +4,21 @@ Sito statico (HTML + CSS + JavaScript, senza framework né passaggi di build) di
 **F.R. di Busato Fausto** — l'informatica al tuo servizio. In esercizio su
 **https://www.fr-busato.it**.
 
-Tema chiaro con accento blu, sfondo animato a costellazione di nodi, terminale animato
-nella hero, comparse allo scroll. Pagine di servizio e di progetto generate da file di dati.
-Completamente responsive; le animazioni si disattivano per chi ha attivo
-`prefers-reduced-motion`.
+Fondo chiaro, un carattere solo (Instrument Sans) e un'idea sola: **tante cose bianche e una
+blu**. Il blu vuol dire sempre «qui si agisce». Le immagini sono rese in 3D per il sito, tutte
+con la stessa luce. Niente si muove da solo: il movimento risponde a un gesto. Pagine di
+servizio e di progetto generate da file di dati. Le regole dello stile sono in testa a
+`assets/css/style.css`.
 
 ## Struttura
 
 ```
 ├── index.html               → home
-├── sviluppo-software.html   → griglia dei progetti con filtri per anno, e «Il metodo»
+├── sviluppo-software.html   → elenco dei progetti col filtro per anno, e il metodo
 ├── progetto.html            → dettaglio di un progetto (dinamica, ?id=...)
 ├── servizio.html            → pagina di un servizio (dinamica, ?id=...)
 ├── blog.html                → annunci e novità
+├── recensioni.html          → recensioni pubblicate e modulo per lasciarne una
 ├── cyberse.html             → la scheda di Cyberse
 ├── frgest.html              → la scheda di frGest
 ├── privacy.html             → informativa privacy (GDPR)
@@ -24,25 +26,26 @@ Completamente responsive; le animazioni si disattivano per chi ha attivo
 ├── 404.html                 → pagina non trovata (la restituisce CloudFront, col codice 404)
 ├── robots.txt, sitemap.xml
 ├── assets/
-│   ├── css/style.css        → tutti gli stili, compresi i @font-face
-│   ├── fonts/               → Sora, Instrument Sans, JetBrains Mono (woff2 + OFL.txt)
+│   ├── css/style.css        → tutti gli stili: i colori sono solo nei nomi dichiarati in testa
+│   ├── fonts/               → Instrument Sans per il sito; Sora e JetBrains Mono solo per la brochure
 │   ├── data/
 │   │   ├── annunci.json     → ★ annunci del blog
 │   │   └── recensioni.json  → ★ recensioni pubblicate
 │   ├── js/
 │   │   ├── progetti.js      → ★ dati dei progetti
 │   │   ├── servizi-dati.js  → ★ dati dei servizi e delle certificazioni
-│   │   ├── main.js          → sfondo, animazioni, menu, avviso cookie (tutte le pagine)
-│   │   ├── portfolio.js     → griglia progetti, filtri, progetti in evidenza in home
-│   │   ├── progetto.js      → pagina di dettaglio progetto
-│   │   ├── motivi.js        → decorazioni animate, una per progetto
-│   │   ├── metodo.js        → la linea del percorso che si accende in «Il metodo»
-│   │   ├── servizio.js      → pagina servizio
-│   │   ├── certificazioni.js→ sezione certificazioni
-│   │   ├── blog.js          → annunci (home e blog)
-│   │   └── recensioni.js    → recensioni e modulo "lascia una recensione"
+│   │   ├── main.js          → anno nel piede, menu del telefono, avviso cookie (tutte le pagine)
+│   │   ├── pezzi.js         → i blocchi con cui si montano le pagine (capitoli, elenchi, cifre)
+│   │   ├── portfolio.js     → elenco dei progetti (home e Sviluppo software) e filtro per anno
+│   │   ├── progetto.js      → pagina di un progetto
+│   │   ├── servizio.js      → pagina di un servizio
+│   │   ├── certificazioni.js→ certificazioni e formazione
+│   │   ├── blog.js          → annunci
+│   │   └── recensioni.js    → recensioni e modulo
 │   └── img/
-│       └── progetti/image_<id>/ → immagini delle pagine progetto
+│       ├── foto/            → le immagini 3D: aperture, servizi, progetti
+│       ├── cyberse/, frgest/→ le schermate, solo da ambienti dimostrativi
+│       └── progetti/image_<id>/ → immagini vere dei progetti
 ├── brochure/                → brochure aziendale in PDF: brochure.html, genera.py, il PDF (non si pubblica)
 ├── REVISIONI.md             → cronologia delle modifiche (non si pubblica)
 ├── docs/deploy-aws.md       → come è configurato il rilascio su AWS
@@ -56,18 +59,19 @@ aggiorna da solo.
 
 | Cosa | Dove | Note |
 |---|---|---|
-| Progetti | `assets/js/progetti.js`, array `PROGETTI` | I campi sono descritti in testa al file. I **primi 3** dell'array compaiono anche in home. |
-| Il metodo | `sviluppo-software.html`, sezione `#metodo` | Testo fisso nella pagina, dopo la griglia. Le regole sui testi sono nel commento in testa alla sezione: discorsivo, onesto sull'intelligenza artificiale (la usiamo, e lo si dice), nessuna promessa che il lavoro non mantenga. |
-| Immagini di un progetto | `assets/img/progetti/image_<id>/` | Il file va nella cartella **e** il suo percorso va scritto nel campo `immagini` del progetto, in `assets/js/progetti.js`: la voce N accompagna la riga N della pagina. Un'immagine non scritta lì non compare. |
-| Servizi | `assets/js/servizi-dati.js`, array `SERVIZI` | Un servizio nuovo va aggiunto anche a `sitemap.xml`. Il campo opzionale `azioni` sostituisce i pulsanti in testa alla pagina. Titolo («… a Reggio Emilia»), descrizione e indirizzo canonico li mette `servizio.js`, e lo stesso fa `progetto.js` per i progetti: per questo `servizio.html` e `progetto.html` **non devono avere** un `rel="canonical"` loro. |
-| Indirizzo e telefono | Piè di pagina di **ogni** pagina, card «Dove siamo» e «Scrivici o chiamaci» nei Contatti di `index.html`, dati strutturati (JSON-LD) in testa a `index.html` | Devono dire **esattamente** ciò che dice la scheda Google dell'azienda (Via Marzabotto senza civico, 42017 Novellara, 329 158 6865): per la ricerca locale conta che coincidano. Se cambia uno, si cambiano tutti. |
-| Cyberse | `cyberse.html` (la scheda, dalla presentazione ai clienti) + riquadro `.richiamo` nella sezione Servizi di `index.html` + card in `progetti.js` (prima voce, «Disponibile per MSP», campo `pagina` verso la scheda) | Le regole sui testi sono in testa a `cyberse.html`. Le schermate in `assets/img/cyberse/` vengono solo dall'ambiente dimostrativo. `progetto.html?id=cyberse` e `servizio.html?id=cyberse` rimandano alla scheda. Il bottone «Accedi a MSP» nel menu di ogni pagina, dopo «Contatti» e con lo stesso stile, porta a `https://msp.fr-busato.it/accesso`. |
-| frGest | `frgest.html` (la scheda, stessi blocchi `.cy-*` di Cyberse) + riquadro `.richiamo-frgest` nella sezione Servizi di `index.html` + card in `progetti.js` (campo `pagina`). Il segno è `assets/img/frgest.svg`, copia di quello del programma. Le regole sui testi sono nel commento in testa alla pagina. |
-| Menu «Prodotti» | La voce `.nav-gruppo` nel menu di **ogni** pagina, a fianco di «Servizi» | Porta a `#prodotti` nella home (il riquadro di Cyberse), il sottomenu alle schede. Una voce in più può schiacciare il marchio: si rimisura la barra, come dice il commento in `style.css`. |
-| Pagina non trovata | `404.html`. CloudFront la restituisce, col codice 404, per ogni indirizzo che non esiste (scheda «Error pages» della distribuzione, `docs/deploy-aws.md`) | **Tutti i percorsi partono da `/`**, perché la pagina compare a qualunque indirizzo, anche annidato come `/servizi/reti-sicure`: con un percorso relativo il CSS non si caricherebbe. Ha il menu e il piè di pagina delle altre pagine, e quando cambiano si cambiano anche qui. Ha `noindex`: niente canonico e niente `sitemap.xml`. |
+| Progetti | `assets/js/progetti.js`, array `PROGETTI` | I campi sono descritti in testa al file. L'elenco è intero sia in home (con la `sintesi`) sia in Sviluppo software (con `breve`), nell'ordine dell'array. |
+| Il metodo | `sviluppo-software.html`, sezione `#metodo` | Testo fisso nella pagina, dopo l'elenco. Le regole sui testi sono nel commento in testa alla sezione: discorsivo, onesto sull'intelligenza artificiale (la usiamo, e lo si dice), nessuna promessa che il lavoro non mantenga. |
+| Immagine in testa a un servizio o a un progetto | `assets/img/foto/<foto>.webp`, 1400×934 | Il nome va nel campo `foto` dei dati. I servizi hanno anche `<foto>-piccola.webp`, 640×427, per l'elenco «Gli altri servizi». |
+| Immagini vere di un progetto | `assets/img/progetti/image_<id>/` | Il file va nella cartella **e** va scritto nel campo `immagini` del progetto, con testo alternativo e misure: compare dopo «Il contesto». Un'immagine non scritta lì non compare. |
+| Servizi | `assets/js/servizi-dati.js`, array `SERVIZI` | Un servizio nuovo va aggiunto anche alla lastra dei servizi in `index.html` e a `sitemap.xml`. Titolo («… a Reggio Emilia»), descrizione e indirizzo canonico li mette `servizio.js`, e lo stesso fa `progetto.js` per i progetti: per questo `servizio.html` e `progetto.html` **non devono avere** un `rel="canonical"` loro. |
+| Indirizzo e telefono | Piede e blocco dei contatti di **ogni** pagina, apertura di `index.html` e di `servizio.js` («Chiama …»), dati strutturati (JSON-LD) in testa a `index.html` | Devono dire **esattamente** ciò che dice la scheda Google dell'azienda (Via Marzabotto senza civico, 42017 Novellara, 329 158 6865): per la ricerca locale conta che coincidano. Se cambia uno, si cambiano tutti. |
+| Cyberse | `cyberse.html` (la scheda, dalla presentazione ai clienti) + blocco Cyberse nella sezione `#prodotti` di `index.html` + prima voce di `progetti.js` (campo `pagina` verso la scheda) | Le regole sui testi sono in testa a `cyberse.html`. Le schermate in `assets/img/cyberse/` vengono solo dall'ambiente dimostrativo. `progetto.html?id=cyberse` e `servizio.html?id=cyberse` rimandano alla scheda. «Accedi a MSP», nel menu di ogni pagina, porta a `https://msp.fr-busato.it/accesso`. |
+| frGest | `frgest.html` (la scheda, stessi blocchi di Cyberse) + blocco frGest nella sezione `#prodotti` di `index.html` + voce in `progetti.js` (campo `pagina`) | Le regole sui testi sono nel commento in testa alla pagina. La schermata in `assets/img/frgest/` viene dall'azienda dimostrativa, che ha «(demo)» nel nome. |
+| Menu e piede | In **ogni** pagina, uguali | Sei voci: Servizi, Prodotti, Progetti, L'azienda, Contatti, Accedi a MSP. Le prime cinque portano alle sezioni della home. Sul telefono il menu è un `<details>` e funziona anche senza script. |
+| Pagina non trovata | `404.html`. CloudFront la restituisce, col codice 404, per ogni indirizzo che non esiste (scheda «Error pages» della distribuzione, `docs/deploy-aws.md`) | **Tutti i percorsi partono da `/`**, perché la pagina compare a qualunque indirizzo, anche annidato come `/servizi/reti-sicure`: con un percorso relativo il CSS non si caricherebbe. Ha il menu e il piede delle altre pagine, e quando cambiano si cambiano anche qui. Ha `noindex`: niente canonico e niente `sitemap.xml`. |
 | Certificazioni | `assets/js/servizi-dati.js`, array `CERTIFICAZIONI` | Con l'array vuoto la sezione resta nascosta. |
 | Annunci del blog | `assets/data/annunci.json` | I campi sono descritti in testa a `blog.js`. |
-| Recensioni | `assets/data/recensioni.json` | Si pubblicano solo quelle approvate. Il modulo sul sito non salva nulla: apre un'email precompilata verso fausto@fr-busato.it. |
+| Recensioni | `assets/data/recensioni.json` | Si pubblicano solo quelle approvate, in `recensioni.html`: con l'elenco vuoto si vede solo il modulo. Il modulo non salva nulla: apre un'email precompilata verso fausto@fr-busato.it. |
 
 Esempio di progetto:
 
@@ -77,20 +81,15 @@ Esempio di progetto:
   nome: "Nome Progetto",
   anno: 2026,                     // compare da solo nel filtro per anno
   categoria: "Gestionale",
-  colore: "#4d8dff",              // colore della card e accento della pagina di dettaglio
-  dimensione: "md",               // "xl" | "lg" | "md" (dimensione nella griglia)
-  breve: "Descrizione breve mostrata sulla card.",
+  sintesi: "Una frase, per l'elenco della home.",
+  breve: "La descrizione dell'elenco completo e della testa della pagina.",
+  foto: "nome-progetto",          // assets/img/foto/nome-progetto.webp
   contesto: "Paragrafo 'Il contesto'.",
   soluzione: "Paragrafo 'La soluzione'.",
   funzionalita: ["Funzione 1", "Funzione 2"],
-  tecnologie: ["VB.NET", "SQL"],
-  immagini: []                    // percorsi delle immagini, una per riga della pagina di dettaglio
+  tecnologie: ["VB.NET", "SQL"]
 }
 ```
-
-L'anteprima sulla card è, in quest'ordine: il motivo animato del progetto (se `motivi.js`
-ne ha uno per quell'`id`), altrimenti la prima voce di `immagini`, altrimenti un
-segnaposto.
 
 ## Vedere il sito in locale
 

@@ -6,32 +6,30 @@
 
    id          → identificativo univoco usato nell'URL
    nome        → nome del servizio (usato nel titolo pagina)
-   occhiello   → piccola etichetta sopra il titolo
-   titolo      → titolo H1 (è consentito <span class="gradiente">…</span>)
+   titolo      → titolo della pagina, e nome nell'elenco "Gli altri servizi"
    sottotitolo → frase introduttiva
-   colore      → accento della pagina (esadecimale)
+   foto        → il nome dell'immagine in testa alla pagina, della serie
+                 "tutto bianco, un pezzo blu": assets/img/foto/<foto>.webp
+                 (1400×934) e <foto>-piccola.webp (640×427) per l'elenco
    descrizione → array di paragrafi ("Cos'è")
    perche      → paragrafo introduttivo della sezione dati
    statistiche → array di { numero, testo, fonte } (dati/motivi)
    casiUso     → array di stringhe (casi d'uso)
    aChiServe   → array di stringhe (destinatari)
    certificazioni → true per mostrare la sezione certificazioni
-   azioni      → (opzionale) pulsanti in testa alla pagina, array di
-                 { testo, url, stile: "pieno" | "vuoto" }. Senza, la
-                 pagina mostra "Richiedi informazioni" e "Altri servizi".
 
    Per aggiungere/modificare un servizio basta editare questo file
-   e fare commit + push.
+   e fare commit + push. Un servizio nuovo va aggiunto anche alla
+   lastra dei servizi in index.html e a sitemap.xml.
    ============================================================ */
 
 const SERVIZI = [
   {
     id: "reti-sicure",
     nome: "Reti sicure",
-    occhiello: "Servizio · Sicurezza",
-    titolo: "Reti <span class=\"gradiente\">sicure</span>",
+    titolo: "Reti sicure",
     sottotitolo: "Progettiamo e proteggiamo la rete della tua azienda: segmentazione, backup, difesa dai malware e continuità operativa.",
-    colore: "#2563eb",
+    foto: "reti-sicure",
     descrizione: [
       "Una rete aziendale ben progettata è la base di tutto: collega postazioni, server e servizi cloud e, allo stesso tempo, deve proteggerli. Ci occupiamo della progettazione, della configurazione e della gestione di reti sicure, con firewall, segmentazione, backup e sistemi di protezione dei dati basati su soluzioni WatchGuard e Acronis.",
       "L'obiettivo è duplice: tenere l'infrastruttura efficiente e difenderla da attacchi, guasti e perdite di dati, con un piano di continuità che riduce al minimo i tempi di fermo.",
@@ -81,10 +79,9 @@ const SERVIZI = [
   {
     id: "privacy-conformita",
     nome: "Privacy, GDPR e Conformità",
-    occhiello: "Servizio · Privacy & Conformità",
-    titolo: "Privacy, GDPR e <span class=\"gradiente\">conformità</span>",
+    titolo: "Privacy, GDPR e NIS2",
     sottotitolo: "Ti affianchiamo nell'adeguamento a GDPR e NIS2 e monitoriamo domini e siti web, segnalando problemi di sicurezza e conformità con indicazioni chiare su come intervenire.",
-    colore: "#7c3aed",
+    foto: "privacy-conformita",
     descrizione: [
       "Adeguarsi al GDPR e alla direttiva NIS2 non è solo un obbligo di legge: è un modo per proteggere i dati dei clienti e la reputazione dell'azienda. Ti aiutiamo con l'analisi dei rischi, le procedure, le informative e le misure di sicurezza necessarie.",
       "A questo affianchiamo il monitoraggio continuo di domini e siti web: controlliamo con regolarità la sicurezza e la conformità (headers di sicurezza, certificati, cookie e privacy) e ti segnaliamo cosa correggere, citando la norma di riferimento. Un controllo costante che trasforma la conformità in un'attività semplice e sotto controllo.",
@@ -138,10 +135,9 @@ const SERVIZI = [
   {
     id: "assistenza-hardware",
     nome: "Assistenza Hardware",
-    occhiello: "Servizio · Assistenza",
-    titolo: "Assistenza <span class=\"gradiente\">hardware</span>",
+    titolo: "Assistenza hardware",
     sottotitolo: "Individuiamo e risolviamo i guasti di PC, server e apparati di rete, con interventi rapidi in sede o da remoto.",
-    colore: "#0ea5e9",
+    foto: "assistenza-hardware",
     descrizione: [
       "Un guasto informatico può bloccare il lavoro di un'intera azienda. Ci occupiamo della diagnosi e della riparazione degli apparati — PC, server, periferiche e dispositivi di rete — con l'obiettivo di rimettere tutto in funzione nel minor tempo possibile.",
       "Interveniamo in sede nelle province di Reggio Emilia e Modena quando serve mettere mano agli apparati, e da remoto per i problemi che si possono risolvere subito, senza attese."
@@ -182,10 +178,9 @@ const SERVIZI = [
   {
     id: "fornitura-hardware",
     nome: "Fornitura Hardware e Software",
-    occhiello: "Servizio · Fornitura",
-    titolo: "Fornitura <span class=\"gradiente\">hardware e software</span>",
+    titolo: "Fornitura hardware e software",
     sottotitolo: "Consigliamo e forniamo PC, server, componenti, accessori e software dei migliori marchi, scelti in base alle tue reali esigenze.",
-    colore: "#14b8a6",
+    foto: "fornitura-hardware",
     descrizione: [
       "Acquistare la tecnologia giusta significa non spendere più del necessario e avere strumenti adatti al proprio lavoro. Dopo un'analisi delle esigenze, forniamo componenti, PC, server e accessori per reti dei marchi più affidabili, come Dell e Lenovo.",
       "Alla parte hardware affianchiamo la fornitura dei software: sistemi operativi, applicativi da ufficio e soluzioni per la sicurezza e il backup, con licenze in regola e configurate a dovere.",
@@ -228,10 +223,9 @@ const SERVIZI = [
   {
     id: "consulenza-assistenza",
     nome: "Consulenza e Assistenza",
-    occhiello: "Servizio · Consulenza",
-    titolo: "Consulenza e <span class=\"gradiente\">assistenza</span>",
+    titolo: "Consulenza e assistenza",
     sottotitolo: "Individuiamo insieme a te le soluzioni più adatte e ti seguiamo nella loro realizzazione, anche con assistenza remota.",
-    colore: "#ec7211",
+    foto: "consulenza-assistenza",
     descrizione: [
       "Siamo a Novellara, nella Bassa reggiana, e dal 2000 lavoriamo al fianco delle aziende del territorio. Il mondo informatico cambia in fretta e non è sempre facile capire quali strumenti servono davvero. Ti affianchiamo come consulente di fiducia: analizziamo le esigenze, proponiamo soluzioni concrete e ti seguiamo nella loro realizzazione.",
       "Grazie all'assistenza remota possiamo intervenire rapidamente sui problemi quotidiani, senza dover attendere un intervento in sede."
@@ -273,8 +267,8 @@ const SERVIZI = [
 /* ============================================================
    CERTIFICAZIONI — certificazioni e formazione
    ------------------------------------------------------------
-   Compaiono nella home e nella pagina "Privacy, GDPR e
-   Conformità". Finché l'array è vuoto le relative sezioni
+   Compaiono nella home e nelle pagine dei servizi che hanno
+   certificazioni: true. Finché l'array è vuoto le relative sezioni
    restano nascoste (nessun contenuto incompleto sul sito).
 
    Per pubblicarle aggiungi un oggetto per ogni certificazione:
@@ -283,9 +277,10 @@ const SERVIZI = [
                                        // una certificazione ottenuta
        ente: "Ente che la rilascia",   // opzionale
        anno: "2025",                    // opzionale
-       immagine: "assets/img/cert-xxx.png", // opzionale (logo)
+       immagine: "assets/img/cert-xxx.png", // opzionale (logo). Senza, al suo posto si
+                                        // legge il nome dell'ente
        medaglia: true,                  // opzionale: l'immagine è il badge della
-                                        // certificazione, non un logo, e si mostra più grande
+                                        // certificazione, non un logo, e sta accanto al testo
        miniatura: true,                 // opzionale: l'immagine è la miniatura dell'attestato,
                                         // mostrata come un foglio. Togliere prima i dati
                                         // personali (codice fiscale, firme)
@@ -304,14 +299,14 @@ const CERTIFICAZIONI = [
   // Regole ICMQ (PS DOC 01 art. 13, PS DOC 04 del 15/07/2024):
   // - si cita sempre col campo, i limiti e il numero del certificato;
   // - dev'essere chiaro che è certificata la persona, Fausto Busato, e non l'azienda;
-  // - il marchio ICMQ va solo dal file ufficiale, coi colori originali: finché manca, icona
-  //   generica. Il marchio ACCREDIA non si usa;
+  // - il marchio ICMQ va solo dal file ufficiale, coi colori originali: finché manca, il nome
+  //   scritto. Il marchio ACCREDIA non si usa;
   // - certificato sospeso, revocato o scaduto: si toglie subito (penale 500 € a violazione).
   // Il registro si consulta solo con la ricerca (POST), quindi il link va alla pagina di ricerca.
   // Solo in home: le pagine dei servizi parlano di privacy, sicurezza e continuità operativa, e
   // lì sarebbe fuori dal suo campo, che ICMQ giudica uso scorretto (PS DOC 04 art. 4).
-  { nome: "Esperto in Building Information Modeling — CDE Manager", ente: "ICMQ · certificazione del personale",
-    norme: "UNI 11337-7:2018 · UNI/PdR 78:2020",
+  { nome: "Esperto in Building Information Modeling, CDE Manager", tipo: "Certificazione del personale", ente: "ICMQ",
+    norme: "UNI 11337-7:2018 e UNI/PdR 78:2020",
     persona: "Fausto Busato", numero: "26-02391", scadenza: "27/10/2031",
     verifica: "https://www.icmq.it/ricerca-persone.php", registro: "registro ICMQ", soloHome: true },
   // È un corso, non una certificazione: Fausto l'ha frequentato, la certificazione
@@ -327,8 +322,8 @@ const CERTIFICAZIONI = [
     immagine: "assets/img/cert-nis2-attestato.png", miniatura: true },
   // Badge ufficiali dell'Acronis Academy, ridotti in proporzione da 600x600 a 200x200,
   // senza altre modifiche. Originali nel Second Brain, allegati/marchi-partner/acronis.
-  { nome: "Acronis Cyber Protect Sales Pro", ente: "Acronis Academy · Sales", immagine: "assets/img/cert-acronis-cyber-protect-sales-pro.png", medaglia: true },
-  { nome: "EDR Pro", ente: "Acronis Academy · Cloud Tech", immagine: "assets/img/cert-acronis-edr-pro-cloud-tech.png", medaglia: true },
+  { nome: "Acronis Cyber Protect Sales Pro", ente: "Acronis Academy, Sales", immagine: "assets/img/cert-acronis-cyber-protect-sales-pro.png", medaglia: true },
+  { nome: "EDR Pro", ente: "Acronis Academy, Cloud Tech", immagine: "assets/img/cert-acronis-edr-pro-cloud-tech.png", medaglia: true },
   { nome: "VMware Technical Solutions Professional (VTSP)", ente: "VMware", immagine: "assets/img/cert-vmware.svg" },
   { nome: "VMware Sales Professional (VSP)", ente: "VMware", immagine: "assets/img/cert-vmware.svg" }
 ];
@@ -336,8 +331,8 @@ const CERTIFICAZIONI = [
 /* ============================================================
    ASSOCIAZIONI — iscrizioni ad associazioni di categoria
    ------------------------------------------------------------
-   Compaiono sotto le certificazioni, nella home e nella pagina
-   "Privacy, GDPR e Conformità", come una riga per iscrizione.
+   Compaiono fra le certificazioni, nella home e nelle pagine dei
+   servizi che le mostrano, col logo piccolo e la qualifica esatta.
 
    Federprivacy (regolamento «Tutela e disciplina utilizzo marchi
    Federprivacy», federprivacy.org/associazione/regolamento-uso-loghi):
