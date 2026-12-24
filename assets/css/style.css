@@ -165,7 +165,11 @@ a:hover{ color:var(--inchiostro); }
 
 /* rivenditori e partner: solo file ufficiali, interi, senza forme attorno. I margini negativi
    compensano il bordo vuoto dei file, così il segno visibile sta sul filo della colonna */
-.partner{ --g:clamp(24px,2.8cqi,44px); display:grid; padding-block:clamp(44px,4.2cqi,64px); }
+.partner{
+  --g:clamp(24px,2.8cqi,44px); display:grid;
+  padding-block:clamp(44px,4.2cqi,64px) clamp(56px,6cqi,96px);
+}
+.partner.linea::before{ left:var(--mar); right:var(--mar); }
 .partner h2, .partner ul{ grid-area:1/1; }
 .partner h2{
   width:calc((100% - 3*var(--g))/4); font-size:22px; line-height:1.35; letter-spacing:-.014em;
@@ -318,6 +322,7 @@ a:hover{ color:var(--inchiostro); }
 
 /* certificazioni, strette: i nomi sopra, i distintivi e gli attestati accanto alle loro parole */
 .certi{ padding-block:clamp(56px,6cqi,96px); }
+.certi:has(+.partner){ padding-bottom:clamp(44px,4.2cqi,64px); }   /* la stessa aria sopra e sotto il filo */
 .certi ul{
   display:grid; grid-template-columns:repeat(4,1fr); gap:0 clamp(24px,2.8cqi,44px);
   margin-top:clamp(24px,2.4cqi,38px);

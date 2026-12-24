@@ -5,6 +5,20 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-24 — In home prima che cosa facciamo, poi certificazioni e partner (sul ramo `nuova-veste`, non in esercizio)
+
+- **Richiesta di Fausto**: «metti prima cosa facciamo poi certificazioni e partner».
+- **Che cosa cambia per chi visita**: dopo l'apertura la home comincia da «Che cosa facciamo». I
+  rivenditori e partner, che venivano prima, stanno sotto le certificazioni, divisi da un filo. L'ordine
+  intero è: apertura, servizi, certificazioni, partner, prodotti, progetti, azienda, domande frequenti,
+  contatti. Loghi, nomi e misure dei partner sono gli stessi.
+- **Che cosa cambia per chi aggiorna il sito**: niente, il blocco è lo stesso in un altro punto di
+  `index.html`.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: la home a 23 larghezze da 320 a 2560 px, senza scorrimento orizzontale,
+  testo tagliato o sotto i 16 px, aree di tocco sotto i 44 px, immagini o ancore mancanti.
+- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+
 ## 2026-12-24 — I servizi sono quelli del biglietto da visita (sul ramo `nuova-veste`, non in esercizio)
 
 - **Richiesta di Fausto**: «rivedi l'elenco dei servizi come quello dei biglietti da visita», e sulla
