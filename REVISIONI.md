@@ -5,6 +5,20 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-24 — Il titolo dei partner grande come quello delle certificazioni (sul ramo `nuova-veste`, non in esercizio)
+
+- **Richiesta di Fausto**: «metti "Rivenditori e partner" della stessa dimensione di "Certificazioni"».
+- **Che cosa cambia per chi visita**: in home «Rivenditori e partner di canale» ha la stessa misura di
+  «Certificazioni e formazione», a ogni larghezza, e sta sopra i loghi invece che accanto. Sul computer i
+  loghi passano su due righe allineate alle certificazioni: Microsoft, Adobe e i due Acronis, poi Dell
+  Technologies, WatchGuard e Lenovo. I loghi e la loro misura sono gli stessi.
+- **Che cosa cambia per chi aggiorna il sito**: solo `style.css`; il titolo non ha più regole sue.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: la home a 28 larghezze da 320 a 2560 px, i due titoli uguali per misura,
+  interlinea e filo sinistro, nessun logo che esca dalla colonna o ne tocchi un altro, niente scorrimento
+  orizzontale.
+- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+
 ## 2026-12-24 — In home prima che cosa facciamo, poi certificazioni e partner (sul ramo `nuova-veste`, non in esercizio)
 
 - **Richiesta di Fausto**: «metti prima cosa facciamo poi certificazioni e partner».

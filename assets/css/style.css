@@ -166,18 +166,13 @@ a:hover{ color:var(--inchiostro); }
 /* rivenditori e partner: solo file ufficiali, interi, senza forme attorno. I margini negativi
    compensano il bordo vuoto dei file, così il segno visibile sta sul filo della colonna */
 .partner{
-  --g:clamp(24px,2.8cqi,44px); display:grid;
+  --g:clamp(24px,2.8cqi,44px);
   padding-block:clamp(44px,4.2cqi,64px) clamp(56px,6cqi,96px);
 }
 .partner.linea::before{ left:var(--mar); right:var(--mar); }
-.partner h2, .partner ul{ grid-area:1/1; }
-.partner h2{
-  width:calc((100% - 3*var(--g))/4); font-size:22px; line-height:1.35; letter-spacing:-.014em;
-  padding-top:4px;
-}
 .partner ul{
-  display:grid; grid-template-columns:repeat(4,1fr); grid-template-areas:". ms ad as" "de wg le ar";
-  gap:28px var(--g);
+  display:grid; grid-template-columns:repeat(4,1fr); grid-template-areas:"ms ad as ar" "de wg le .";
+  gap:28px var(--g); margin-top:clamp(28px,3cqi,48px);
 }
 .partner li{ font-size:16px; line-height:1.4; color:var(--grafite); }
 .partner img{ display:block; width:auto; max-width:none; }
@@ -414,12 +409,7 @@ a:hover{ color:var(--inchiostro); }
     color:var(--inchiostro); text-decoration:none; font-weight:500;
   }
   .menu li a:hover{ background:var(--nebbia); color:var(--blu-premuto); }
-  .partner{ row-gap:28px; }
-  .partner h2{ width:auto; grid-area:1/1; }
-  .partner ul{
-    grid-area:2/1; grid-template-columns:repeat(4,auto); justify-content:space-between; column-gap:20px;
-    grid-template-areas:"ms ad as ar" "de wg le .";
-  }
+  .partner ul{ grid-template-columns:repeat(4,auto); justify-content:space-between; column-gap:20px; }
   .azienda .foto{ object-position:40% 45%; }
   .servizi ul, .certi ul{ grid-template-columns:repeat(2,1fr); }
   .servizi li:nth-child(4), .servizi li:nth-child(5){ border-radius:0; }
