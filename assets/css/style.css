@@ -771,6 +771,12 @@ a:hover{ color:var(--inchiostro); }
 .certi.sei ul{ grid-template-columns:repeat(3,1fr); }
 .certi.sei .prima-voce{ grid-column:auto; }
 
+/* una certificazione sola, dentro un capitolo */
+.certi.una{ padding-block:0; }
+.certi.una ul{ grid-template-columns:1fr; margin-top:0; }
+.certi.una li{ padding-block:0; border-top:0; }
+.certi.una .prima-voce{ grid-column:auto; }
+
 /* gli altri servizi: la stessa serie d'immagini */
 .famiglia{ padding-block:var(--cap); }
 .famiglia h2{ font-size:clamp(28px,2.7cqi,40px); line-height:1.14; }

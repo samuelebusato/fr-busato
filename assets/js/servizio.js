@@ -38,14 +38,22 @@
     foto: s.foto
   }));
 
-  cont.append(P.capitolo("Cos'è", P.scritto(s.descrizione)));
+  const cosE = P.scritto(s.descrizione);
+  if (s.rimando) {
+    cosE.append(P.el("p", null, [s.rimando.testo + " ", P.link(null, "servizio.html?id=" + s.rimando.id, s.rimando.etichetta), "."]));
+  }
+  cont.append(P.capitolo("Cos'è", cosE));
 
-  /* La riempie certificazioni.js */
-  if (s.certificazioni) {
-    const sez = P.el("section", "certi sei linea", P.el("div", "dentro", [
-      P.el("h2", null, "Certificazioni e formazione"), P.el("ul")
-    ]));
-    sez.dataset.certificazioni = "servizio";
+  /* Le riempie certificazioni.js. Una sola, quella del campo di questa pagina, sta in un
+     capitolo come gli altri; l'elenco ha la sua griglia */
+  const sua = typeof CERTIFICAZIONI !== "undefined" && CERTIFICAZIONI.some(function (c) { return c.solo === s.id; });
+  if (sua || s.certificazioni) {
+    const sez = sua
+      ? P.capitolo("Certificazione", P.el("div", "certi una", P.el("ul")), { classe: "linea" })
+      : P.el("section", "certi sei linea", P.el("div", "dentro", [
+        P.el("h2", null, "Certificazioni e formazione"), P.el("ul")
+      ]));
+    sez.dataset.certificazioni = s.id;
     sez.hidden = true;
     cont.append(sez);
   }
@@ -67,8 +75,9 @@
 
   if (s.faq) cont.append(P.capitolo("Domande frequenti", P.domande(s.faq)));
 
-  /* Gli altri servizi. Lo sviluppo software ha una pagina sua, e non sta in SERVIZI */
-  const altri = SERVIZI.map(function (x) {
+  /* Gli altri servizi. Lo sviluppo software ha una pagina sua, e non sta in SERVIZI; chi è parte
+     di un altro servizio non si elenca, e nella sua pagina non si elenca quello di cui è parte */
+  const altri = SERVIZI.filter(function (x) { return !x.parteDi && x.id !== s.parteDi; }).map(function (x) {
     return { titolo: x.titolo, foto: x.foto, url: "servizio.html?id=" + x.id, id: x.id };
   }).concat({ titolo: "Sviluppo software", foto: "sviluppo-software", url: "sviluppo-software.html" });
   cont.append(P.el("section", "famiglia linea", P.el("div", "dentro", [

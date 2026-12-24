@@ -17,6 +17,14 @@
    casiUso     → array di stringhe (casi d'uso)
    aChiServe   → array di stringhe (destinatari)
    certificazioni → true per mostrare la sezione certificazioni
+   parteDi     → opzionale: l'id del servizio di cui questa pagina è una
+                 parte. La pagina resta, ma non sta fra "Gli altri servizi"
+   rimando     → opzionale: { testo, id, etichetta }, una frase in fondo a
+                 "Cos'è" col collegamento a un altro servizio
+
+   I servizi sono i sette del biglietto da visita, con gli stessi nomi
+   (titolo) e nello stesso ordine: qui mancano lo sviluppo software, che
+   ha una pagina sua, e il monitoraggio siti, che sta in privacy-conformita.
 
    Per aggiungere/modificare un servizio basta editare questo file
    e fare commit + push. Un servizio nuovo va aggiunto anche alla
@@ -24,6 +32,139 @@
    ============================================================ */
 
 const SERVIZI = [
+  {
+    id: "consulenza-assistenza",
+    nome: "Consulenza e Assistenza",
+    titolo: "Consulenza e assistenza informatica",
+    sottotitolo: "Individuiamo insieme a te le soluzioni più adatte e ti seguiamo nella loro realizzazione, anche con assistenza remota.",
+    foto: "consulenza-assistenza",
+    descrizione: [
+      "Siamo a Novellara, nella Bassa reggiana, e dal 2000 lavoriamo al fianco delle aziende del territorio. Il mondo informatico cambia in fretta e non è sempre facile capire quali strumenti servono davvero. Ti affianchiamo come consulente di fiducia: analizziamo le esigenze, proponiamo soluzioni concrete e ti seguiamo nella loro realizzazione.",
+      "Grazie all'assistenza remota possiamo intervenire rapidamente sui problemi quotidiani, senza dover attendere un intervento in sede."
+    ],
+    rimando: { testo: "Si è guastato un PC, un server o un apparato di rete?", id: "assistenza-hardware", etichetta: "Ecco come lo ripariamo" },
+    perche: "Avere un interlocutore unico e competente evita scelte sbagliate, doppioni e tempo perso a coordinare fornitori diversi.",
+    statistiche: [
+      { numero: "assistenza remota", testo: "interventi rapidi sui problemi urgenti, con la partecipazione dell'operatore", fonte: "" },
+      { numero: "dal 2000", testo: "al fianco delle aziende del territorio reggiano", fonte: "" }
+    ],
+    casiUso: [
+      "Scelta di nuovi software o servizi per l'azienda",
+      "Supporto nella digitalizzazione di processi manuali",
+      "Assistenza rapida da remoto sui problemi di tutti i giorni",
+      "Affiancamento nella gestione dei fornitori informatici"
+    ],
+    aChiServe: [
+      "Aziende senza un reparto IT interno",
+      "Chi cerca un punto di riferimento stabile per l'informatica",
+      "Attività che vogliono migliorare o digitalizzare i propri processi"
+    ],
+    approfondimenti: [
+      { titolo: "Che cos'è l'assistenza remota?", testo: "È la possibilità di collegarci in sicurezza al tuo computer, con il tuo consenso, per vedere il problema e risolverlo in diretta. Molti interventi si concludono in pochi minuti, senza bisogno di spostamenti né di attese." },
+      { titolo: "Perché avere un interlocutore unico?", testo: "Perché evita di dover coordinare fornitori diversi che non si parlano tra loro. Un unico referente conosce la tua infrastruttura, mantiene coerenti le scelte nel tempo e ti fa risparmiare tempo ed errori." }
+    ],
+    approccio: [
+      { titolo: "Ascolto", testo: "Partiamo dalle tue esigenze e dai problemi concreti da risolvere." },
+      { titolo: "Proposta", testo: "Individuiamo le soluzioni più adatte e te le spieghiamo in modo semplice." },
+      { titolo: "Realizzazione e supporto", testo: "Ti seguiamo nella realizzazione e restiamo raggiungibili nel tempo, anche da remoto." }
+    ],
+    faq: [
+      { domanda: "Posso contattarvi anche per un singolo problema?", risposta: "Sì, anche per interventi occasionali: non serve un contratto continuativo." },
+      { domanda: "Fate assistenza da remoto?", risposta: "Sì: per i problemi urgenti ci colleghiamo subito, con il tuo consenso." },
+      { domanda: "Lavorate anche con software non vostri?", risposta: "Sì, ti aiutiamo a scegliere e gestire anche soluzioni di terze parti." },
+      { domanda: "Lavorate solo in zona?", risposta: "Gli incontri e gli interventi in sede sono nelle province di Reggio Emilia e Modena; consulenza e assistenza da remoto anche altrove." }
+    ]
+  },
+  {
+    id: "assistenza-hardware",
+    nome: "Assistenza Hardware",
+    titolo: "Assistenza hardware",
+    sottotitolo: "Individuiamo e risolviamo i guasti di PC, server e apparati di rete, con interventi rapidi in sede o da remoto.",
+    foto: "assistenza-hardware",
+    parteDi: "consulenza-assistenza",
+    descrizione: [
+      "Un guasto informatico può bloccare il lavoro di un'intera azienda. Ci occupiamo della diagnosi e della riparazione degli apparati — PC, server, periferiche e dispositivi di rete — con l'obiettivo di rimettere tutto in funzione nel minor tempo possibile.",
+      "Interveniamo in sede nelle province di Reggio Emilia e Modena quando serve mettere mano agli apparati, e da remoto per i problemi che si possono risolvere subito, senza attese."
+    ],
+    rimando: { testo: "Fa parte del servizio", id: "consulenza-assistenza", etichetta: "Consulenza e assistenza informatica" },
+    perche: "Quando un sistema si ferma, ogni ora di inattività ha un costo: in produttività, in ordini persi e in stress per il personale.",
+    statistiche: [
+      { numero: "25+ anni", testo: "di esperienza su hardware, server e reti aziendali", fonte: "" },
+      { numero: "in sede o da remoto", testo: "scegliamo l'intervento più veloce per rimetterti al lavoro", fonte: "" },
+      { numero: "interventi celeri", testo: "diagnosi e soluzione dei guasti in tempi brevi", fonte: "" }
+    ],
+    casiUso: [
+      "PC o server che non si avvia o è diventato lento",
+      "Sostituzione di componenti guasti (dischi, alimentatori, memorie)",
+      "Problemi di rete, stampanti o periferiche",
+      "Manutenzione preventiva per evitare fermi improvvisi"
+    ],
+    aChiServe: [
+      "Aziende che non hanno un tecnico informatico interno",
+      "Uffici e studi che devono ridurre al minimo i tempi di fermo",
+      "Chi cerca un riferimento affidabile e sempre raggiungibile"
+    ],
+    approfondimenti: [
+      { titolo: "Assistenza in sede o da remoto?", testo: "Da remoto ci colleghiamo al tuo computer per risolvere subito i problemi software e di configurazione, senza attese. In sede interveniamo quando serve mettere le mani sull'hardware: sostituire un componente, riparare un guasto fisico o intervenire sugli apparati di rete." },
+      { titolo: "Cos'è la manutenzione preventiva?", testo: "È l'insieme dei controlli periodici — stato dei dischi, aggiornamenti, temperature, verifica dei backup — che permettono di individuare un problema prima che diventi un fermo improvviso. Prevenire costa molto meno che riparare un guasto non previsto." }
+    ],
+    approccio: [
+      { titolo: "Diagnosi", testo: "Individuiamo la causa del problema, da remoto o in sede." },
+      { titolo: "Intervento", testo: "Ripariamo o sostituiamo ciò che serve, cercando sempre la soluzione più rapida." },
+      { titolo: "Verifica", testo: "Controlliamo che tutto funzioni e ti diamo qualche consiglio per evitare che riaccada." }
+    ],
+    faq: [
+      { domanda: "Intervenite anche in giornata?", risposta: "Per le urgenze cerchiamo di intervenire il prima possibile, spesso subito da remoto." },
+      { domanda: "Riparate anche i server?", risposta: "Sì: PC, server, periferiche e apparati di rete." },
+      { domanda: "Conviene riparare o sostituire?", risposta: "Ti diamo un consiglio onesto in base ai costi e all'età dell'apparato, così spendi il giusto." },
+      { domanda: "In che zona intervenite in sede?", risposta: "Nelle province di Reggio Emilia e Modena, partendo da Novellara. Fuori zona lavoriamo da remoto, quando il problema lo permette." }
+    ]
+  },
+  {
+    id: "fornitura-hardware",
+    nome: "Fornitura Hardware e Software",
+    titolo: "Fornitura di hardware e software",
+    sottotitolo: "Consigliamo e forniamo PC, server, componenti, accessori e software dei migliori marchi, scelti in base alle tue reali esigenze.",
+    foto: "fornitura-hardware",
+    descrizione: [
+      "Acquistare la tecnologia giusta significa non spendere più del necessario e avere strumenti adatti al proprio lavoro. Dopo un'analisi delle esigenze, forniamo componenti, PC, server e accessori per reti dei marchi più affidabili, come Dell e Lenovo.",
+      "Alla parte hardware affianchiamo la fornitura dei software: sistemi operativi, applicativi da ufficio e soluzioni per la sicurezza e il backup, con licenze in regola e configurate a dovere.",
+      "Ti aiutiamo a scegliere configurazioni equilibrate, pensate per durare e per crescere insieme all'azienda."
+    ],
+    perche: "Un acquisto sbagliato si paga due volte: prima nell'investimento, poi nei problemi e nelle sostituzioni anticipate.",
+    statistiche: [
+      { numero: "marchi affidabili", testo: "forniamo hardware dei produttori più solidi sul mercato, come Dell e Lenovo", fonte: "" },
+      { numero: "hardware + software", testo: "un unico fornitore per macchine, licenze e configurazione", fonte: "" },
+      { numero: "su misura", testo: "configurazioni scelte in base alle reali esigenze, senza sprechi", fonte: "" }
+    ],
+    casiUso: [
+      "Rinnovo del parco PC dell'ufficio",
+      "Acquisto di un nuovo server o di un sistema di storage",
+      "Fornitura di componenti e accessori per la rete",
+      "Fornitura di software e licenze: sistemi operativi, Office, sicurezza e backup",
+      "Consulenza pre-acquisto per scegliere la configurazione giusta"
+    ],
+    aChiServe: [
+      "Aziende che devono rinnovare o ampliare la dotazione informatica",
+      "Chi vuole un consiglio indipendente prima di acquistare",
+      "Attività che cercano un unico fornitore affidabile"
+    ],
+    approfondimenti: [
+      { titolo: "Perché farsi consigliare prima di acquistare?", testo: "Perché la configurazione giusta dipende dall'uso reale: un acquisto sovradimensionato è denaro sprecato, uno sottodimensionato crea rallentamenti e sostituzioni anticipate. Un consiglio indipendente ti fa spendere il giusto, senza pagare per ciò che non ti serve." },
+      { titolo: "Cosa vuol dire configurazione scalabile?", testo: "Significa scegliere hardware che possa crescere insieme all'azienda — per esempio un server con spazio per aggiungere memoria o dischi in seguito — evitando di dover ricominciare da capo al primo aumento delle esigenze." }
+    ],
+    approccio: [
+      { titolo: "Analisi delle esigenze", testo: "Capiamo come lavori e cosa ti serve davvero, oggi e nei prossimi anni." },
+      { titolo: "Proposta", testo: "Ti proponiamo configurazioni equilibrate, con alternative e prezzi chiari." },
+      { titolo: "Fornitura e installazione", testo: "Consegniamo e, se vuoi, installiamo e configuriamo tutto, pronto all'uso." }
+    ],
+    faq: [
+      { domanda: "Che marchi trattate?", risposta: "Produttori affidabili come Dell e Lenovo, oltre a componenti e accessori di qualità per PC e reti." },
+      { domanda: "Fornite anche i software?", risposta: "Sì: sistemi operativi, applicativi da ufficio e soluzioni per sicurezza e backup, con licenze regolari e già configurate." },
+      { domanda: "Posso farmi consigliare senza impegno?", risposta: "Certo: la consulenza prima dell'acquisto è parte del servizio." },
+      { domanda: "Vi occupate anche dell'installazione?", risposta: "Sì. L'hardware lo consegniamo e lo configuriamo pronto all'uso in sede, nelle province di Reggio Emilia e Modena; il software e le licenze li forniamo ovunque, senza limiti di zona." }
+    ]
+  },
   {
     id: "reti-sicure",
     nome: "Reti sicure",
@@ -79,7 +220,7 @@ const SERVIZI = [
   {
     id: "privacy-conformita",
     nome: "Privacy, GDPR e Conformità",
-    titolo: "Privacy, GDPR e NIS2",
+    titolo: "Privacy e NIS2",
     sottotitolo: "Ti affianchiamo nell'adeguamento a GDPR e NIS2 e monitoriamo domini e siti web, segnalando problemi di sicurezza e conformità con indicazioni chiare su come intervenire.",
     foto: "privacy-conformita",
     descrizione: [
@@ -132,134 +273,52 @@ const SERVIZI = [
     ],
     certificazioni: true
   },
+  /* Gli obblighi citati vengono dal Codice dei contratti pubblici (D.Lgs. 36/2023, art. 43 e
+     allegato I.9): se il Codice cambia, vanno riletti. La certificazione ICMQ la mette
+     certificazioni.js, con campo, numero e scadenza come chiede l'ente */
   {
-    id: "assistenza-hardware",
-    nome: "Assistenza Hardware",
-    titolo: "Assistenza hardware",
-    sottotitolo: "Individuiamo e risolviamo i guasti di PC, server e apparati di rete, con interventi rapidi in sede o da remoto.",
-    foto: "assistenza-hardware",
+    id: "gestione-cde",
+    nome: "Gestione CDE per il BIM",
+    titolo: "Gestione CDE per il BIM",
+    sottotitolo: "Configuriamo e teniamo in ordine l'ambiente dove chi lavora a un'opera condivide modelli e documenti.",
+    foto: "gestione-cde",
     descrizione: [
-      "Un guasto informatico può bloccare il lavoro di un'intera azienda. Ci occupiamo della diagnosi e della riparazione degli apparati — PC, server, periferiche e dispositivi di rete — con l'obiettivo di rimettere tutto in funzione nel minor tempo possibile.",
-      "Interveniamo in sede nelle province di Reggio Emilia e Modena quando serve mettere mano agli apparati, e da remoto per i problemi che si possono risolvere subito, senza attese."
+      "Nel BIM un'opera si progetta su modelli digitali, e attorno ai modelli girano tavole, relazioni, computi e verbali prodotti da studi e imprese diversi. Il CDE, che le norme italiane chiamano ACDat, è il posto unico dove tutto questo si raccoglie, si controlla e si condivide.",
+      "Non è una cartella condivisa. Ogni file ha uno stato, un responsabile e una storia: si sa chi l'ha caricato, chi l'ha approvato e qual è la versione buona. Perché resti così serve qualcuno che configuri l'ambiente all'inizio della commessa e lo segua fino alla consegna. Ce ne occupiamo noi."
     ],
-    perche: "Quando un sistema si ferma, ogni ora di inattività ha un costo: in produttività, in ordini persi e in stress per il personale.",
+    perche: "Negli appalti pubblici, sopra una certa soglia, la gestione informativa digitale è un obbligo. Chi la adotta deve avere un ambiente di condivisione dei dati e qualcuno che lo gestisca.",
     statistiche: [
-      { numero: "25+ anni", testo: "di esperienza su hardware, server e reti aziendali", fonte: "" },
-      { numero: "in sede o da remoto", testo: "scegliamo l'intervento più veloce per rimetterti al lavoro", fonte: "" },
-      { numero: "interventi celeri", testo: "diagnosi e soluzione dei guasti in tempi brevi", fonte: "" }
+      { numero: "oltre 2 mln €", testo: "di costo presunto dei lavori: la soglia dell'obbligo negli appalti pubblici dal 1° gennaio 2025, salvo le eccezioni previste dalla legge", fonte: "D.Lgs. 36/2023, art. 43" },
+      { numero: "un gestore", testo: "dell'ambiente di condivisione dei dati: la stazione appaltante che lavora in BIM lo deve nominare, fra i suoi dipendenti o con un incarico esterno", fonte: "D.Lgs. 36/2023, allegato I.9" },
+      { numero: "quattro stati", testo: "per ogni file della commessa: in elaborazione, in condivisione, in pubblicazione, archiviato", fonte: "UNI 11337-4" }
     ],
     casiUso: [
-      "PC o server che non si avvia o è diventato lento",
-      "Sostituzione di componenti guasti (dischi, alimentatori, memorie)",
-      "Problemi di rete, stampanti o periferiche",
-      "Manutenzione preventiva per evitare fermi improvvisi"
+      "Un appalto in BIM che chiede un ACDat e qualcuno che lo gestisca",
+      "Più studi sulla stessa opera, ognuno coi suoi file e le sue versioni",
+      "Un CDE da configurare da capo, o da rimettere in ordine",
+      "Tavole, relazioni e schede tecniche da collegare agli oggetti del modello"
     ],
     aChiServe: [
-      "Aziende che non hanno un tecnico informatico interno",
-      "Uffici e studi che devono ridurre al minimo i tempi di fermo",
-      "Chi cerca un riferimento affidabile e sempre raggiungibile"
+      "Studi di progettazione che lavorano in BIM e non hanno un CDE Manager",
+      "Imprese che partecipano ad appalti con gestione informativa digitale",
+      "Committenti che devono avere un proprio ambiente di condivisione dei dati"
     ],
     approfondimenti: [
-      { titolo: "Assistenza in sede o da remoto?", testo: "Da remoto ci colleghiamo al tuo computer per risolvere subito i problemi software e di configurazione, senza attese. In sede interveniamo quando serve mettere le mani sull'hardware: sostituire un componente, riparare un guasto fisico o intervenire sugli apparati di rete." },
-      { titolo: "Cos'è la manutenzione preventiva?", testo: "È l'insieme dei controlli periodici — stato dei dischi, aggiornamenti, temperature, verifica dei backup — che permettono di individuare un problema prima che diventi un fermo improvviso. Prevenire costa molto meno che riparare un guasto non previsto." }
+      { titolo: "CDE o ACDat?", testo: "Sono due nomi della stessa cosa. CDE, Common Data Environment, è quello internazionale della ISO 19650; ACDat, ambiente di condivisione dei dati, è quello della UNI 11337 e del Codice dei contratti pubblici." },
+      { titolo: "Perché non basta una cartella in cloud?", testo: "Perché una cartella conserva i file, ma non sa a che punto sono. In un CDE un file passa da uno stato all'altro solo dopo una verifica, ognuno vede ciò che gli compete e di ogni passaggio resta traccia." },
+      { titolo: "Chi è il CDE Manager?", testo: "È la figura che la UNI 11337-7 incarica di gestire l'ambiente: cura che le informazioni arrivino giuste e in tempo, e protegge i dati e la proprietà intellettuale. Lavora accanto al BIM Manager, che stabilisce regole e procedure." },
+      { titolo: "Come si proteggono i dati di un'opera?", testo: "Con accessi personali, permessi legati al ruolo, copie di sicurezza e un registro di chi ha caricato, visto e approvato ogni file. A incarico finito, gli accessi si chiudono." }
     ],
     approccio: [
-      { titolo: "Diagnosi", testo: "Individuiamo la causa del problema, da remoto o in sede." },
-      { titolo: "Intervento", testo: "Ripariamo o sostituiamo ciò che serve, cercando sempre la soluzione più rapida." },
-      { titolo: "Verifica", testo: "Controlliamo che tutto funzioni e ti diamo qualche consiglio per evitare che riaccada." }
+      { titolo: "Lettura delle richieste", testo: "Partiamo da ciò che chiedono il committente e il capitolato informativo: ruoli, consegne, formati, sicurezza." },
+      { titolo: "Configurazione", testo: "Prepariamo cartelle, stati, permessi e passaggi di verifica, con una regola sola per i nomi dei file, e diamo a ognuno il suo accesso." },
+      { titolo: "Gestione fino alla consegna", testo: "Teniamo d'occhio flussi, scadenze e accessi per tutta la commessa, e alla fine archiviamo tutto in ordine." }
     ],
     faq: [
-      { domanda: "Intervenite anche in giornata?", risposta: "Per le urgenze cerchiamo di intervenire il prima possibile, spesso subito da remoto." },
-      { domanda: "Riparate anche i server?", risposta: "Sì: PC, server, periferiche e apparati di rete." },
-      { domanda: "Conviene riparare o sostituire?", risposta: "Ti diamo un consiglio onesto in base ai costi e all'età dell'apparato, così spendi il giusto." },
-      { domanda: "In che zona intervenite in sede?", risposta: "Nelle province di Reggio Emilia e Modena, partendo da Novellara. Fuori zona lavoriamo da remoto, quando il problema lo permette." }
-    ]
-  },
-  {
-    id: "fornitura-hardware",
-    nome: "Fornitura Hardware e Software",
-    titolo: "Fornitura hardware e software",
-    sottotitolo: "Consigliamo e forniamo PC, server, componenti, accessori e software dei migliori marchi, scelti in base alle tue reali esigenze.",
-    foto: "fornitura-hardware",
-    descrizione: [
-      "Acquistare la tecnologia giusta significa non spendere più del necessario e avere strumenti adatti al proprio lavoro. Dopo un'analisi delle esigenze, forniamo componenti, PC, server e accessori per reti dei marchi più affidabili, come Dell e Lenovo.",
-      "Alla parte hardware affianchiamo la fornitura dei software: sistemi operativi, applicativi da ufficio e soluzioni per la sicurezza e il backup, con licenze in regola e configurate a dovere.",
-      "Ti aiutiamo a scegliere configurazioni equilibrate, pensate per durare e per crescere insieme all'azienda."
-    ],
-    perche: "Un acquisto sbagliato si paga due volte: prima nell'investimento, poi nei problemi e nelle sostituzioni anticipate.",
-    statistiche: [
-      { numero: "marchi affidabili", testo: "forniamo hardware dei produttori più solidi sul mercato, come Dell e Lenovo", fonte: "" },
-      { numero: "hardware + software", testo: "un unico fornitore per macchine, licenze e configurazione", fonte: "" },
-      { numero: "su misura", testo: "configurazioni scelte in base alle reali esigenze, senza sprechi", fonte: "" }
-    ],
-    casiUso: [
-      "Rinnovo del parco PC dell'ufficio",
-      "Acquisto di un nuovo server o di un sistema di storage",
-      "Fornitura di componenti e accessori per la rete",
-      "Fornitura di software e licenze: sistemi operativi, Office, sicurezza e backup",
-      "Consulenza pre-acquisto per scegliere la configurazione giusta"
-    ],
-    aChiServe: [
-      "Aziende che devono rinnovare o ampliare la dotazione informatica",
-      "Chi vuole un consiglio indipendente prima di acquistare",
-      "Attività che cercano un unico fornitore affidabile"
-    ],
-    approfondimenti: [
-      { titolo: "Perché farsi consigliare prima di acquistare?", testo: "Perché la configurazione giusta dipende dall'uso reale: un acquisto sovradimensionato è denaro sprecato, uno sottodimensionato crea rallentamenti e sostituzioni anticipate. Un consiglio indipendente ti fa spendere il giusto, senza pagare per ciò che non ti serve." },
-      { titolo: "Cosa vuol dire configurazione scalabile?", testo: "Significa scegliere hardware che possa crescere insieme all'azienda — per esempio un server con spazio per aggiungere memoria o dischi in seguito — evitando di dover ricominciare da capo al primo aumento delle esigenze." }
-    ],
-    approccio: [
-      { titolo: "Analisi delle esigenze", testo: "Capiamo come lavori e cosa ti serve davvero, oggi e nei prossimi anni." },
-      { titolo: "Proposta", testo: "Ti proponiamo configurazioni equilibrate, con alternative e prezzi chiari." },
-      { titolo: "Fornitura e installazione", testo: "Consegniamo e, se vuoi, installiamo e configuriamo tutto, pronto all'uso." }
-    ],
-    faq: [
-      { domanda: "Che marchi trattate?", risposta: "Produttori affidabili come Dell e Lenovo, oltre a componenti e accessori di qualità per PC e reti." },
-      { domanda: "Fornite anche i software?", risposta: "Sì: sistemi operativi, applicativi da ufficio e soluzioni per sicurezza e backup, con licenze regolari e già configurate." },
-      { domanda: "Posso farmi consigliare senza impegno?", risposta: "Certo: la consulenza prima dell'acquisto è parte del servizio." },
-      { domanda: "Vi occupate anche dell'installazione?", risposta: "Sì. L'hardware lo consegniamo e lo configuriamo pronto all'uso in sede, nelle province di Reggio Emilia e Modena; il software e le licenze li forniamo ovunque, senza limiti di zona." }
-    ]
-  },
-  {
-    id: "consulenza-assistenza",
-    nome: "Consulenza e Assistenza",
-    titolo: "Consulenza e assistenza",
-    sottotitolo: "Individuiamo insieme a te le soluzioni più adatte e ti seguiamo nella loro realizzazione, anche con assistenza remota.",
-    foto: "consulenza-assistenza",
-    descrizione: [
-      "Siamo a Novellara, nella Bassa reggiana, e dal 2000 lavoriamo al fianco delle aziende del territorio. Il mondo informatico cambia in fretta e non è sempre facile capire quali strumenti servono davvero. Ti affianchiamo come consulente di fiducia: analizziamo le esigenze, proponiamo soluzioni concrete e ti seguiamo nella loro realizzazione.",
-      "Grazie all'assistenza remota possiamo intervenire rapidamente sui problemi quotidiani, senza dover attendere un intervento in sede."
-    ],
-    perche: "Avere un interlocutore unico e competente evita scelte sbagliate, doppioni e tempo perso a coordinare fornitori diversi.",
-    statistiche: [
-      { numero: "assistenza remota", testo: "interventi rapidi sui problemi urgenti, con la partecipazione dell'operatore", fonte: "" },
-      { numero: "dal 2000", testo: "al fianco delle aziende del territorio reggiano", fonte: "" }
-    ],
-    casiUso: [
-      "Scelta di nuovi software o servizi per l'azienda",
-      "Supporto nella digitalizzazione di processi manuali",
-      "Assistenza rapida da remoto sui problemi di tutti i giorni",
-      "Affiancamento nella gestione dei fornitori informatici"
-    ],
-    aChiServe: [
-      "Aziende senza un reparto IT interno",
-      "Chi cerca un punto di riferimento stabile per l'informatica",
-      "Attività che vogliono migliorare o digitalizzare i propri processi"
-    ],
-    approfondimenti: [
-      { titolo: "Che cos'è l'assistenza remota?", testo: "È la possibilità di collegarci in sicurezza al tuo computer, con il tuo consenso, per vedere il problema e risolverlo in diretta. Molti interventi si concludono in pochi minuti, senza bisogno di spostamenti né di attese." },
-      { titolo: "Perché avere un interlocutore unico?", testo: "Perché evita di dover coordinare fornitori diversi che non si parlano tra loro. Un unico referente conosce la tua infrastruttura, mantiene coerenti le scelte nel tempo e ti fa risparmiare tempo ed errori." }
-    ],
-    approccio: [
-      { titolo: "Ascolto", testo: "Partiamo dalle tue esigenze e dai problemi concreti da risolvere." },
-      { titolo: "Proposta", testo: "Individuiamo le soluzioni più adatte e te le spieghiamo in modo semplice." },
-      { titolo: "Realizzazione e supporto", testo: "Ti seguiamo nella realizzazione e restiamo raggiungibili nel tempo, anche da remoto." }
-    ],
-    faq: [
-      { domanda: "Posso contattarvi anche per un singolo problema?", risposta: "Sì, anche per interventi occasionali: non serve un contratto continuativo." },
-      { domanda: "Fate assistenza da remoto?", risposta: "Sì: per i problemi urgenti ci colleghiamo subito, con il tuo consenso." },
-      { domanda: "Lavorate anche con software non vostri?", risposta: "Sì, ti aiutiamo a scegliere e gestire anche soluzioni di terze parti." },
-      { domanda: "Lavorate solo in zona?", risposta: "Gli incontri e gli interventi in sede sono nelle province di Reggio Emilia e Modena; consulenza e assistenza da remoto anche altrove." }
+      { domanda: "Che cos'è il BIM?", risposta: "Building Information Modeling: progettare, costruire e gestire un'opera su modelli digitali che portano, oltre alle forme, le informazioni su materiali, impianti, costi e manutenzione." },
+      { domanda: "Il gestore dell'ACDat può essere esterno?", risposta: "Sì. Per le stazioni appaltanti il Codice preferisce un dipendente, ma ammette l'affidamento a un esterno con competenza documentata. In studi e imprese è spesso una figura esterna al gruppo di lavoro." },
+      { domanda: "Serve anche nei lavori privati?", risposta: "Fuori dagli appalti pubblici non è un obbligo, ma il problema è lo stesso: più aziende, molti file, una sola versione giusta." },
+      { domanda: "In che zona lavorate?", risposta: "L'ambiente è in cloud, quindi lo gestiamo da remoto ovunque sia l'opera. Per gli incontri in sede siamo nelle province di Reggio Emilia e Modena." }
     ]
   }
 ];
@@ -289,8 +348,8 @@ const SERVIZI = [
        numero: "00-00000",              // scadenza, come sul certificato; verifica è il
        scadenza: "gg/mm/aaaa",          // registro pubblico dell'ente, registro il suo nome
        verifica: "https://...", registro: "registro ICMQ",
-       soloHome: true }                 // opzionale: non compare nelle pagine dei servizi, se
-                                        // è estranea alle competenze di cui parlano
+       solo: "id-servizio" }            // opzionale: fra le pagine dei servizi compare solo in
+                                        // questa, e lì da sola. Nelle altre sarebbe estranea
    e fai commit + push.
    ============================================================ */
 
@@ -303,12 +362,12 @@ const CERTIFICAZIONI = [
   //   scritto. Il marchio ACCREDIA non si usa;
   // - certificato sospeso, revocato o scaduto: si toglie subito (penale 500 € a violazione).
   // Il registro si consulta solo con la ricerca (POST), quindi il link va alla pagina di ricerca.
-  // Solo in home: le pagine dei servizi parlano di privacy, sicurezza e continuità operativa, e
-  // lì sarebbe fuori dal suo campo, che ICMQ giudica uso scorretto (PS DOC 04 art. 4).
+  // Solo in home e nella pagina della gestione del CDE, che è il suo campo: le altre parlano di
+  // privacy e sicurezza, e lì sarebbe fuori campo, che ICMQ giudica uso scorretto (PS DOC 04 art. 4).
   { nome: "Esperto in Building Information Modeling, CDE Manager", tipo: "Certificazione del personale", ente: "ICMQ",
     norme: "UNI 11337-7:2018 e UNI/PdR 78:2020",
     persona: "Fausto Busato", numero: "26-02391", scadenza: "27/10/2031",
-    verifica: "https://www.icmq.it/ricerca-persone.php", registro: "registro ICMQ", soloHome: true },
+    verifica: "https://www.icmq.it/ricerca-persone.php", registro: "registro ICMQ", solo: "gestione-cde" },
   // È un corso, non una certificazione: Fausto l'ha frequentato, la certificazione
   // non l'ha mai ottenuta. Niente logo Federprivacy da solo: il regolamento lo ammette solo
   // per attestare l'iscrizione all'associazione (vedi ASSOCIAZIONI qui sotto). Al suo posto la

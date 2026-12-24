@@ -5,6 +5,36 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-24 — I servizi sono quelli del biglietto da visita (sul ramo `nuova-veste`, non in esercizio)
+
+- **Richiesta di Fausto**: «rivedi l'elenco dei servizi come quello dei biglietti da visita», e sulla
+  proposta «Sì, procedi».
+- **Che cosa cambia per chi visita**:
+  - in home i sette servizi hanno i nomi e l'ordine del biglietto: Consulenza e assistenza informatica,
+    Fornitura di hardware e software, Reti sicure, Privacy e NIS2, Gestione CDE per il BIM, Sviluppo
+    software, Monitoraggio siti. Resta l'ottavo riquadro, «Non sai da dove partire?»;
+  - c'è una pagina nuova, `servizio.html?id=gestione-cde`, con la sua immagine 3D, la certificazione ICMQ
+    (campo, numero, scadenza, norme) e gli obblighi del Codice dei contratti pubblici con la fonte;
+  - l'assistenza hardware non è più una voce a sé: la sua pagina resta allo stesso indirizzo, ci si arriva
+    da Consulenza e assistenza informatica, e non sta più fra «Gli altri servizi»;
+  - il titolo in alto delle pagine Consulenza, Fornitura e Privacy è quello del biglietto. I titoli e le
+    descrizioni per i motori di ricerca sono quelli di prima.
+- **Che cosa cambia per chi aggiorna il sito**: in `servizi-dati.js` l'ordine di `SERVIZI` è quello del
+  biglietto e ci sono due campi nuovi, `parteDi` e `rimando`. In `CERTIFICAZIONI` il campo `solo` prende il
+  posto di `soloHome`: la certificazione sta in home e nella pagina di quel servizio, da sola. Un indirizzo
+  in più in `sitemap.xml`. `README.md` aggiornato.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: home, sei pagine di servizio e Sviluppo software a 23 larghezze da 320
+  a 2560 px, senza scorrimento orizzontale, testo sotto i 16 px, aree di tocco sotto i 44 px o immagini
+  mancanti; la certificazione ICMQ compare in home e nella pagina del CDE e in nessun'altra; i testi delle
+  pagine che c'erano già non sono cambiati, titolo a parte. Soglia dei 2 milioni e gestore dell'ACDat
+  ricontrollati sul web il 2026-12-24.
+- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **Resta fuori**:
+  - i testi della pagina sul CDE li deve rileggere Fausto. La pagina non nomina nessuna piattaforma;
+  - la descrizione della home per i motori di ricerca e i dati strutturati non parlano del CDE;
+  - la brochure elenca ancora i servizi di prima.
+
 ## 2026-12-24 — Il sito rifatto da capo nell'aspetto (sul ramo `nuova-veste`, non in esercizio)
 
 - **Richiesta di Fausto**: «provi a farmi una proposta per un aspetto grafico premium e che non sembri

@@ -7,9 +7,9 @@
    iscrizioni, poi i distintivi e gli attestati, che hanno la
    figura accanto al testo.
      data-certificazioni="home"     → tutte
-     data-certificazioni="servizio" → senza quelle con soloHome: le
-       pagine dei servizi dicono di che cosa documentano la
-       competenza, e una estranea a quel campo resta solo in home
+     data-certificazioni="<id>"     → la pagina di quel servizio. Una
+       certificazione col campo solo compare in quella pagina
+       soltanto, e senza le altre: ognuna sta dove c'entra
    ============================================================ */
 (function () {
   "use strict";
@@ -78,14 +78,16 @@
   }
 
   document.querySelectorAll("[data-certificazioni]").forEach(function (sezione) {
-    const inHome = sezione.dataset.certificazioni === "home";
-    const mie = CERTIFICAZIONI.filter(function (c) { return inHome || !c.soloHome; });
+    const pagina = sezione.dataset.certificazioni;
+    const sue = CERTIFICAZIONI.filter(function (c) { return c.solo === pagina; });
+    const mie = pagina === "home" ? CERTIFICAZIONI
+      : sue.length ? sue : CERTIFICAZIONI.filter(function (c) { return !c.solo; });
     const accanto = function (c) { return c.medaglia || c.miniatura; };
     if (!mie.length) return;
 
     sezione.querySelector("ul").append.apply(sezione.querySelector("ul"),
       raggruppa(mie.filter(function (c) { return !accanto(c); })).map(conNome)
-        .concat(typeof ASSOCIAZIONI === "undefined" ? [] : ASSOCIAZIONI.map(associazione))
+        .concat(sue.length || typeof ASSOCIAZIONI === "undefined" ? [] : ASSOCIAZIONI.map(associazione))
         .concat(mie.filter(function (c) { return c.medaglia; }).map(conFigura))
         .concat(mie.filter(function (c) { return c.miniatura; }).map(conFigura)));
     sezione.hidden = false;
