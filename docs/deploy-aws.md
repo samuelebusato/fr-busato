@@ -70,8 +70,27 @@ sull'account di default (HeleoX).
   HSTS (`max-age=31536000`, senza `includeSubDomains`), `X-Content-Type-Options: nosniff`,
   `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin` e
   `X-XSS-Protection`. Col piano flat-rate **Free** si possono usare solo le politiche gestite da
-  AWS: una politica propria, per aggiungere `Content-Security-Policy` per esempio, chiede il
-  piano Business.
+  AWS: una politica propria chiede il piano Business. Le altre intestazioni le aggiunge la
+  funzione qui sotto, che nel piano Free è compresa.
+- **Function associations → Viewer response: `intestazioni-sicurezza-sito`**, dal 2026-12-28. È una
+  CloudFront Function (runtime 2.0) che gira dopo la politica gestita e aggiunge
+  `Content-Security-Policy`, `Permissions-Policy` e `Cross-Origin-Opener-Policy`. Su
+  `www.fr-busato.it` riscrive HSTS con `includeSubDomains`. Il codice è in
+  [`cloudfront-intestazioni.js`](cloudfront-intestazioni.js): la copia che gira è quella in AWS, e le
+  due si cambiano insieme.
+  - **Per cambiarla**: CloudFront → Functions → la funzione → Build (incollare, *Save changes*) →
+    Test con evento *Viewer response* → Publish. Dopo *Publish* vale da sola, senza toccare la
+    distribuzione.
+  - **Dove non arriva**: sulla 404 e sui rimandi 301 dell'altra funzione restano le sole
+    intestazioni della politica gestita. CloudFront lì non la esegue.
+  - **Che cosa blocca**: script scritti dentro le pagine, risorse da altri siti, immagini `data:`.
+    Prima di usarne una si cambia la regola (vedi il README, «Conformità»).
+  - **Da stringere**: `style-src` permette `'unsafe-inline'` perché le pagine di oggi hanno stili
+    scritti dentro. La nuova veste non ne ha: quando va online si toglie.
+  - **Per tornare indietro**: comportamento predefinito → Function associations → Viewer response →
+    *No association*.
+- **Function associations → Viewer request: `redirect-vecchi-percorsi-fr-busato`**. C'era già: manda
+  alla home (301) gli indirizzi che cominciano per `/joomlaCMS`, quelli del sito vecchio.
 - **Error pages**, dal 2026-12-22: una risposta personalizzata per il codice **404**, con la
   pagina `/404.html` e il codice di risposta **404** (non 200, che Google conterebbe come
   «soft 404»), cache dell'errore 10 secondi (il valore predefinito). Si imposta solo quando

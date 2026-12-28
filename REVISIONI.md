@@ -5,6 +5,44 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-28 — Il sito dice al browser che cosa può caricare
+
+- **Richiesta di Fausto**: «Sì, prepara la proposta» per la sicurezza di fr-busato.it, dopo il controllo
+  di HeleoX; sulla proposta «per il momento non modifichi la veste però», e poi il via.
+- **Che cosa cambia per chi visita**: niente di visibile. Le pagine sono identiche. Se qualcuno riuscisse
+  a infilare nel sito uno script o un contenuto di un altro sito, il browser lo rifiuterebbe.
+- **Che cosa cambia nel sito**: dalle 16:44 UTC del 2026-12-28, una CloudFront Function,
+  `intestazioni-sicurezza-sito`, aggiunge a ogni pagina che esiste:
+  - `Content-Security-Policy`: solo file del sito; stili scritti nelle pagine ancora permessi;
+  - `Permissions-Policy`: niente fotocamera, microfono, posizione, pagamenti, USB;
+  - `Cross-Origin-Opener-Policy: same-origin`;
+  - `includeSubDomains` in HSTS, solo su `www`: `msp.`, `frgest.` e gli altri non cambiano.
+
+  È stata fatta dalla console AWS. La politica gestita del 2026-12-22 resta attiva. Quella voce dice che
+  per queste intestazioni serve il piano Business: vale per le politiche, non per le funzioni, che nel
+  piano Free sono comprese.
+- **Che cosa cambia per chi aggiorna il sito**: script scritti dentro le pagine, risorse da altri siti e
+  immagini `data:` in esercizio non funzionano più, mentre in locale sì (`README.md`, «Conformità»). I
+  rami `nuovo-sito` e `nuovo-sito-lite` hanno un'immagine `data:` nel CSS: prima di pubblicarli va
+  spostata in un file.
+- **Nel repository**: il codice della funzione in `docs/cloudfront-intestazioni.js`, con `docs/deploy-aws.md`,
+  `docs/profilo.md` e `README.md` aggiornati. Nessun file del sito cambia.
+- **Migrazioni**: nessuna.
+- **Prove**: prima, la regola applicata solo nel browser di prova, con una controprova che la regola
+  bloccasse davvero; nella console, la funzione su una risposta come quella vera.
+- **In esercizio**, confronto fra prima e dopo:
+  - 20 indirizzi con lo stesso contenuto; le intestazioni nuove su tutti tranne la 404;
+  - 11 pagine a 1280 e a 390 px: nessun elemento cambiato di misura o di colore, nessun blocco;
+  - menu del telefono, avviso cookie, modulo recensioni, vecchi indirizzi delle schede e
+    `/joomlaCMS` funzionano come prima;
+  - controllo gratuito di HeleoX: da 48 (fascia D) a **63 (fascia C)**, nessuna voce alta.
+- **Per tornare indietro**: comportamento predefinito → Function associations → Viewer response →
+  *No association*.
+- **Resta fuori**:
+  - gli stili scritti nelle pagine, che HeleoX segna come «regola debole»: si chiude con la nuova veste;
+  - `fr-busato.it` senza www, che reindirizza Aruba, e i record CAA nel DNS;
+  - Safari e Firefox non provati.
+
 ## 2026-12-22 — Foto più leggera, «Ho capito» più alto, contorno del fuoco più scuro
 
 - **Richiesta di Fausto**: «proponi la correzione dei tre punti rimasti aperti», e sulla proposta

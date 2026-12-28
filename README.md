@@ -46,6 +46,7 @@ Completamente responsive; le animazioni si disattivano per chi ha attivo
 ├── brochure/                → brochure aziendale in PDF: brochure.html, genera.py, il PDF (non si pubblica)
 ├── REVISIONI.md             → cronologia delle modifiche (non si pubblica)
 ├── docs/deploy-aws.md       → come è configurato il rilascio su AWS
+├── docs/cloudfront-intestazioni.js → la funzione che aggiunge le intestazioni di sicurezza
 └── .github/workflows/deploy.yml
 ```
 
@@ -140,6 +141,11 @@ www.fr-busato.it.
   Fonts, divisi in latin e latin-ext, con licenza SIL OFL 1.1 (`assets/fonts/OFL.txt`).
   Chi aggiunge una risorsa esterna (font, mappa, video, script di analisi) deve
   aggiornare privacy e cookie policy.
+- **Il sito lo fa rispettare.** Dal 2026-12-28 `Content-Security-Policy` dice al browser di non
+  caricare risorse da altri siti, `<script>` scritti dentro le pagine e immagini `data:`, anche nel
+  CSS. In locale la regola non c'è, quindi lì funziona tutto e online no: si usano file del sito,
+  oppure si cambia prima la regola ([`docs/deploy-aws.md`](docs/deploy-aws.md), §5). I collegamenti
+  verso altri siti non sono toccati.
 - **Cookie**: il sito non usa cookie di profilazione né strumenti di analisi. L'unico
   elemento tecnico è la voce di local storage `frb-avviso-cookie`, che ricorda la
   chiusura del banner e non richiede consenso (Linee guida del Garante del 10/06/2021).
