@@ -258,7 +258,7 @@ a:hover{ color:var(--inchiostro); }
   color:var(--grafite);
 }
 
-/* frGest e Compono */
+/* HeleoX e frGest */
 .coppia{ display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(40px,6cqi,96px); padding-block:var(--sez); }
 .coppia article{ display:grid; grid-template-rows:subgrid; grid-row:span 6; gap:0; }
 .tavolo{ display:block; width:100%; height:auto; margin-bottom:clamp(28px,2.8cqi,44px); border-radius:14px; }

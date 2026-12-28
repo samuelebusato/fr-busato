@@ -5,6 +5,24 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-28 — HeleoX fra i prodotti della home, al posto di Compono (sul ramo `nuova-veste`, non in esercizio)
+
+- **Richiesta di Fausto**: «nei prodotti aggiungi heleox; nell'ordine: cyberse heleox frGest»; su Compono, prima
+  «Tieni anche Compono» e poi «ho cambiato idea, toglio compono».
+- **Che cosa cambia per chi visita**: sotto Cyberse, a tutta larghezza, ci sono HeleoX a sinistra e frGest a
+  destra. HeleoX ha lo stesso schema di frGest, con l'immagine che ha già nella sua pagina di progetto; il
+  pulsante «Prova il controllo gratuito» porta a www.heleox.it. Compono non è più fra i prodotti: resta in «Tutti
+  i progetti», con la sua pagina, e in «Sviluppo software» coi numeri del collaudo.
+- **Che cosa cambia per chi aggiorna il sito**: i testi del blocco vengono da www.heleox.it, letto il 2026-12-28.
+  Quando là finisce la beta gratuita si cambia la frase in `index.html`. Una riga in più nel `README.md`.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: la home a 28 larghezze da 320 a 2560 px, senza scorrimento orizzontale,
+  immagini o ancore mancanti, testo dei due blocchi sotto i 16 px o pulsanti sotto i 44 px; i due blocchi allineati
+  riga per riga. www.heleox.it risponde.
+- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **Resta fuori**: l'ordine di «Tutti i progetti», e il servizio «Monitoraggio siti», che non nomina HeleoX. Il
+  controllo gratuito non è stato provato.
+
 ## 2026-12-28 — In frGest i moduli Autotrasporto e Mediazione, con le schermate (sul ramo `nuova-veste`, non in esercizio)
 
 - **Richiesta di Fausto**: «per frgest aggiungi anche i dettagli per i moduli mediazione e autotrasporti»,
