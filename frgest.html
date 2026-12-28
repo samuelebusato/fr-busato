@@ -30,7 +30,14 @@
        - niente nomi di clienti, niente prezzi (un listino non c'è), niente clienti esterni
          finché non ci sono;
        - schermate solo dall'azienda dimostrativa, coi dati inventati e «(demo)» nel nome: prima
-         di fotografare si legge quale azienda è aperta. I dati veri non finiscono su un sito.
+         di fotografare si legge quale azienda è aperta. I dati veri non finiscono su un sito;
+       - moduli Autotrasporto e Mediazione (capitolo «mestieri», stato al commit d7ce88b,
+         2026-12-24). Mediazione è in sola lettura: il testo lo dice in due punti, e si cambiano
+         insieme quando si potrà scrivere. La sua importazione legge un solo vecchio programma, che
+         non si nomina. Gli avvisi di scadenza per posta non si scrivono finché non ne parte uno;
+       - le loro quattro schermate vengono da una copia di frGest su un database provvisorio, con
+         «Autotrasporti Belpoggio S.r.l. (demo)» e «Mediazioni Belpoggio S.r.l. (demo)». Le targhe
+         hanno lettere che le targhe italiane non usano (I, O, Q, U).
        I numeri: «5.381 su 5.382» è l'importazione di un archivio cliente (fuori un preventivo
        vuoto, un solo totale diverso per il dato di allora); 24 tipi di documento dal registro
        portato dal programma storico; 640+ test: 648 passati sulla VM al commit 8fb3c24.
@@ -270,7 +277,7 @@
           </div>
         </div>
       </section>
-      <section class="cap linea fitto">
+      <section class="cap linea fitto ultimo">
         <div class="dentro">
           <div class="cap-testa">
             <h2>Per chi vende anche servizi</h2>
@@ -293,7 +300,96 @@
           </div>
         </div>
       </section>
-      <section class="cap linea fitto ultimo">
+      <!-- I moduli di mestiere. Le schermate sono di due aziende inventate, create apposta su una copia di
+           frGest e poi buttate: vedi le regole in testa. -->
+      <section class="cap intero banda" id="mestieri">
+        <div class="dentro">
+          <div class="cap-testa">
+            <h2>Due moduli per mestieri precisi</h2>
+            <p>Si accendono azienda per azienda: chi non li usa non li vede.</p>
+          </div>
+          <div class="cap-corpo">
+            <article class="mestiere">
+              <h3>Autotrasporto: quanto costa ogni camion, al chilometro</h3>
+              <figure class="vista v100">
+                <a href="assets/img/frgest/costo-al-km.webp">
+                  <picture>
+                    <source media="(max-width:760px)" srcset="assets/img/frgest/costo-al-km-telefono.webp" width="780" height="1352">
+                    <img src="assets/img/frgest/costo-al-km-ritaglio.webp" alt="frGest: il costo al km dell’anno di un’azienda di autotrasporti inventata. Per ogni mezzo ricavi, costi, margine, km, ricavo al giorno e al km, costo al km, km al litro e gasolio sui ricavi, coi giudizi «ottimo» e «pessimo»" width="1950" height="755" loading="lazy">
+                  </picture>
+                </a>
+                <figcaption>L’anno, mezzo per mezzo. La schermata è vera, l’azienda è inventata.</figcaption>
+              </figure>
+              <ul class="punti tre">
+                <li>
+                  <h4>I viaggi</h4>
+                  <p>Mezzo, autista, committente, carico e scarico. L’importo si calcola dalla tariffa, con soste e consegne in più, e la bolletta si stampa.</p>
+                </li>
+                <li>
+                  <h4>Le spese sul mezzo giusto</h4>
+                  <p>Ogni fattura va a un mezzo, a più mezzi o alla struttura. Una polizza annuale si divide sui suoi mesi.</p>
+                </li>
+                <li>
+                  <h4>Il costo al km</h4>
+                  <p>Ricavi, costi, km e litri per mezzo e per mese. Che cosa è ottimo e che cosa è pessimo lo dicono le soglie che decidete voi.</p>
+                </li>
+              </ul>
+              <div class="fianco">
+                <div>
+                  <h4>I documenti in scadenza</h4>
+                  <p>Revisione, bollo, polizza e tachigrafo dei mezzi, patente, CQC e carta del conducente degli autisti. Chiusa una scadenza, si apre la prossima.</p>
+                </div>
+                <figure class="vista v100">
+                  <a href="assets/img/frgest/scadenze-mezzi.webp">
+                    <picture>
+                      <source media="(max-width:760px)" srcset="assets/img/frgest/scadenze-mezzi-telefono.webp" width="632" height="1052">
+                      <img src="assets/img/frgest/scadenze-mezzi-ritaglio.webp" alt="frGest: i documenti in scadenza di un’azienda di autotrasporti inventata, dal più vicino: data, documento, mezzo o autista e note. Il primo è segnato «scaduta»" width="1488" height="1020" loading="lazy">
+                    </picture>
+                  </a>
+                  <figcaption>Mezzi, autisti e azienda in un elenco solo.</figcaption>
+                </figure>
+              </div>
+            </article>
+            <article class="mestiere">
+              <h3>Mediazione: l’archivio del mediatore di cereali</h3>
+              <p>Oggi si consulta soltanto: scrivere contratti nuovi e fatturare le provvigioni non si può ancora.</p>
+              <div class="fianco">
+                <div>
+                  <h4>I contratti</h4>
+                  <p>Venditore, compratore, merce, quantità e prezzo. Si cercano per cliente, per merce o per numero, e si filtrano dalle colonne.</p>
+                </div>
+                <figure class="vista v100">
+                  <a href="assets/img/frgest/contratti.webp">
+                    <picture>
+                      <source media="(max-width:760px)" srcset="assets/img/frgest/contratti-telefono.webp" width="618" height="914">
+                      <img src="assets/img/frgest/contratti-ritaglio.webp" alt="frGest: l’elenco dei contratti di un mediatore inventato, col numero, la data, il venditore, il compratore, la merce, la quantità e il prezzo alla tonnellata" width="1488" height="1025" loading="lazy">
+                    </picture>
+                  </a>
+                  <figcaption>Dal più recente, con la ricerca in testa.</figcaption>
+                </figure>
+              </div>
+              <div class="fianco inversa">
+                <div>
+                  <h4>La scheda</h4>
+                  <p>Le due parti, le condizioni, le consegne e le provvigioni fatturate a ciascuna.</p>
+                  <h4>L’archivio di prima</h4>
+                  <p>Contratti e fatture del vecchio programma entrano col loro numero. Se usate un programma diverso, prima si guarda insieme il suo archivio.</p>
+                </div>
+                <figure class="vista v100">
+                  <a href="assets/img/frgest/contratto.webp">
+                    <picture>
+                      <source media="(max-width:760px)" srcset="assets/img/frgest/contratto-telefono.webp" width="780" height="1056">
+                      <img src="assets/img/frgest/contratto-ritaglio.webp" alt="frGest: la scheda di un contratto inventato. In alto il venditore e il compratore con provvigione, conferma inviata, fatturato e da fatturare; sotto la merce, la quantità, il prezzo e il valore" width="1488" height="1047" loading="lazy">
+                    </picture>
+                  </a>
+                  <figcaption>Le schermate sono vere, le aziende sono inventate.</figcaption>
+                </figure>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="cap">
         <div class="dentro">
           <div class="cap-testa">
             <h2>Quello che si vede appena entrati</h2>
@@ -487,6 +583,7 @@
               <li><strong>Non è una contabilità generale:</strong> prima nota e bilancio restano al commercialista.</li>
               <li><strong>Non gestisce ritenuta d’acconto e cassa previdenziale</strong>, né il registro dei corrispettivi.</li>
               <li><strong>Non ha ancora la rete agenti</strong> con le provvigioni.</li>
+              <li><strong>Non scrive ancora i contratti di mediazione</strong>, né ne fattura le provvigioni: quel modulo oggi si consulta.</li>
               <li><strong>Non ha ancora, fra le cose del programma di prima:</strong> i dati di trasporto sul DDT, lo sconto di testata, la doppia unità di misura, gli inventari e le rettifiche di magazzino, le destinazioni multiple, l’invio di email e PEC.</li>
               <li><strong>Non ha ancora il client per Windows</strong>, per chi inserisce molto: è il prossimo passo, oggi si lavora dal browser.</li>
             </ul>

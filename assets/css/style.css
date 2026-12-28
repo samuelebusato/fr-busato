@@ -82,9 +82,9 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .pagina{ container-type:inline-size; overflow-x:clip; }
-h1,h2,h3,p,ul,ol,dl,dt,dd,figure,blockquote{ margin:0; padding:0; }
+h1,h2,h3,h4,p,ul,ol,dl,dt,dd,figure,blockquote{ margin:0; padding:0; }
 ul,ol{ list-style:none; }
-h1,h2,h3{ font-weight:500; text-wrap:balance; }
+h1,h2,h3,h4{ font-weight:500; text-wrap:balance; }
 h2{ font-size:clamp(32px,3.5cqi,52px); line-height:1.1; letter-spacing:-.028em; }
 h3{ font-size:20px; line-height:1.3; letter-spacing:-.012em; }
 p{ text-wrap:pretty; }
@@ -714,6 +714,15 @@ a:hover{ color:var(--inchiostro); }
 .v200{ --tel:200%; }
 .v210{ --tel:210%; }
 .fianco+.fianco{ margin-top:clamp(40px,5cqi,80px); }
+
+/* un modulo di frGest per un mestiere: titolo, schermate e punti */
+.mestiere>*+*{ margin-top:clamp(28px,3.2cqi,52px); }
+.mestiere+.mestiere{ margin-top:var(--cap); padding-top:var(--cap); border-top:1px solid var(--filo); }
+.pagina .mestiere h3{ font-size:clamp(24px,2.05cqi,30px); line-height:1.2; letter-spacing:-.02em; }
+.mestiere>h3+p{ margin-top:12px; max-width:34em; color:var(--grafite); }
+.pagina .mestiere h4{ font-size:19px; font-weight:600; letter-spacing:-.01em; }
+.mestiere .fianco h4+p{ margin-top:8px; }
+.mestiere .fianco p+h4{ margin-top:28px; }
 .pagina .sopra-passi{ margin-bottom:-8px; font-size:22px; }
 
 /* tabella nei due modi */

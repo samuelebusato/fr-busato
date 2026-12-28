@@ -5,6 +5,31 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-28 — In frGest i moduli Autotrasporto e Mediazione, con le schermate (sul ramo `nuova-veste`, non in esercizio)
+
+- **Richiesta di Fausto**: «per frgest aggiungi anche i dettagli per i moduli mediazione e autotrasporti»,
+  «con delle anteprime specifiche», e sulla proposta «Sì, procedi con i due moduli di frGest».
+- **Che cosa cambia per chi visita**:
+  - la pagina di frGest ha un capitolo nuovo, «Due moduli per mestieri precisi», fra «Per chi vende anche
+    servizi» e «Quello che si vede appena entrati». Autotrasporto: i viaggi, le spese sul mezzo giusto, il
+    costo al km, i documenti in scadenza. Mediazione: i contratti, la scheda, l'archivio di prima;
+  - ci sono quattro schermate: costo al km, documenti in scadenza, elenco dei contratti, scheda di un
+    contratto. Con un clic si apre la schermata intera; il telefono ha i suoi ritagli;
+  - che Mediazione oggi si consulta soltanto è scritto nel capitolo e in «Che cosa frGest non fa»;
+  - in home il blocco di frGest ha una frase sui due moduli.
+- **Che cosa cambia per chi aggiorna il sito**: dodici immagini in `assets/img/frgest/`, per ogni schermata
+  l'intera, `-ritaglio` e `-telefono`; classe `.mestiere` in `style.css`. Le regole sui due moduli sono nel
+  commento in testa a `frgest.html`.
+- **Da dove vengono le schermate**: una copia di frGest (commit `d7ce88b`) su un database provvisorio, con
+  due aziende inventate che hanno «(demo)» nel nome. Il frGest in uso e i suoi dati non sono stati toccati.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: pagina di frGest e home a 28 larghezze da 320 a 2560 px, senza scorrimento
+  orizzontale, immagini mancanti o ancore rotte; nel capitolo nuovo, nessun testo sotto i 16 px e nessuna
+  immagine deformata o tagliata. Le frasi confrontate col codice di frGest.
+- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **Resta fuori**: gli avvisi di scadenza per posta, perché non ne risulta partito nessuno. Safari, Firefox e
+  un telefono vero non sono stati provati.
+
 ## 2026-12-24 — Il titolo dei partner grande come quello delle certificazioni (sul ramo `nuova-veste`, non in esercizio)
 
 - **Richiesta di Fausto**: «metti "Rivenditori e partner" della stessa dimensione di "Certificazioni"».
