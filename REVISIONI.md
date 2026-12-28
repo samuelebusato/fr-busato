@@ -5,6 +5,28 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2026-12-28 — Una pagina per HeleoX (sul ramo `nuova-veste`, non in esercizio)
+
+- **Richiesta di Fausto**: «anche per heleox crea una pagina prodotto con la descrizione e una immagine del
+  controllo e lì poi rimanda al sito».
+- **Che cosa cambia per chi visita**: c'è `heleox.html`, sorella di quelle di Cyberse e di frGest ma più corta: che
+  cos'è, il rapporto visto da vicino, che cosa guarda subito e che cosa dopo la verifica del dominio, il controllo
+  settimanale, che cosa HeleoX non fa. Il pulsante principale porta a www.heleox.it. In home il pulsante di HeleoX
+  diventa «Scopri HeleoX» e apre questa pagina, e così «Tutti i progetti»; `progetto.html?id=heleox` rimanda qui.
+- **L'immagine**: il rapporto d'esempio che heleox.it usa per le prove, su un dominio che non può esistere. L'aspetto
+  è quello vero, i risultati sono inventati, e la didascalia lo dice. L'idea era il rapporto vero di fr-busato.it:
+  il controllo, fatto il 2026-12-28, ha dato un voto troppo basso per metterlo in vetrina.
+- **Che cosa cambia per chi aggiorna il sito**: le regole sui testi stanno in testa a `heleox.html`. In
+  `progetti.js` la voce HeleoX ha il campo `pagina`, e i testi della vecchia pagina di dettaglio sono tolti. Nel
+  foglio di stile i link dentro gli elenchi a righe hanno lo stesso aspetto di quelli nel testo.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: `heleox.html` e la home a 28 larghezze da 320 a 2560 px, senza scorrimento
+  orizzontale, immagini mancanti o deformate, testo sotto i 16 px, pulsanti sotto i 44 px o salti di titolo;
+  collegamenti interni tutti buoni; il rimando dal vecchio indirizzo funziona. Il controllo gratuito di heleox.it è
+  stato provato davvero, ed è arrivato in fondo in poco più di un minuto.
+- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **Resta fuori**: prezzi e limiti della beta, che stanno su heleox.it. Safari, Firefox e un telefono vero.
+
 ## 2026-12-28 — HeleoX fra i prodotti della home, al posto di Compono (sul ramo `nuova-veste`, non in esercizio)
 
 - **Richiesta di Fausto**: «nei prodotti aggiungi heleox; nell'ordine: cyberse heleox frGest»; su Compono, prima

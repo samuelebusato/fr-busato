@@ -766,7 +766,7 @@ a:hover{ color:var(--inchiostro); }
 }
 .domande summary:hover{ color:var(--blu-premuto); }
 .domande p{ padding:0 42px 24px 0; max-width:38em; color:var(--grafite); }
-.pagina :is(.domande p,.testo) a:not(.btn){
+.pagina :is(.domande p,.testo,.voce-lista) a:not(.btn){
   color:var(--inchiostro); font-weight:500; text-decoration-color:var(--blu); text-underline-offset:4px;
 }
 

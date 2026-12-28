@@ -88,24 +88,16 @@ const PROGETTI = [
     ]
   },
   {
+    /* HeleoX ha una scheda sua, heleox.html: gli elenchi portano lì (campo "pagina") e
+       progetto.html?id=heleox rimanda lì. Regole sui testi: vedi il commento in testa a
+       heleox.html. */
     id: "heleox",
     nome: "HeleoX",
     anno: 2026,
     categoria: "Sicurezza e conformità web",
     sintesi: "Tiene d'occhio i siti web: che cosa li espone, quale norma non rispettano, come si sistema.",
     breve: "Un sito web non è mai finito, e quasi nessuno se ne accorge in tempo. HeleoX lo tiene d'occhio a ogni giro: dice cosa lo espone, cosa non rispetta le regole e come si sistema — citando la norma esatta, non un voto da interpretare.",
-    foto: "heleox",
-    contesto: "Un sito cambia da solo: scade un certificato, si aggiorna un componente, si aggiunge uno strumento di statistiche e con lui un pezzo di normativa da rispettare. Chi lo gestisce se ne accorge quasi sempre tardi — quando qualcosa si rompe, o quando arriva una contestazione. I controlli esistono, ma sono fotografie scattate una volta sola, e per leggerle bisogna già sapere cosa si sta guardando.",
-    soluzione: "HeleoX guarda il sito con continuità invece che una volta sola. A intervalli regolari lo interroga da fuori, come farebbe un visitatore qualunque, e ne osserva il comportamento reale: cosa lascia scoperto, come protegge le connessioni, quali tracciatori partono davvero prima che qualcuno abbia detto di sì. Da quell'osservazione nasce un rapporto leggibile anche da chi non è del mestiere: non un punteggio da decifrare, ma un elenco di cose da fare in ordine di urgenza, ognuna con la sua spiegazione e con il riferimento alla regola che la richiede. Sicurezza e rispetto delle norme vivono nello stesso controllo, perché a chi tiene in piedi un sito il problema si presenta una volta sola, non due.",
-    funzionalita: [
-      "Controllo periodico e automatico, non una verifica una tantum",
-      "Rapporto leggibile recapitato via email a ogni giro",
-      "Ogni problema con il suo rimedio e la fonte che lo richiede",
-      "Sicurezza e conformità in un unico controllo, non in due",
-      "Comportamento osservato dal vivo, non dedotto da un elenco",
-      "Pensato per chi cura molti siti: agenzie, sviluppatori e piccole imprese"
-    ],
-    tecnologie: ["React", "AWS Lambda", "Fargate", "Terraform", "Infrastruttura serverless"]
+    pagina: "heleox.html"
   },
   {
     /* frGest ha una scheda sua, frgest.html: gli elenchi portano lì (campo "pagina") e
