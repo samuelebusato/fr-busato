@@ -143,7 +143,8 @@ www.fr-busato.it.
   aggiornare privacy e cookie policy.
 - **Il sito lo fa rispettare.** Dal 2026-12-28 `Content-Security-Policy` dice al browser di non
   caricare risorse da altri siti, `<script>` scritti dentro le pagine e immagini `data:`, anche nel
-  CSS. In locale la regola non c'è, quindi lì funziona tutto e online no: si usano file del sito,
+  CSS. Dal 2027-01-02 nemmeno gli stili scritti dentro le pagine (`style="…"`, `<style>`): vanno nei
+  file `.css`. In locale la regola non c'è, quindi lì funziona tutto e online no: si usano file del sito,
   oppure si cambia prima la regola ([`docs/deploy-aws.md`](docs/deploy-aws.md), §5). I collegamenti
   verso altri siti non sono toccati.
 - **Cookie**: il sito non usa cookie di profilazione né strumenti di analisi. L'unico

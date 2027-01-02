@@ -8,10 +8,10 @@ function handler(event) {
   var headers = response.headers;
   var host = event.request.headers.host ? event.request.headers.host.value : '';
 
-  // 'unsafe-inline' vale solo per gli stili: le pagine di oggi ne hanno di scritti dentro.
-  // Con la nuova veste si toglie (provato il 2026-12-28 su 18 pagine).
+  // Gli stili solo dai file .css: uno stile scritto dentro una pagina viene bloccato dal browser.
+  // Il permesso c'era per le pagine di prima, tolto il 2027-01-02 (provato su 21 pagine).
   headers['content-security-policy'] = {
-    value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   };
   headers['permissions-policy'] = {
     value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'

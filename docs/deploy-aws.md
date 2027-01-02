@@ -83,10 +83,11 @@ sull'account di default (HeleoX).
     distribuzione.
   - **Dove non arriva**: sulla 404 e sui rimandi 301 dell'altra funzione restano le sole
     intestazioni della politica gestita. CloudFront lì non la esegue.
-  - **Che cosa blocca**: script scritti dentro le pagine, risorse da altri siti, immagini `data:`.
-    Prima di usarne una si cambia la regola (vedi il README, «Conformità»).
-  - **Da stringere**: `style-src` permette `'unsafe-inline'` perché le pagine di oggi hanno stili
-    scritti dentro. La nuova veste non ne ha: quando va online si toglie.
+  - **Che cosa blocca**: script e stili scritti dentro le pagine, risorse da altri siti, immagini
+    `data:`. Prima di usarne una si cambia la regola (vedi il README, «Conformità»).
+  - **Gli stili dentro le pagine** (`style="…"`, `<style>`) erano permessi fino al 2027-01-02. Il sito
+    di prima, salvato nel tag `sito/prima-della-nuova-veste`, ne ha: **prima** di rimetterlo online si
+    riscrive `style-src 'self' 'unsafe-inline'` nella funzione e si pubblica, altrimenti si vede male.
   - **Per tornare indietro**: comportamento predefinito → Function associations → Viewer response →
     *No association*.
 - **Function associations → Viewer request: `redirect-vecchi-percorsi-fr-busato`**. C'era già: manda

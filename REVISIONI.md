@@ -5,6 +5,33 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2027-01-02 — Gli stili solo dai file del sito
+
+- **Richiesta di Fausto**: «togli i permessi da AWS».
+- **Che cosa cambia per chi visita**: niente di visibile. Il browser ora rifiuta anche uno stile infilato dentro
+  una pagina, non solo uno script.
+- **Che cosa cambia nel sito**: nella funzione CloudFront `intestazioni-sicurezza-sito`, `style-src` passa da
+  `'self' 'unsafe-inline'` a `'self'`. Le altre intestazioni sono le stesse. Fatto dalla console AWS; la copia
+  in `docs/cloudfront-intestazioni.js` è uguale carattere per carattere.
+- **Che cosa cambia per chi aggiorna il sito**: `style="…"` e `<style>` in esercizio non hanno effetto, mentre in
+  locale sì. Gli stili vanno nei file `.css`. I rami `nuovo-sito` e `nuovo-sito-lite` ne hanno parecchi: prima
+  di pubblicarli vanno spostati.
+- **Per tornare al sito di prima** c'è un passo in più, perché anche quello ne ha: prima si rimette
+  `'unsafe-inline'` nella funzione (`docs/deploy-aws.md`, §5), poi il comando della voce «La nuova veste è
+  online».
+- **Migrazioni**: nessuna.
+- **Prove**: prima, la regola applicata solo nel browser di prova alle 21 pagine online; nella console, la
+  funzione su una risposta come quella vera.
+- **In esercizio** dalle 20:41 UTC del 2027-01-02, qualche secondo dopo *Publish*. Verificato su
+  www.fr-busato.it:
+  - l'intestazione servita è `style-src 'self'`;
+  - 21 pagine a 1280 e a 390 px senza blocchi, e su tutte uno stile di prova scritto nella pagina viene fermato;
+  - menu del telefono, avviso cookie, vecchi indirizzi delle schede, modulo recensioni;
+  - controllo gratuito di HeleoX: da 63 a **70**, ancora fascia C. «Content-Security-Policy debole» non c'è più.
+- **Resta fuori**:
+  - le due voci medie rimaste, su `fr-busato.it` senza www, che reindirizza Aruba; i record CAA nel DNS;
+  - Safari e Firefox non provati.
+
 ## 2027-01-02 — Il contrassegno ICMQ accanto alla certificazione di CDE Manager
 
 - **Richiesta di Fausto**: «questo zip contiene i loghi e le regole per la certificazione CDE, verifica ed
@@ -43,8 +70,9 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 - **Il sito di prima è salvato** nel tag `sito/prima-della-nuova-veste` (commit `af120c0`), su GitHub. Prima di
   metterlo, i 55 file pubblicati sono stati confrontati con quelli serviti da www.fr-busato.it: tutti uguali.
   Una copia in zip è nella cartella di lavoro di Fausto, in `.claude/salvataggi/`, fuori da git.
-- **Per tornare indietro**: su `main`, il comando qui sotto, poi commit e push. Il sito di prima torna online da
-  solo, come a ogni push. Provato il 2027-01-02 in una copia a parte: i file tornano tutti uguali a quelli
+- **Per tornare indietro**: **prima** si rimette `'unsafe-inline'` nella funzione CloudFront (voce «Gli stili solo
+  dai file del sito»). Poi, su `main`, il comando qui sotto, commit e push. Il sito di prima torna online da solo,
+  come a ogni push. Provato il 2027-01-02 in una copia a parte: i file tornano tutti uguali a quelli
   salvati. `git revert -m 1 438bf8a`, che il messaggio di quel commit suggerisce, si ferma su questo file.
 
   `git restore --source=sito/prima-della-nuova-veste --staged --worktree -- . ":!REVISIONI.md"`
@@ -60,7 +88,8 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
   - menu, filtri e stelle delle recensioni, che prima erano sotto i 44 px, ora ci arrivano tutti.
 - **Resta fuori**:
   - la regola sugli stili nella funzione CloudFront `intestazioni-sicurezza-sito`: la veste nuova non ha più
-    bisogno di `'unsafe-inline'`, ma toglierlo è una modifica a parte, dalla console AWS;
+    bisogno di `'unsafe-inline'`, ma toglierlo è una modifica a parte, dalla console AWS. Tolto la sera stessa
+    («Gli stili solo dai file del sito»);
   - due frasi di `frgest.html`, che erano già sul sito di prima: dicono che frGest non ha la ritenuta d'acconto
     né i dati di trasporto sul DDT, e dal 2026-12-28 li ha. Corrette subito dopo (voce qui sopra);
   - Safari, Firefox e un telefono vero.
