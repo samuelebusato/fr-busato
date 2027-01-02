@@ -19,292 +19,278 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-  <div class="progresso" id="progresso" aria-hidden="true"></div>
-  <div class="sfondo" aria-hidden="true"></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="orb orb-a" aria-hidden="true"></div>
-  <div class="orb orb-b" aria-hidden="true"></div>
-
-  <header class="header">
-    <nav class="nav container" aria-label="Navigazione principale">
-      <a class="marchio" href="index.html">
-        <span class="marchio-logo">F.R.</span>
-        <span class="marchio-testo">
-          <strong>F.R. di Busato Fausto</strong>
-          <span>l'informatica al tuo servizio</span>
-        </span>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="menu">
-        <li><a href="index.html#azienda">L'Azienda</a></li>
-        <li><a href="index.html#servizi">Servizi</a></li>
-        <li class="nav-gruppo">
-          <a href="index.html#prodotti">Prodotti</a>
-          <ul class="nav-sotto">
-            <li><a href="cyberse.html">Cyberse</a></li>
-            <li><a href="frgest.html">frGest</a></li>
+  <div class="pagina interna">
+    <header class="testata dentro">
+      <a class="marchio" href="index.html"><img src="assets/img/favicon.svg" alt="" width="40" height="40"><span class="nome-ditta">F.R. di Busato Fausto<small>l’informatica al tuo servizio</small></span></a>
+      <nav class="voci" aria-label="Navigazione principale">
+        <a href="index.html#servizi">Servizi</a>
+        <a href="index.html#prodotti">Prodotti</a>
+        <a href="index.html#progetti" aria-current="true">Progetti</a>
+        <a href="index.html#azienda">L’azienda</a>
+        <a href="index.html#contatti">Contatti</a>
+        <a class="accesso" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Navigazione principale">
+          <ul>
+            <li><a href="index.html#servizi">Servizi</a></li>
+            <li><a href="index.html#prodotti">Prodotti</a></li>
+            <li><a href="index.html#progetti" aria-current="true">Progetti</a></li>
+            <li><a href="index.html#azienda">L’azienda</a></li>
+            <li><a href="index.html#contatti">Contatti</a></li>
+            <li><a href="https://msp.fr-busato.it/accesso">Accedi a MSP</a></li>
           </ul>
-        </li>
-        <li><a href="index.html#certificazioni">Certificazioni</a></li>
-        <li><a class="attivo" href="sviluppo-software.html" aria-current="page">Sviluppo Software</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a class="nav-cta" href="index.html#contatti">Contatti</a></li>
-        <li class="nav-voce-portale"><a class="nav-cta nav-portale" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="contenuto">
-
-    <section class="sezione container sw-apertura">
-      <p class="eyebrow entra">Sviluppo Software</p>
-      <h1 class="entra" data-passo="1">Software su misura,<br>costruiti <span class="gradiente">con metodo</span>.</h1>
-      <p class="sottotitolo entra" data-passo="2">
-        Gestionali, automazioni e strumenti nati dal lavoro vero delle aziende. Prima di scrivere
-        il codice studiamo come lavori; prima di consegnarlo verifichiamo, sui tuoi dati, che tutto torni.
-      </p>
-      <div class="hero-azioni entra" data-passo="3">
-        <a class="btn btn-pieno" href="#progetti">Guarda i progetti</a>
-        <a class="btn btn-vuoto" href="#metodo">Come lavoriamo</a>
+        </nav>
+      </details>
+    </header>
+    <main id="contenuto">
+      <div class="soglia">
+        <div class="soglia-testo">
+          <h1>Software su misura, costruiti con metodo.</h1>
+          <p>Gestionali, automazioni e strumenti nati dal lavoro vero delle aziende. Prima di scrivere il codice studiamo come lavori; prima di consegnarlo verifichiamo, sui tuoi dati, che tutto torni.</p>
+          <div class="gesti">
+            <a class="btn" href="#metodo">Come lavoriamo</a>
+            <a class="btn btn-blu" href="#progetti">Guarda i progetti</a>
+          </div>
+        </div>
+        <img fetchpriority="high" src="assets/img/foto/sviluppo-software.webp" alt="" width="1400" height="934">
       </div>
-      <ul class="sw-parole entra" data-passo="4" aria-label="Il metodo in breve">
-        <li>Criteri scritti prima</li>
-        <li>Prove sui dati veri</li>
-        <li>Revisione indipendente</li>
-        <li>Rilasci reversibili</li>
-      </ul>
-    </section>
-
-    <section class="container sw-progetti" id="progetti" aria-label="I progetti">
-      <div class="filtri entra" data-passo="5" role="group" aria-label="Filtra i progetti per anno">
-        <span class="filtri-etichetta">Anno</span>
-        <!-- I filtri vengono generati automaticamente da portfolio.js -->
+      <div class="dentro">
+        <ul class="strisce" aria-label="Il metodo in breve">
+          <li>Criteri scritti prima</li>
+          <li>Prove sui dati veri</li>
+          <li>Revisione indipendente</li>
+          <li>Rilasci reversibili</li>
+        </ul>
       </div>
-      <div class="bento" id="griglia-progetti" aria-label="Elenco dei progetti"></div>
-    </section>
+      <!-- L’elenco e il filtro per anno li riempie portfolio.js, dai dati di progetti.js -->
+      <section class="lavori dentro" id="progetti">
+        <h2 class="solo-lettori">I progetti</h2>
+        <fieldset class="filtri" id="progetti-filtri">
+          <legend>Anno</legend>
+        </fieldset>
+        <ul class="elenco ampio" id="progetti-elenco"></ul>
+      </section>
 
-    <!-- ============================================================
-         IL METODO (2026-10-31, richiesta dell'utente): perché i nostri software
-         non sono i soliti programmi fatti in fretta. Regole sui testi, da
-         rispettare in ogni modifica:
-         - discorsivo e non tecnico: niente sigle né nomi di strumenti;
-         - onestà sull'intelligenza artificiale: la usiamo, e lo si dice. Mai
+      <!-- ============================================================
+           IL METODO (2026-10-31, richiesta dell'utente): perché i nostri software
+           non sono i soliti programmi fatti in fretta. Regole sui testi, da
+           rispettare in ogni modifica:
+           - discorsivo e non tecnico: niente sigle né nomi di strumenti;
+           - onestà sull'intelligenza artificiale: la usiamo, e lo si dice. Mai
            scrivere che i software sono fatti «senza AI» o «scritti a mano»: è
            falso. La differenza la fanno il metodo, le verifiche e le decisioni;
-         - la revisione indipendente è spesso un passaggio separato, non un
+           - la revisione indipendente è spesso un passaggio separato, non un
            collega: «occhi freschi che non l'hanno scritta», mai «un'altra persona»;
-         - ogni passo è una regola di sviluppo che applichiamo davvero, ed è lo
+           - ogni passo è una regola di sviluppo che applichiamo davvero, ed è lo
            stesso metodo raccontato al cliente di Compono. Niente promesse in più.
-         ============================================================ -->
-    <section class="container metodo" id="metodo" aria-labelledby="metodo-titolo">
-
-      <div class="metodo-testa rivela">
-        <p class="eyebrow">Il metodo</p>
-        <h2 id="metodo-titolo">Scrivere un programma oggi è facile.<br><span class="gradiente">Fidarsene</span> è un'altra cosa.</h2>
-      </div>
-
-      <div class="metodo-intro rivela">
-        <p class="metodo-lead">
-          Oggi un programma si può mettere in piedi in un pomeriggio, anche con l'aiuto
-          dell'intelligenza artificiale. Sullo schermo sembra tutto a posto, la dimostrazione
-          fila liscia. Poi arriva il primo ordine vero, il dato scritto in un modo che nessuno
-          aveva previsto, il caso che capita una volta all'anno: ed è lì che si vede la
-          differenza fra un programma che sembra funzionare e uno che funziona.
-        </p>
-        <p>
-          Anche noi usiamo gli strumenti più moderni, intelligenza artificiale compresa, come
-          un buon artigiano usa i suoi attrezzi migliori. Ma un attrezzo non decide cosa
-          costruire, non controlla che il pezzo sia giusto e non risponde se è sbagliato.
-          Quello lo fanno il metodo e chi ci lavora: lo studio prima del codice, le verifiche
-          dopo, e una decisione ragionata per ogni scelta.
-        </p>
-      </div>
-
-      <div class="metodo-blocco metodo-percorso">
-        <div class="percorso-testa rivela">
-          <h3>Il percorso di ogni funzione</h3>
-          <p>Ogni funzione, grande o piccola, fa la stessa strada. Nessuna tappa si salta.</p>
+           ============================================================ -->
+      <section class="cap banda" id="metodo">
+        <div class="dentro">
+          <div class="cap-testa">
+            <h2>Scrivere un programma oggi è facile. Fidarsene è un’altra cosa.</h2>
+          </div>
+          <div class="cap-corpo">
+            <div class="testo">
+              <p>Oggi un programma si può mettere in piedi in un pomeriggio, anche con l’aiuto dell’intelligenza artificiale. Sullo schermo sembra tutto a posto, la dimostrazione fila liscia. Poi arriva il primo ordine vero, il dato scritto in un modo che nessuno aveva previsto, il caso che capita una volta all’anno: ed è lì che si vede la differenza fra un programma che sembra funzionare e uno che funziona.</p>
+              <p>Anche noi usiamo gli strumenti più moderni, intelligenza artificiale compresa, come un buon artigiano usa i suoi attrezzi migliori. Ma un attrezzo non decide cosa costruire, non controlla che il pezzo sia giusto e non risponde se è sbagliato. Quello lo fanno il metodo e chi ci lavora: lo studio prima del codice, le verifiche dopo, e una decisione ragionata per ogni scelta.</p>
+            </div>
+          </div>
         </div>
-        <!-- La linea si accende mentre lo si legge (metodo.js); senza script, o con
-             il movimento ridotto, è accesa per intero -->
-        <ol class="percorso">
-          <li class="tappa rivela">
-            <span class="tappa-segno" aria-hidden="true">01</span>
-            <div class="tappa-testo">
-              <h4>Prima si decide cosa vuol dire «funziona»</h4>
-              <p>Prima di scrivere una riga si mette nero su bianco che cosa la funzione deve fare, per chi, e come capiremo che è giusta. Sono i criteri di accettazione: si concordano all'inizio, così alla fine non si discute di impressioni.</p>
-              <span class="tappa-timbro" aria-hidden="true">criteri approvati</span>
-            </div>
-          </li>
-          <li class="tappa rivela">
-            <span class="tappa-segno" aria-hidden="true">02</span>
-            <div class="tappa-testo">
-              <h4>Si costruisce insieme alle sue prove</h4>
-              <p>Ogni funzione nasce con i suoi test automatici: piccoli controlli che ripetono il lavoro da soli e si accorgono subito se qualcosa smette di tornare. Girano a ogni modifica, e se uno solo fallisce la versione non esce.</p>
-              <span class="tappa-timbro" aria-hidden="true">test superati</span>
-            </div>
-          </li>
-          <li class="tappa rivela">
-            <span class="tappa-segno" aria-hidden="true">03</span>
-            <div class="tappa-testo">
-              <h4>Si prova sui dati veri</h4>
-              <p>Non su esempi inventati per l'occasione, ma sull'archivio reale dell'azienda. E quando il programma ne sostituisce un altro, il vecchio diventa il metro di paragone: stessi ingressi, stessi risultati, e ogni differenza va spiegata.</p>
-              <span class="tappa-timbro" aria-hidden="true">confronto superato</span>
-            </div>
-          </li>
-          <li class="tappa rivela">
-            <span class="tappa-segno" aria-hidden="true">04</span>
-            <div class="tappa-testo">
-              <h4>Una revisione indipendente</h4>
-              <p>Chi ha scritto una cosa la rilegge con le stesse convinzioni con cui l'ha scritta, e gli errori scivolano via. Per questo ogni modifica passa da una revisione separata, fatta da occhi freschi che non l'hanno scritta: ogni osservazione si corregge, oppure si accetta per iscritto spiegando perché.</p>
-              <span class="tappa-timbro" aria-hidden="true">rilievi chiusi</span>
-            </div>
-          </li>
-          <li class="tappa rivela">
-            <span class="tappa-segno" aria-hidden="true">05</span>
-            <div class="tappa-testo">
-              <h4>Si rilascia con la strada per tornare indietro</h4>
-              <p>Ogni versione si costruisce da un punto preciso e verificato, si controlla prima e dopo l'installazione, e si sa sempre come tornare a quella di prima. Nessuna sorpresa il lunedì mattina.</p>
-              <span class="tappa-timbro" aria-hidden="true">ritorno pronto</span>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="metodo-blocco">
-        <h3 class="metodo-sottotitolo rivela">Le regole che non cambiano</h3>
-        <div class="regole">
-          <article class="regola rivela">
-            <span class="forza-num">01</span>
-            <h4>Prima il lavoro, poi il codice</h4>
-            <p>Un software su misura comincia dal modo in cui lavora l'azienda: si segue il percorso di un ordine dall'ufficio al magazzino, si ascolta chi lo fa ogni giorno, si capisce dove si perde tempo. Spesso il risultato più prezioso, prima ancora del programma, è un flusso più semplice.</p>
-          </article>
-          <article class="regola rivela" data-ritardo="1">
-            <span class="forza-num">02</span>
-            <h4>Ci si ferma a consolidare</h4>
-            <p>Dopo ogni gruppo di funzioni c'è un giro di stabilizzazione: per un po' non si aggiunge nulla, si rilegge, si rinforza e si sistema ciò che c'è. Un programma che cresce solo in avanti, prima o poi, cede.</p>
-          </article>
-          <article class="regola rivela" data-ritardo="2">
-            <span class="forza-num">03</span>
-            <h4>I tuoi dati non si toccano senza il tuo sì</h4>
-            <p>Nessuna modifica ai dati dell'azienda senza un'approvazione esplicita, e senza una copia di sicurezza fatta prima.</p>
-          </article>
-          <article class="regola rivela">
-            <span class="forza-num">04</span>
-            <h4>Ogni decisione ha il suo perché</h4>
-            <p>Ogni scelta viene scritta insieme al suo motivo e alle strade scartate. Fra un anno, quando qualcuno chiederà «perché funziona così?», la risposta ci sarà.</p>
-          </article>
-          <article class="regola rivela" data-ritardo="1">
-            <span class="forza-num">05</span>
-            <h4>Nessun problema nascosto</h4>
-            <p>Un difetto trovato, un limite, un rischio accettato: restano scritti, con il loro stato. Preferiamo dirti cosa non è ancora perfetto piuttosto che lasciartelo scoprire.</p>
-          </article>
+      </section>
+      <section class="cap ">
+        <div class="dentro">
+          <div class="cap-testa">
+            <h2>Il percorso di ogni funzione</h2>
+            <p>Ogni funzione, grande o piccola, fa la stessa strada. Nessuna tappa si salta.</p>
+          </div>
+          <div class="cap-corpo">
+            <ol class="passi">
+              <li>
+                <div>
+                  <h3>Prima si decide cosa vuol dire «funziona»</h3>
+                  <p>Prima di scrivere una riga si mette nero su bianco che cosa la funzione deve fare, per chi, e come capiremo che è giusta. Sono i criteri di accettazione: si concordano all’inizio, così alla fine non si discute di impressioni.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Si costruisce insieme alle sue prove</h3>
+                  <p>Ogni funzione nasce con i suoi test automatici: piccoli controlli che ripetono il lavoro da soli e si accorgono subito se qualcosa smette di tornare. Girano a ogni modifica, e se uno solo fallisce la versione non esce.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Si prova sui dati veri</h3>
+                  <p>Non su esempi inventati per l’occasione, ma sull’archivio reale dell’azienda. E quando il programma ne sostituisce un altro, il vecchio diventa il metro di paragone: stessi ingressi, stessi risultati, e ogni differenza va spiegata.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Una revisione indipendente</h3>
+                  <p>Chi ha scritto una cosa la rilegge con le stesse convinzioni con cui l’ha scritta, e gli errori scivolano via. Per questo ogni modifica passa da una revisione separata, fatta da occhi freschi che non l’hanno scritta: ogni osservazione si corregge, oppure si accetta per iscritto spiegando perché.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Si rilascia con la strada per tornare indietro</h3>
+                  <p>Ogni versione si costruisce da un punto preciso e verificato, si controlla prima e dopo l’installazione, e si sa sempre come tornare a quella di prima. Nessuna sorpresa il lunedì mattina.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
         </div>
-      </div>
-
-      <div class="metodo-blocco">
-        <h3 class="metodo-sottotitolo rivela">Lo stesso programma, nei due modi</h3>
-        <div class="confronto-wrap rivela">
-          <table class="confronto">
-            <thead>
-              <tr><th scope="col"><span class="sr-only">Che cosa</span></th><th scope="col">Fatto in fretta</th><th scope="col">Con il nostro metodo</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Cosa deve fare</th><td class="prima" data-etichetta="Fatto in fretta">Si scopre strada facendo</td><td class="dopo" data-etichetta="Con il nostro metodo">Scritto e concordato prima di cominciare</td></tr>
-              <tr><th scope="row">Su cosa si prova</th><td class="prima" data-etichetta="Fatto in fretta">Qualche esempio inventato</td><td class="dopo" data-etichetta="Con il nostro metodo">I dati veri, e il sistema di prima come metro</td></tr>
-              <tr><th scope="row">Chi lo controlla</th><td class="prima" data-etichetta="Fatto in fretta">Chi l'ha scritto</td><td class="dopo" data-etichetta="Con il nostro metodo">Una revisione indipendente, a ogni modifica</td></tr>
-              <tr><th scope="row">Quando qualcosa cambia</th><td class="prima" data-etichetta="Fatto in fretta">Si spera che il resto regga</td><td class="dopo" data-etichetta="Con il nostro metodo">I test lo ricontrollano da soli</td></tr>
-              <tr><th scope="row">Una versione sbagliata</th><td class="prima" data-etichetta="Fatto in fretta">Si rimedia di corsa</td><td class="dopo" data-etichetta="Con il nostro metodo">Si torna a quella di prima</td></tr>
-              <tr><th scope="row">Fra un anno</th><td class="prima" data-etichetta="Fatto in fretta">Nessuno ricorda perché</td><td class="dopo" data-etichetta="Con il nostro metodo">Ogni decisione è scritta col suo perché</td></tr>
-            </tbody>
-          </table>
+      </section>
+      <section class="cap linea">
+        <div class="dentro">
+          <div class="cap-testa">
+            <h2>Le regole che non cambiano</h2>
+          </div>
+          <div class="cap-corpo">
+            <ul class="punti ">
+              <li>
+                <h3>Prima il lavoro, poi il codice</h3>
+                <p>Un software su misura comincia dal modo in cui lavora l’azienda: si segue il percorso di un ordine dall’ufficio al magazzino, si ascolta chi lo fa ogni giorno, si capisce dove si perde tempo. Spesso il risultato più prezioso, prima ancora del programma, è un flusso più semplice.</p>
+              </li>
+              <li>
+                <h3>Ci si ferma a consolidare</h3>
+                <p>Dopo ogni gruppo di funzioni c’è un giro di stabilizzazione: per un po’ non si aggiunge nulla, si rilegge, si rinforza e si sistema ciò che c’è. Un programma che cresce solo in avanti, prima o poi, cede.</p>
+              </li>
+              <li>
+                <h3>I tuoi dati non si toccano senza il tuo sì</h3>
+                <p>Nessuna modifica ai dati dell’azienda senza un’approvazione esplicita, e senza una copia di sicurezza fatta prima.</p>
+              </li>
+              <li>
+                <h3>Ogni decisione ha il suo perché</h3>
+                <p>Ogni scelta viene scritta insieme al suo motivo e alle strade scartate. Fra un anno, quando qualcuno chiederà «perché funziona così?», la risposta ci sarà.</p>
+              </li>
+              <li>
+                <h3>Nessun problema nascosto</h3>
+                <p>Un difetto trovato, un limite, un rischio accettato: restano scritti, con il loro stato. Preferiamo dirti cosa non è ancora perfetto piuttosto che lasciartelo scoprire.</p>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-
-      <!-- La prova: i numeri vengono dalla relazione al cliente di Compono del
-           2026-10-31 (il collaudo contro il vecchio programma), gli stessi della
-           sua scheda in progetti.js. Niente nome del cliente né parole di prodotto -->
-      <div class="metodo-blocco prova-notte rivela">
-        <div class="prova-testo">
-          <p class="eyebrow">Un esempio, misurato</p>
-          <h3>Compono, messo alla prova contro il programma che sostituisce.</h3>
-          <p>Per un'azienda manifatturiera stiamo sostituendo il programma di fine anni Novanta che calcolava i pezzi di ogni prodotto. Il vecchio è diventato il metro di paragone: Compono è stato confrontato con lui su decine di migliaia di casi, finché i risultati non coincidevano.</p>
-          <a class="btn btn-notte" href="progetto.html?id=distinta-base-parametrica">Scopri Compono <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="cap intero linea">
+        <div class="dentro">
+          <div class="cap-testa">
+            <h2>Lo stesso programma, nei due modi</h2>
+          </div>
+          <div class="cap-corpo">
+            <table class="modi">
+              <thead>
+                <tr>
+                  <th scope="col"><span class="solo-lettori">Che cosa</span></th>
+                  <th scope="col">Fatto in fretta</th>
+                  <th scope="col">Con il nostro metodo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Cosa deve fare</th>
+                  <td class="prima" data-modo="Fatto in fretta">Si scopre strada facendo</td>
+                  <td data-modo="Con il nostro metodo">Scritto e concordato prima di cominciare</td>
+                </tr>
+                <tr>
+                  <th scope="row">Su cosa si prova</th>
+                  <td class="prima" data-modo="Fatto in fretta">Qualche esempio inventato</td>
+                  <td data-modo="Con il nostro metodo">I dati veri, e il sistema di prima come metro</td>
+                </tr>
+                <tr>
+                  <th scope="row">Chi lo controlla</th>
+                  <td class="prima" data-modo="Fatto in fretta">Chi l’ha scritto</td>
+                  <td data-modo="Con il nostro metodo">Una revisione indipendente, a ogni modifica</td>
+                </tr>
+                <tr>
+                  <th scope="row">Quando qualcosa cambia</th>
+                  <td class="prima" data-modo="Fatto in fretta">Si spera che il resto regga</td>
+                  <td data-modo="Con il nostro metodo">I test lo ricontrollano da soli</td>
+                </tr>
+                <tr>
+                  <th scope="row">Una versione sbagliata</th>
+                  <td class="prima" data-modo="Fatto in fretta">Si rimedia di corsa</td>
+                  <td data-modo="Con il nostro metodo">Si torna a quella di prima</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fra un anno</th>
+                  <td class="prima" data-modo="Fatto in fretta">Nessuno ricorda perché</td>
+                  <td data-modo="Con il nostro metodo">Ogni decisione è scritta col suo perché</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <dl class="prova-cifre">
-          <div><dt>99,94%</dt><dd>delle 43.792 combinazioni del prodotto più complesso, identiche al vecchio programma</dd></div>
-          <div><dt>99,45%</dt><dd>di 33.917 prodotti già realizzati, ricalcolati identici</dd></div>
-          <div><dt>1.000+</dt><dd>test automatici, ripetuti a ogni modifica</dd></div>
-        </dl>
-      </div>
-
-    </section>
-
-    <section class="sezione container" style="padding-top:1rem;">
-      <div class="callout rivela">
-        <div>
+      </section>
+      <!-- La prova: i numeri vengono dalla relazione al cliente di Compono del 2026-10-31 (il collaudo
+           contro il vecchio programma), gli stessi della sua scheda in progetti.js. Niente nome del
+           cliente né parole di prodotto -->
+      <section class="cap scura intero">
+        <div class="dentro">
+          <div class="cap-testa">
+            <h2>Compono, messo alla prova contro il programma che sostituisce.</h2>
+            <p>Per un’azienda manifatturiera stiamo sostituendo il programma di fine anni Novanta che calcolava i pezzi di ogni prodotto. Il vecchio è diventato il metro di paragone: Compono è stato confrontato con lui su decine di migliaia di casi, finché i risultati non coincidevano.</p>
+          </div>
+          <div class="cap-corpo">
+            <dl class="cifre tre">
+              <div>
+                <dt>99,94%</dt>
+                <dd>delle 43.792 combinazioni del prodotto più complesso, identiche al vecchio programma</dd>
+              </div>
+              <div>
+                <dt>99,45%</dt>
+                <dd>di 33.917 prodotti già realizzati, ricalcolati identici</dd>
+              </div>
+              <div>
+                <dt>1.000+</dt>
+                <dd>test automatici, ripetuti a ogni modifica</dd>
+              </div>
+            </dl>
+            <a class="btn" href="progetto.html?id=distinta-base-parametrica">Scopri Compono</a>
+          </div>
+        </div>
+      </section>
+      <section class="contatti" id="contatti">
+        <picture>
+          <source media="(max-width:760px)" srcset="assets/img/foto/contatti-telefono.webp" width="1170" height="983">
+          <img class="foto" src="assets/img/foto/contatti.webp" alt="" width="2560" height="1350" loading="lazy">
+        </picture>
+        <div class="dentro">
           <h2>Hai un lavoro che merita questo metodo?</h2>
-          <p>Raccontaci come lavori oggi, e cosa vorresti che il software facesse per te. Partiamo da lì, prima ancora del codice.</p>
+          <p class="invito">Raccontaci come lavori oggi, e cosa vorresti che il software facesse per te. Partiamo da lì, prima ancora del codice.</p>
+          <div class="recapiti">
+            <a href="tel:+393291586865">329 158 6865</a>
+            <a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a>
+            <a href="https://maps.google.com/maps?cid=2408211525822770398">Via Marzabotto, 42017 Novellara (RE)</a>
+          </div>
+          <div class="gesti"><a class="btn btn-blu" href="mailto:fausto@fr-busato.it?subject=Software%20su%20misura">Chiedi un preventivo</a></div>
         </div>
-        <a class="btn btn-pieno" href="index.html#contatti">Contattaci</a>
+      </section>
+    </main>
+    <footer class="piede">
+      <div class="dentro">
+        <p>© <span id="anno-corrente">2026</span> F.R. di Busato Fausto, Via Marzabotto, 42017 Novellara (RE)<br>Tel. <a href="tel:+393291586865">329 158 6865</a>, P.IVA 01878620358</p>
+        <ul>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="recensioni.html">Recensioni</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookie-policy.html">Cookie</a></li>
+        </ul>
+        <p class="marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
       </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-griglia">
-        <div class="footer-col">
-          <a class="marchio" href="index.html">
-            <span class="marchio-logo">F.R.</span>
-            <span class="marchio-testo">
-              <strong>F.R. di Busato Fausto</strong>
-              <span>l'informatica al tuo servizio</span>
-            </span>
-          </a>
-          <p style="max-width:22rem; margin-top:1rem;">Sviluppo software su misura, reti sicure, consulenza informatica e privacy, assistenza e formazione per le aziende dal 2000.</p>
-        </div>
-        <div class="footer-col">
-          <h3>Navigazione</h3>
-          <ul>
-            <li><a href="index.html#azienda">L'Azienda</a></li>
-            <li><a href="index.html#servizi">Servizi</a></li>
-            <li><a href="index.html#certificazioni">Certificazioni</a></li>
-            <li><a href="sviluppo-software.html">Sviluppo Software</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="index.html#contatti">Contatti</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3>Informazioni legali</h3>
-          <ul>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="cookie-policy.html">Cookie Policy</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-legale">
-        <span>© <span id="anno-corrente"></span> F.R. di Busato Fausto — Via Marzabotto, 42017 Novellara (RE)</span>
-        <span>Tel. <a href="tel:+393291586865">329 158 6865</a> · P.IVA 01878620358</span>
-      </div>
-      <p class="footer-marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <div class="avviso-cookie" id="avviso-cookie" role="region" aria-label="Informativa sui cookie" hidden>
     <p>Questo sito non utilizza cookie di profilazione. Vengono impiegati solo strumenti tecnici necessari al funzionamento. Maggiori dettagli nella <a href="cookie-policy.html">Cookie Policy</a>.</p>
-    <button class="btn btn-pieno" id="chiudi-cookie">Ho capito</button>
+    <button type="button" class="btn" id="chiudi-cookie">Ho capito</button>
   </div>
 
+  <script src="assets/js/pezzi.js"></script>
   <script src="assets/js/progetti.js"></script>
-  <script src="assets/js/motivi.js"></script>
   <script src="assets/js/portfolio.js"></script>
-  <script src="assets/js/metodo.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

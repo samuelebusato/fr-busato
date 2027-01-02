@@ -17,94 +17,73 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-  <div class="progresso" id="progresso" aria-hidden="true"></div>
-  <div class="sfondo" aria-hidden="true"></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="orb orb-a" aria-hidden="true"></div>
-  <div class="orb orb-b" aria-hidden="true"></div>
-
-  <header class="header">
-    <nav class="nav container" aria-label="Navigazione principale">
-      <a class="marchio" href="index.html">
-        <span class="marchio-logo">F.R.</span>
-        <span class="marchio-testo">
-          <strong>F.R. di Busato Fausto</strong>
-          <span>l'informatica al tuo servizio</span>
-        </span>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="menu">
-        <li><a href="index.html#azienda">L'Azienda</a></li>
-        <li><a class="attivo" href="index.html#servizi">Servizi</a></li>
-        <li class="nav-gruppo">
-          <a href="index.html#prodotti">Prodotti</a>
-          <ul class="nav-sotto">
-            <li><a href="cyberse.html">Cyberse</a></li>
-            <li><a href="frgest.html">frGest</a></li>
-          </ul>
-        </li>
-        <li><a href="index.html#certificazioni">Certificazioni</a></li>
-        <li><a href="sviluppo-software.html">Sviluppo Software</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a class="nav-cta" href="index.html#contatti">Contatti</a></li>
-        <li class="nav-voce-portale"><a class="nav-cta nav-portale" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="contenuto">
-    <div id="servizio-contenuto"></div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-griglia">
-        <div class="footer-col">
-          <a class="marchio" href="index.html">
-            <span class="marchio-logo">F.R.</span>
-            <span class="marchio-testo">
-              <strong>F.R. di Busato Fausto</strong>
-              <span>l'informatica al tuo servizio</span>
-            </span>
-          </a>
-          <p style="max-width:22rem; margin-top:1rem;">Sviluppo software su misura, reti sicure, consulenza informatica e privacy, assistenza e formazione per le aziende dal 2000.</p>
-        </div>
-        <div class="footer-col">
-          <h3>Navigazione</h3>
+  <div class="pagina interna">
+    <header class="testata dentro">
+      <a class="marchio" href="index.html"><img src="assets/img/favicon.svg" alt="" width="40" height="40"><span class="nome-ditta">F.R. di Busato Fausto<small>l’informatica al tuo servizio</small></span></a>
+      <nav class="voci" aria-label="Navigazione principale">
+        <a href="index.html#servizi" aria-current="true">Servizi</a>
+        <a href="index.html#prodotti">Prodotti</a>
+        <a href="index.html#progetti">Progetti</a>
+        <a href="index.html#azienda">L’azienda</a>
+        <a href="index.html#contatti">Contatti</a>
+        <a class="accesso" href="https://msp.fr-busato.it/accesso">Accedi a MSP</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Navigazione principale">
           <ul>
-            <li><a href="index.html#azienda">L'Azienda</a></li>
-            <li><a href="index.html#servizi">Servizi</a></li>
-            <li><a href="index.html#certificazioni">Certificazioni</a></li>
-            <li><a href="sviluppo-software.html">Sviluppo Software</a></li>
-            <li><a href="blog.html">Blog</a></li>
+            <li><a href="index.html#servizi" aria-current="true">Servizi</a></li>
+            <li><a href="index.html#prodotti">Prodotti</a></li>
+            <li><a href="index.html#progetti">Progetti</a></li>
+            <li><a href="index.html#azienda">L’azienda</a></li>
             <li><a href="index.html#contatti">Contatti</a></li>
+            <li><a href="https://msp.fr-busato.it/accesso">Accedi a MSP</a></li>
           </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="contenuto">
+      <!-- La pagina la costruisce servizio.js, dai dati di servizi-dati.js -->
+      <div id="servizio"></div>
+      <section class="contatti" id="contatti">
+        <picture>
+          <source media="(max-width:760px)" srcset="assets/img/foto/contatti-telefono.webp" width="1170" height="983">
+          <img class="foto" src="assets/img/foto/contatti.webp" alt="" width="2560" height="1350" loading="lazy">
+        </picture>
+        <div class="dentro">
+          <h2>Parliamo del tuo progetto.</h2>
+          <p class="invito">Raccontaci le tue esigenze: individueremo insieme la soluzione più adatta alla tua azienda.</p>
+          <div class="recapiti">
+            <a href="tel:+393291586865">329 158 6865</a>
+            <a href="mailto:fausto@fr-busato.it">fausto@fr-busato.it</a>
+            <a href="https://maps.google.com/maps?cid=2408211525822770398">Via Marzabotto, 42017 Novellara (RE)</a>
+          </div>
+          <div class="gesti"><a class="btn btn-blu" href="mailto:fausto@fr-busato.it?subject=Richiesta%20di%20preventivo">Chiedi un preventivo</a></div>
         </div>
-        <div class="footer-col">
-          <h3>Informazioni legali</h3>
-          <ul>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="cookie-policy.html">Cookie Policy</a></li>
-          </ul>
-        </div>
+      </section>
+    </main>
+    <footer class="piede">
+      <div class="dentro">
+        <p>© <span id="anno-corrente">2026</span> F.R. di Busato Fausto, Via Marzabotto, 42017 Novellara (RE)<br>Tel. <a href="tel:+393291586865">329 158 6865</a>, P.IVA 01878620358</p>
+        <ul>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="recensioni.html">Recensioni</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookie-policy.html">Cookie</a></li>
+        </ul>
+        <p class="marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
       </div>
-      <div class="footer-legale">
-        <span>© <span id="anno-corrente"></span> F.R. di Busato Fausto — Via Marzabotto, 42017 Novellara (RE)</span>
-        <span>Tel. <a href="tel:+393291586865">329 158 6865</a> · P.IVA 01878620358</span>
-      </div>
-      <p class="footer-marchi">Microsoft e Microsoft 365 sono marchi del gruppo di società Microsoft. Dell Technologies, Dell e altri marchi sono marchi di Dell Inc. o delle sue sussidiarie. WatchGuard e WatchGuardONE sono marchi registrati o marchi di WatchGuard Technologies, Inc. negli Stati Uniti e/o in altri paesi. Acronis® è un marchio registrato di Acronis International GmbH e/o delle sue affiliate negli Stati Uniti e in altri paesi. Adobe è un marchio registrato o un marchio di Adobe negli Stati Uniti e/o in altri paesi. Lenovo e Lenovo 360 sono marchi registrati o marchi commerciali di Lenovo. Federprivacy® è un marchio registrato dell’Associazione Federprivacy. Gli altri marchi citati appartengono ai rispettivi titolari.</p>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <div class="avviso-cookie" id="avviso-cookie" role="region" aria-label="Informativa sui cookie" hidden>
     <p>Questo sito non utilizza cookie di profilazione. Vengono impiegati solo strumenti tecnici necessari al funzionamento. Maggiori dettagli nella <a href="cookie-policy.html">Cookie Policy</a>.</p>
-    <button class="btn btn-pieno" id="chiudi-cookie">Ho capito</button>
+    <button type="button" class="btn" id="chiudi-cookie">Ho capito</button>
   </div>
 
+  <script src="assets/js/pezzi.js"></script>
   <script src="assets/js/servizi-dati.js"></script>
   <script src="assets/js/servizio.js"></script>
   <script src="assets/js/certificazioni.js"></script>

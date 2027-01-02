@@ -11,184 +11,103 @@
      commento → testo della recensione (testo semplice)
      data     → (opzionale) data leggibile, es. "agosto 2026"
 
-   Il FORM "lascia una recensione" NON salva nulla e non traccia:
-   compone un'email precompilata verso fausto@fr-busato.it (si apre
-   il client di posta dell'utente). Coerente con il sito: nessun
-   cookie di profilazione, nessuna richiesta a terzi. La recensione
-   viene pubblicata solo dopo verifica, aggiungendola al JSON.
+   Finché il file è vuoto la sezione resta nascosta.
+
+   Il MODULO non salva nulla e non traccia: compone un'email
+   precompilata verso fausto@fr-busato.it (si apre il programma di
+   posta di chi scrive). Coerente con il sito: nessun cookie di
+   profilazione, nessuna richiesta a terzi. La recensione viene
+   pubblicata solo dopo verifica, aggiungendola al JSON.
    ============================================================ */
 (function () {
   "use strict";
 
   const EMAIL = "fausto@fr-busato.it";
   const MAX = 5;
+  const P = PEZZI;
 
-  // Riflettore che segue il cursore sulle card: attivo solo con puntatore
-  // fine (no touch) e movimento consentito. Degrada in sicurezza — senza,
-  // il riflettore CSS resta centrato di default.
-  const RIFLETTORE =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(pointer: fine)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---------- Quelle pubblicate ---------- */
+  const sezione = document.getElementById("recensioni-pubblicate");
 
-  /* ---------- Testo semplice: neutralizza eventuale HTML ---------- */
-  function escapeHtml(str) {
-    const div = document.createElement("div");
-    div.textContent = String(str);
-    return div.innerHTML;
+  function mostra(elenco) {
+    const valide = (Array.isArray(elenco) ? elenco : []).filter(function (r) {
+      return r && r.nome && r.commento && Number(r.stelle) >= 1;
+    });
+    if (!valide.length) return;
+
+    const voto = function (r) { return Math.min(MAX, Number(r.stelle)); };
+    const media = valide.reduce(function (s, r) { return s + voto(r); }, 0) / valide.length;
+    document.getElementById("recensioni-media").textContent =
+      "In media " + media.toFixed(1).replace(".", ",") + " stelle su " + MAX + ", " +
+      (valide.length === 1 ? "da una recensione." : "da " + valide.length + " recensioni.");
+
+    const ul = sezione.querySelector("ul");
+    valide.forEach(function (r) {
+      ul.append(P.el("li", null, [
+        P.el("p", null, [P.el("strong", null, r.nome), voto(r) + " stelle su " + MAX + (r.data ? ", " + r.data : "")]),
+        P.el("blockquote", null, r.commento)
+      ]));
+    });
+    sezione.hidden = false;
   }
 
-  /* ---------- Riga di stelle (sola visualizzazione) ---------- */
-  function starsMarkup(n) {
-    const v = Math.max(0, Math.min(MAX, Math.round(n)));
-    let out = "";
-    for (let i = 1; i <= MAX; i++) {
-      out += '<span class="stella ' + (i <= v ? "piena" : "") + '" aria-hidden="true">★</span>';
-    }
-    return out;
+  if (sezione) {
+    fetch("assets/data/recensioni.json", { cache: "no-cache" })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(mostra)
+      .catch(function () { /* senza elenco la sezione resta nascosta, il modulo funziona lo stesso */ });
   }
 
-  /* ---------- Render elenco + riepilogo media ---------- */
-  function render(list) {
-    const griglia = document.getElementById("recensioni-griglia");
-    const vuoto = document.getElementById("recensioni-vuoto");
-    const riepilogo = document.getElementById("recensioni-riepilogo");
-    if (!griglia) return;
+  /* ---------- Il modulo: compone l'email ---------- */
+  const modulo = document.getElementById("recensione-modulo");
+  if (!modulo) return;
+  const esito = document.getElementById("recensione-esito");
 
-    const valide = Array.isArray(list)
-      ? list.filter(function (r) { return r && r.nome && r.commento && Number(r.stelle) >= 1; })
-      : [];
+  /* Che cosa manca, campo per campo. Il messaggio sparisce appena il campo si riempie */
+  const campi = [
+    { nome: "nome", messaggio: "Scrivi il tuo nome, come vuoi che compaia." },
+    { nome: "stelle", messaggio: "Scegli un voto da 1 a 5 stelle." },
+    { nome: "commento", messaggio: "Racconta in poche parole com'è andata." }
+  ].map(function (c) {
+    c.campo = modulo.elements[c.nome];
+    c.controlli = c.campo instanceof RadioNodeList ? Array.from(c.campo) : [c.campo];
+    c.errore = document.getElementById("errore-" + c.nome);
+    c.controlli.forEach(function (x) {
+      x.addEventListener("input", function () { if (valore(c)) segnala(c, false); });
+    });
+    return c;
+  });
 
-    if (valide.length === 0) {
-      if (vuoto) vuoto.hidden = false;
-      if (riepilogo) riepilogo.hidden = true;
+  function valore(c) {
+    return String(c.campo.value || "").trim();
+  }
+
+  function segnala(c, manca) {
+    c.errore.textContent = manca ? P.testo(c.messaggio) : "";
+    c.errore.hidden = !manca;
+    c.controlli.forEach(function (x) {
+      if (manca) x.setAttribute("aria-invalid", "true"); else x.removeAttribute("aria-invalid");
+    });
+  }
+
+  modulo.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const mancanti = campi.filter(function (c) { return !valore(c); });
+    campi.forEach(function (c) { segnala(c, mancanti.includes(c)); });
+    if (mancanti.length) {
+      mancanti[0].controlli[0].focus();
       return;
     }
-    if (vuoto) vuoto.hidden = true;
 
-    if (riepilogo) {
-      const media = valide.reduce(function (s, r) { return s + Math.min(MAX, Number(r.stelle)); }, 0) / valide.length;
-      const numEl = document.getElementById("recensioni-media");
-      const stelleEl = document.getElementById("recensioni-media-stelle");
-      const contaEl = document.getElementById("recensioni-conteggio");
-      if (numEl) numEl.textContent = media.toFixed(1).replace(".", ",");
-      if (stelleEl) stelleEl.innerHTML = starsMarkup(media);
-      if (contaEl) contaEl.textContent = valide.length === 1 ? "1 recensione" : valide.length + " recensioni";
-      riepilogo.hidden = false;
-    }
-
-    valide.forEach(function (r) {
-      const stelle = Math.min(MAX, Number(r.stelle));
-      const card = document.createElement("figure");
-      card.className = "recensione";
-      const nomePulito = String(r.nome).trim();
-      const iniziale = (nomePulito.charAt(0) || "?").toUpperCase();
-      card.innerHTML =
-        '<div class="recensione-stelle" role="img" aria-label="' + stelle + ' su ' + MAX + ' stelle">' + starsMarkup(stelle) + "</div>" +
-        '<blockquote class="recensione-testo">' + escapeHtml(r.commento) + "</blockquote>" +
-        '<figcaption class="recensione-autore">' +
-          '<span class="recensione-mono" aria-hidden="true">' + escapeHtml(iniziale) + "</span>" +
-          '<span class="recensione-autore-testo">' +
-            '<span class="recensione-nome">' + escapeHtml(nomePulito) + "</span>" +
-            (r.data ? '<span class="recensione-data">' + escapeHtml(r.data) + "</span>" : "") +
-          "</span>" +
-        "</figcaption>";
-      griglia.appendChild(card);
-
-      if (RIFLETTORE) {
-        card.addEventListener("mousemove", function (e) {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
-          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
-        });
-      }
-    });
-  }
-
-  /* ---------- Selettore di stelle del form (radiogroup accessibile) ---------- */
-  function costruisciStelle() {
-    const box = document.getElementById("rec-stelle-input");
-    if (!box) return function () { return 0; };
-    let valore = 0;
-    const btns = [];
-
-    function dipingi(hover) {
-      const attivo = hover || valore;
-      btns.forEach(function (b, idx) {
-        b.classList.toggle("piena", idx < attivo);
-        b.setAttribute("aria-checked", String(idx + 1 === valore));
-        b.tabIndex = idx + 1 === (valore || 1) ? 0 : -1;
-      });
-    }
-
-    for (let i = 1; i <= MAX; i++) {
-      (function (i) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "rec-stella";
-        b.setAttribute("role", "radio");
-        b.setAttribute("aria-label", i === 1 ? "1 stella" : i + " stelle");
-        b.textContent = "★";
-        b.addEventListener("click", function () { valore = i; dipingi(); });
-        b.addEventListener("mouseenter", function () { dipingi(i); });
-        b.addEventListener("focus", function () { dipingi(i); });
-        b.addEventListener("keydown", function (e) {
-          if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); valore = Math.min(MAX, (valore || 0) + 1); dipingi(); btns[valore - 1].focus(); }
-          else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); valore = Math.max(1, (valore || 1) - 1); dipingi(); btns[valore - 1].focus(); }
-          else if (e.key === " " || e.key === "Enter") { e.preventDefault(); valore = i; dipingi(); }
-        });
-        btns.push(b);
-        box.appendChild(b);
-      })(i);
-    }
-    box.addEventListener("mouseleave", function () { dipingi(); });
-    dipingi();
-    return function () { return valore; };
-  }
-
-  /* ---------- Form: compone l'email precompilata ---------- */
-  function collegaForm(leggiStelle) {
-    const form = document.getElementById("recensione-form");
-    if (!form) return;
-    const err = document.getElementById("rec-errore");
-    const ok = document.getElementById("rec-ok");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const nome = (document.getElementById("rec-nome").value || "").trim();
-      const commento = (document.getElementById("rec-commento").value || "").trim();
-      const stelle = leggiStelle();
-
-      if (!nome || !commento || stelle < 1) {
-        if (err) {
-          err.textContent = stelle < 1
-            ? "Seleziona un voto da 1 a 5 stelle."
-            : "Compila nome e commento per continuare.";
-          err.hidden = false;
-        }
-        return;
-      }
-      if (err) err.hidden = true;
-
-      const oggetto = "Recensione F.R. di Busato Fausto — " + stelle + " " + (stelle === 1 ? "stella" : "stelle");
-      const corpo =
-        "Nome: " + nome + "\n" +
-        "Valutazione: " + stelle + "/" + MAX + " stelle\n\n" +
-        "Commento:\n" + commento + "\n\n" +
-        "— Inviato dal form recensioni di fr-busato.it";
-      window.location.href =
-        "mailto:" + EMAIL + "?subject=" + encodeURIComponent(oggetto) + "&body=" + encodeURIComponent(corpo);
-
-      if (ok) ok.hidden = false;
-    });
-  }
-
-  /* ---------- Avvio ---------- */
-  const leggiStelle = costruisciStelle();
-  collegaForm(leggiStelle);
-
-  fetch("assets/data/recensioni.json", { cache: "no-cache" })
-    .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
-    .then(function (list) { render(list); })
-    .catch(function () { render([]); });
+    const stelle = Number(valore(campi[1]));
+    const oggetto = "Recensione F.R. di Busato Fausto — " + stelle + " " + (stelle === 1 ? "stella" : "stelle");
+    const corpo =
+      "Nome: " + valore(campi[0]) + "\n" +
+      "Valutazione: " + stelle + "/" + MAX + " stelle\n\n" +
+      "Commento:\n" + valore(campi[2]) + "\n\n" +
+      "— Inviato dal form recensioni di fr-busato.it";
+    window.location.href =
+      "mailto:" + EMAIL + "?subject=" + encodeURIComponent(oggetto) + "&body=" + encodeURIComponent(corpo);
+    esito.hidden = false;
+  });
 })();

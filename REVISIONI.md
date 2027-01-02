@@ -5,6 +5,25 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2027-01-02 — La nuova veste è online
+
+- **Richiesta di Fausto**: «possiamo salvare il sito attuale e poi pubblicare il nuovo?».
+- **Che cosa cambia per chi visita**: tutto l'aspetto, in una volta sola. I cambiamenti sono nelle sette voci
+  del 2026-12-24 e del 2026-12-28 segnate «online dal 2027-01-02». Gli indirizzi sono quelli di prima; in più
+  ci sono `heleox.html`, `recensioni.html` e `servizio.html?id=gestione-cde`.
+- **Il sito di prima è salvato** nel tag `sito/prima-della-nuova-veste` (commit `af120c0`), su GitHub. Prima di
+  metterlo, i 55 file pubblicati sono stati confrontati con quelli serviti da www.fr-busato.it: tutti uguali.
+  Una copia in zip è nella cartella di lavoro di Fausto, in `.claude/salvataggi/`, fuori da git.
+- **Per tornare indietro**: su `main`, `git revert -m 1` del commit «Pubblica la nuova veste», e push. Il sito di
+  prima torna online da solo, come a ogni push.
+- **Migrazioni**: nessuna.
+- **Resta fuori**:
+  - la regola sugli stili nella funzione CloudFront `intestazioni-sicurezza-sito`: la veste nuova non ha più
+    bisogno di `'unsafe-inline'`, ma toglierlo è una modifica a parte, dalla console AWS;
+  - due frasi di `frgest.html`, che erano già sul sito di prima: dicono che frGest non ha la ritenuta d'acconto
+    né i dati di trasporto sul DDT, e dal 2026-12-28 li ha;
+  - Safari, Firefox e un telefono vero.
+
 ## 2026-12-28 — Il sito dice al browser che cosa può caricare
 
 - **Richiesta di Fausto**: «Sì, prepara la proposta» per la sicurezza di fr-busato.it, dopo il controllo
@@ -42,6 +61,178 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
   - gli stili scritti nelle pagine, che HeleoX segna come «regola debole»: si chiude con la nuova veste;
   - `fr-busato.it` senza www, che reindirizza Aruba, e i record CAA nel DNS;
   - Safari e Firefox non provati.
+
+## 2026-12-28 — Una pagina per HeleoX (online dal 2027-01-02)
+
+- **Richiesta di Fausto**: «anche per heleox crea una pagina prodotto con la descrizione e una immagine del
+  controllo e lì poi rimanda al sito».
+- **Che cosa cambia per chi visita**: c'è `heleox.html`, sorella di quelle di Cyberse e di frGest ma più corta: che
+  cos'è, il rapporto visto da vicino, che cosa guarda subito e che cosa dopo la verifica del dominio, il controllo
+  settimanale, che cosa HeleoX non fa. Il pulsante principale porta a www.heleox.it. In home il pulsante di HeleoX
+  diventa «Scopri HeleoX» e apre questa pagina, e così «Tutti i progetti»; `progetto.html?id=heleox` rimanda qui.
+- **L'immagine**: il rapporto d'esempio che heleox.it usa per le prove, su un dominio che non può esistere. L'aspetto
+  è quello vero, i risultati sono inventati, e la didascalia lo dice. L'idea era il rapporto vero di fr-busato.it:
+  il controllo, fatto il 2026-12-28, ha dato un voto troppo basso per metterlo in vetrina.
+- **Che cosa cambia per chi aggiorna il sito**: le regole sui testi stanno in testa a `heleox.html`. In
+  `progetti.js` la voce HeleoX ha il campo `pagina`, e i testi della vecchia pagina di dettaglio sono tolti. Nel
+  foglio di stile i link dentro gli elenchi a righe hanno lo stesso aspetto di quelli nel testo.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: `heleox.html` e la home a 28 larghezze da 320 a 2560 px, senza scorrimento
+  orizzontale, immagini mancanti o deformate, testo sotto i 16 px, pulsanti sotto i 44 px o salti di titolo;
+  collegamenti interni tutti buoni; il rimando dal vecchio indirizzo funziona. Il controllo gratuito di heleox.it è
+  stato provato davvero, ed è arrivato in fondo in poco più di un minuto.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
+- **Resta fuori**: prezzi e limiti della beta, che stanno su heleox.it. Safari, Firefox e un telefono vero.
+
+## 2026-12-28 — HeleoX fra i prodotti della home, al posto di Compono (online dal 2027-01-02)
+
+- **Richiesta di Fausto**: «nei prodotti aggiungi heleox; nell'ordine: cyberse heleox frGest»; su Compono, prima
+  «Tieni anche Compono» e poi «ho cambiato idea, toglio compono».
+- **Che cosa cambia per chi visita**: sotto Cyberse, a tutta larghezza, ci sono HeleoX a sinistra e frGest a
+  destra. HeleoX ha lo stesso schema di frGest, con l'immagine che ha già nella sua pagina di progetto; il
+  pulsante «Prova il controllo gratuito» porta a www.heleox.it. Compono non è più fra i prodotti: resta in «Tutti
+  i progetti», con la sua pagina, e in «Sviluppo software» coi numeri del collaudo.
+- **Che cosa cambia per chi aggiorna il sito**: i testi del blocco vengono da www.heleox.it, letto il 2026-12-28.
+  Quando là finisce la beta gratuita si cambia la frase in `index.html`. Una riga in più nel `README.md`.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: la home a 28 larghezze da 320 a 2560 px, senza scorrimento orizzontale,
+  immagini o ancore mancanti, testo dei due blocchi sotto i 16 px o pulsanti sotto i 44 px; i due blocchi allineati
+  riga per riga. www.heleox.it risponde.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
+- **Resta fuori**: l'ordine di «Tutti i progetti», e il servizio «Monitoraggio siti», che non nomina HeleoX. Il
+  controllo gratuito non è stato provato.
+
+## 2026-12-28 — In frGest i moduli Autotrasporto e Mediazione, con le schermate (online dal 2027-01-02)
+
+- **Richiesta di Fausto**: «per frgest aggiungi anche i dettagli per i moduli mediazione e autotrasporti»,
+  «con delle anteprime specifiche», e sulla proposta «Sì, procedi con i due moduli di frGest».
+- **Che cosa cambia per chi visita**:
+  - la pagina di frGest ha un capitolo nuovo, «Due moduli per mestieri precisi», fra «Per chi vende anche
+    servizi» e «Quello che si vede appena entrati». Autotrasporto: i viaggi, le spese sul mezzo giusto, il
+    costo al km, i documenti in scadenza. Mediazione: i contratti, la scheda, l'archivio di prima;
+  - ci sono quattro schermate: costo al km, documenti in scadenza, elenco dei contratti, scheda di un
+    contratto. Con un clic si apre la schermata intera; il telefono ha i suoi ritagli;
+  - che Mediazione oggi si consulta soltanto è scritto nel capitolo e in «Che cosa frGest non fa»;
+  - in home il blocco di frGest ha una frase sui due moduli.
+- **Che cosa cambia per chi aggiorna il sito**: dodici immagini in `assets/img/frgest/`, per ogni schermata
+  l'intera, `-ritaglio` e `-telefono`; classe `.mestiere` in `style.css`. Le regole sui due moduli sono nel
+  commento in testa a `frgest.html`.
+- **Da dove vengono le schermate**: una copia di frGest (commit `d7ce88b`) su un database provvisorio, con
+  due aziende inventate che hanno «(demo)» nel nome. Il frGest in uso e i suoi dati non sono stati toccati.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: pagina di frGest e home a 28 larghezze da 320 a 2560 px, senza scorrimento
+  orizzontale, immagini mancanti o ancore rotte; nel capitolo nuovo, nessun testo sotto i 16 px e nessuna
+  immagine deformata o tagliata. Le frasi confrontate col codice di frGest.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
+- **Resta fuori**: gli avvisi di scadenza per posta, perché non ne risulta partito nessuno. Safari, Firefox e
+  un telefono vero non sono stati provati.
+
+## 2026-12-24 — Il titolo dei partner grande come quello delle certificazioni (online dal 2027-01-02)
+
+- **Richiesta di Fausto**: «metti "Rivenditori e partner" della stessa dimensione di "Certificazioni"».
+- **Che cosa cambia per chi visita**: in home «Rivenditori e partner di canale» ha la stessa misura di
+  «Certificazioni e formazione», a ogni larghezza, e sta sopra i loghi invece che accanto. Sul computer i
+  loghi passano su due righe allineate alle certificazioni: Microsoft, Adobe e i due Acronis, poi Dell
+  Technologies, WatchGuard e Lenovo. I loghi e la loro misura sono gli stessi.
+- **Che cosa cambia per chi aggiorna il sito**: solo `style.css`; il titolo non ha più regole sue.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: la home a 28 larghezze da 320 a 2560 px, i due titoli uguali per misura,
+  interlinea e filo sinistro, nessun logo che esca dalla colonna o ne tocchi un altro, niente scorrimento
+  orizzontale.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
+
+## 2026-12-24 — In home prima che cosa facciamo, poi certificazioni e partner (online dal 2027-01-02)
+
+- **Richiesta di Fausto**: «metti prima cosa facciamo poi certificazioni e partner».
+- **Che cosa cambia per chi visita**: dopo l'apertura la home comincia da «Che cosa facciamo». I
+  rivenditori e partner, che venivano prima, stanno sotto le certificazioni, divisi da un filo. L'ordine
+  intero è: apertura, servizi, certificazioni, partner, prodotti, progetti, azienda, domande frequenti,
+  contatti. Loghi, nomi e misure dei partner sono gli stessi.
+- **Che cosa cambia per chi aggiorna il sito**: niente, il blocco è lo stesso in un altro punto di
+  `index.html`.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: la home a 23 larghezze da 320 a 2560 px, senza scorrimento orizzontale,
+  testo tagliato o sotto i 16 px, aree di tocco sotto i 44 px, immagini o ancore mancanti.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
+
+## 2026-12-24 — I servizi sono quelli del biglietto da visita (online dal 2027-01-02)
+
+- **Richiesta di Fausto**: «rivedi l'elenco dei servizi come quello dei biglietti da visita», e sulla
+  proposta «Sì, procedi».
+- **Che cosa cambia per chi visita**:
+  - in home i sette servizi hanno i nomi e l'ordine del biglietto: Consulenza e assistenza informatica,
+    Fornitura di hardware e software, Reti sicure, Privacy e NIS2, Gestione CDE per il BIM, Sviluppo
+    software, Monitoraggio siti. Resta l'ottavo riquadro, «Non sai da dove partire?»;
+  - c'è una pagina nuova, `servizio.html?id=gestione-cde`, con la sua immagine 3D, la certificazione ICMQ
+    (campo, numero, scadenza, norme) e gli obblighi del Codice dei contratti pubblici con la fonte;
+  - l'assistenza hardware non è più una voce a sé: la sua pagina resta allo stesso indirizzo, ci si arriva
+    da Consulenza e assistenza informatica, e non sta più fra «Gli altri servizi»;
+  - il titolo in alto delle pagine Consulenza, Fornitura e Privacy è quello del biglietto. I titoli e le
+    descrizioni per i motori di ricerca sono quelli di prima.
+- **Che cosa cambia per chi aggiorna il sito**: in `servizi-dati.js` l'ordine di `SERVIZI` è quello del
+  biglietto e ci sono due campi nuovi, `parteDi` e `rimando`. In `CERTIFICAZIONI` il campo `solo` prende il
+  posto di `soloHome`: la certificazione sta in home e nella pagina di quel servizio, da sola. Un indirizzo
+  in più in `sitemap.xml`. `README.md` aggiornato.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: home, sei pagine di servizio e Sviluppo software a 23 larghezze da 320
+  a 2560 px, senza scorrimento orizzontale, testo sotto i 16 px, aree di tocco sotto i 44 px o immagini
+  mancanti; la certificazione ICMQ compare in home e nella pagina del CDE e in nessun'altra; i testi delle
+  pagine che c'erano già non sono cambiati, titolo a parte. Soglia dei 2 milioni e gestore dell'ACDat
+  ricontrollati sul web il 2026-12-24.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
+- **Resta fuori**:
+  - i testi della pagina sul CDE li deve rileggere Fausto. La pagina non nomina nessuna piattaforma;
+  - la descrizione della home per i motori di ricerca e i dati strutturati non parlano del CDE;
+  - la brochure elenca ancora i servizi di prima.
+
+## 2026-12-24 — Il sito rifatto da capo nell'aspetto (online dal 2027-01-02)
+
+- **Richiesta di Fausto**: «provi a farmi una proposta per un aspetto grafico premium e che non sembri
+  fatto da una AI?», poi «deve essere professionale, elegante, chiaro». Sul disegno: «i loghi di partner
+  e certificazioni devono rimanere», «sotto al logo mantieni lo slogan», «rendiamo meno piatto l'aspetto
+  complessivo», «certificazioni subito dopo cosa facciamo», «stringi le certificazioni», «metti anche una
+  schermata di frgest». Il via al codice: «procedi con il codice sul ramo a parte».
+- **Che cosa cambia per chi visita**:
+  - un'idea sola, tante cose bianche e una blu, in diciassette immagini 3D fatte per il sito, tutte con la
+    stessa luce. Il blu resta per ciò su cui si agisce;
+  - la home ha testi nuovi e più corti, in quest'ordine: apertura, partner, servizi, certificazioni,
+    prodotti, progetti, azienda, domande frequenti, contatti. Le altre pagine tengono i loro testi e
+    cambiano impaginazione;
+  - il menu ha sei voci e nessun sottomenu; sul telefono si apre con «Menu»;
+  - i progetti sono un elenco, intero anche in home, col filtro per anno in Sviluppo software;
+  - gli annunci del blog si aprono sul posto; le recensioni hanno la loro pagina, `recensioni.html`,
+    e il modulo dice campo per campo che cosa manca;
+  - `frgest.html` ha la sua prima schermata, il cruscotto dell'azienda dimostrativa;
+  - non ci sono più lo sfondo animato, il terminale, i contatori, la barra di avanzamento e le comparse
+    allo scorrimento;
+  - indirizzi, titoli, descrizioni, canonici e dati strutturati sono quelli di prima.
+- **Che cosa cambia per chi aggiorna il sito**:
+  - `style.css` riscritto (1.090 righe invece di 2.590): i colori stanno solo nei nomi dichiarati in testa;
+  - nuovo `pezzi.js`, con i blocchi che le pagine generate hanno in comune; tolti `motivi.js` e
+    `metodo.js`;
+  - in `progetti.js` ci sono `sintesi` e `foto`, e `immagini` porta anche testo alternativo e misure;
+    non ci sono più `colore`, `dimensione` ed `evidenza`. In `servizi-dati.js` c'è `foto` e non c'è più
+    `azioni`. I testi non sono cambiati. `README.md` aggiornato.
+- **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome:
+  - 22 indirizzi (le undici pagine, i servizi, i progetti, gli `id` inesistenti) a 23 larghezze da 320 a
+    2560 px: nessuno scorrimento orizzontale, niente testo tagliato, corpo mai sotto i 16 px salvo la nota
+    sui marchi, aree di tocco di almeno 44 px, contrasto minimo 5,17, un solo `h1`, nessuna immagine
+    mancante, nessun collegamento o ancora interna a vuoto;
+  - teste a confronto con quelle di `main` su 24 indirizzi: uguali, dati strutturati compresi;
+  - i rimandi di Cyberse e frGest; il menu del telefono (scelta, Esc, tocco fuori); il filtro per anno;
+    il modulo delle recensioni coi campi vuoti; l'avviso cookie, che si ricorda di essere stato chiuso;
+    il tasto Tab; la console senza errori;
+  - parole di privacy e cookie policy uguali a prima.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
+- **Resta fuori**:
+  - Safari, Firefox e un telefono vero non sono stati provati;
+  - l'email composta dal modulo delle recensioni non è stata aperta in un programma di posta;
+  - le cinque schermate interne di Cyberse hanno l'aspetto che il programma aveva prima;
+  - i testi di `frgest.html` non parlano ancora del menu ad aree e dei moduli da accendere per azienda;
+  - file rimasti senza uso, non cancellati: `jetbrains-mono-latin-ext.woff2`, `heleox-logo.png`,
+    `acronis-logo.svg`;
+  - la brochure e i programmi Cyberse e frGest restano col loro aspetto.
 
 ## 2026-12-22 — Foto più leggera, «Ho capito» più alto, contorno del fuoco più scuro
 

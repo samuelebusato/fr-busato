@@ -1,129 +1,95 @@
 /* ============================================================
-   Certificazioni — render nelle sezioni con .certificazioni-griglia
+   Certificazioni — riempie le sezioni con data-certificazioni
    ------------------------------------------------------------
-   I dati vivono in CERTIFICAZIONI (servizi-dati.js). Finché l'array
-   è vuoto, le sezioni contrassegnate da [data-cert-sezione] restano
-   nascoste: nessun contenuto incompleto viene mostrato.
+   I dati vivono in CERTIFICAZIONI e ASSOCIAZIONI (servizi-dati.js).
+   Le sezioni partono nascoste e si mostrano solo se c'è qualcosa
+   da mostrare. L'ordine: prima i nomi scritti e i loghi, poi le
+   iscrizioni, poi i distintivi e gli attestati, che hanno la
+   figura accanto al testo.
+     data-certificazioni="home"     → tutte
+     data-certificazioni="<id>"     → la pagina di quel servizio. Una
+       certificazione col campo solo compare in quella pagina
+       soltanto, e senza le altre: ognuna sta dove c'entra
    ============================================================ */
 (function () {
   "use strict";
 
   if (typeof CERTIFICAZIONI === "undefined") return;
-  const griglie = document.querySelectorAll(".certificazioni-griglia");
-  if (!griglie.length) return;
+  const P = PEZZI;
 
-  griglie.forEach(function (griglia) {
-    const sezione = griglia.closest("[data-cert-sezione]");
+  function voce(classe, segno, testi) {
+    return P.el("li", classe, [segno, P.el("div", null, testi)]);
+  }
 
-    if (!CERTIFICAZIONI.length) {
-      if (sezione) sezione.hidden = true;
-      return;
-    }
+  function figura(tipo, file, alt) {
+    /* Le misure le dà il foglio di stile, l'altezza è fissa per ogni tipo */
+    const i = P.immagine(file, alt);
+    i.className = "segno " + tipo;
+    return i;
+  }
 
-    if (sezione) sezione.hidden = false;
+  function verifica(indirizzo, dove, numero) {
+    const a = P.link(null, indirizzo, "Verifica nel " + dove);
+    if (numero) a.title = "Cerca il certificato n° " + numero;
+    return a;
+  }
 
-    CERTIFICAZIONI.forEach(function (c) {
-      /* Le pagine dei servizi dicono di che cosa documentano la competenza:
-         una certificazione estranea a quel campo resta solo nella home */
-      if (c.soloHome && !griglia.closest("#certificazioni")) return;
+  function frase(parti) {
+    const piene = parti.filter(Boolean);
+    return piene.length ? P.el("span", null, piene.join(". ") + ".") : null;
+  }
 
-      const card = document.createElement("div");
-      card.className = "certificazione";
-
-      if (c.immagine) {
-        const img = document.createElement("img");
-        img.src = c.immagine;
-        img.alt = c.nome || "Certificazione";
-        img.loading = "lazy";
-        if (c.medaglia) img.className = "certificazione-medaglia";
-        else if (c.miniatura) img.className = "certificazione-miniatura";
-        card.appendChild(img);
-      } else {
-        const badge = document.createElement("span");
-        badge.className = "certificazione-badge";
-        badge.setAttribute("aria-hidden", "true");
-        badge.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z\"/><path d=\"M8.5 13.5 7 22l5-3 5 3-1.5-8.5\"/></svg>";
-        card.appendChild(badge);
-      }
-
-      const testo = document.createElement("div");
-      testo.className = "certificazione-testo";
-      const nome = document.createElement("strong");
-      nome.textContent = c.nome || "";
-      testo.appendChild(nome);
-      const dettaglio = [c.tipo, c.ente, c.anno].filter(Boolean).join(" · ");
-      if (dettaglio) {
-        const span = document.createElement("span");
-        span.textContent = dettaglio;
-        testo.appendChild(span);
-      }
-      if (c.norme) {
-        const span = document.createElement("span");
-        span.textContent = c.norme;
-        testo.appendChild(span);
-      }
-      /* Certificazione di una persona: chi, numero e scadenza, come chiede l'ente */
-      const titolare = [c.persona, c.numero && "certificato n° " + c.numero, c.scadenza && "scadenza " + c.scadenza]
-        .filter(Boolean).join(" · ");
-      if (titolare) {
-        const span = document.createElement("span");
-        span.textContent = titolare;
-        testo.appendChild(span);
-      }
-      if (c.verifica) {
-        const link = document.createElement("a");
-        link.className = "certificazione-verifica";
-        link.href = c.verifica;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "verifica nel " + (c.registro || "registro dell'ente");
-        if (c.numero) link.title = "Cerca il certificato n° " + c.numero;
-        testo.appendChild(link);
-      }
-      card.appendChild(testo);
-
-      griglia.appendChild(card);
+  /* Più certificazioni dello stesso ente, con lo stesso logo, stanno in una voce sola */
+  function raggruppa(elenco) {
+    const gruppi = [];
+    elenco.forEach(function (c) {
+      const g = gruppi.find(function (x) { return c.immagine && x[0].ente === c.ente && x[0].immagine === c.immagine; });
+      if (g) g.push(c); else gruppi.push([c]);
     });
+    return gruppi;
+  }
 
-    /* Iscrizioni ad associazioni (ASSOCIAZIONI in servizi-dati.js):
-       una riga sotto la griglia, col logo piccolo e la qualifica esatta. */
-    if (typeof ASSOCIAZIONI === "undefined" || !ASSOCIAZIONI.length) return;
+  /* Il logo dell'ente, o il suo nome scritto dove il logo non c'è. Di una persona certificata si
+     dicono, come chiede l'ente, chi è, il numero, la scadenza e le norme */
+  function conNome(gruppo) {
+    const c = gruppo[0];
+    const persona = c.persona && [c.persona, c.numero && "certificato n° " + c.numero.replace(/-/g, "‑"),
+      c.scadenza && "scadenza " + c.scadenza].filter(Boolean).join(", ");
+    return voce(c.immagine ? null : "prima-voce",
+      c.immagine ? figura("logo", c.immagine, c.ente) : P.el("span", "segno nome", c.ente),
+      gruppo.map(function (x) { return P.el("strong", null, x.nome); }).concat(
+        frase([c.tipo, persona, c.norme]),
+        c.verifica ? verifica(c.verifica, c.registro || "registro dell'ente", c.numero) : null));
+  }
 
-    const elenco = document.createElement("div");
-    elenco.className = "associazioni";
+  function conFigura(c) {
+    return voce("con-figura",
+      figura(c.medaglia ? "medaglia" : "foglio", c.immagine, c.medaglia ? "Distintivo " + c.ente : "Attestato del corso"),
+      [P.el("strong", null, c.nome),
+        P.el("span", null, [c.tipo && c.anno ? c.tipo + " del " + c.anno : c.tipo || c.anno, c.ente].filter(Boolean).join(", "))]);
+  }
 
-    ASSOCIAZIONI.forEach(function (a) {
-      const riga = document.createElement("p");
-      riga.className = "associazione";
+  function associazione(a) {
+    return voce(null, a.immagine ? figura("associazione", a.immagine, a.ente) : P.el("span", "segno nome", a.ente), [
+      P.el("strong", null, a.qualifica + " di " + a.ente),
+      P.el("span", null, a.iscritto + (a.codice ? ", iscrizione " + a.codice.replace(/-/g, "‑") : "") + "."),
+      a.verifica ? verifica(a.verifica, "registro soci") : null
+    ]);
+  }
 
-      if (a.immagine) {
-        const img = document.createElement("img");
-        img.src = a.immagine;
-        img.alt = a.ente;
-        img.loading = "lazy";
-        riga.appendChild(img);
-      }
+  document.querySelectorAll("[data-certificazioni]").forEach(function (sezione) {
+    const pagina = sezione.dataset.certificazioni;
+    const sue = CERTIFICAZIONI.filter(function (c) { return c.solo === pagina; });
+    const mie = pagina === "home" ? CERTIFICAZIONI
+      : sue.length ? sue : CERTIFICAZIONI.filter(function (c) { return !c.solo; });
+    const accanto = function (c) { return c.medaglia || c.miniatura; };
+    if (!mie.length) return;
 
-      const testo = document.createElement("span");
-      const chi = document.createElement("strong");
-      chi.textContent = a.iscritto;
-      const qualifica = document.createElement("strong");
-      qualifica.textContent = a.qualifica;
-      testo.append(chi, " è ", qualifica, " di " + a.ente);
-      if (a.codice) testo.append(" · iscrizione " + a.codice);
-      if (a.verifica) {
-        const link = document.createElement("a");
-        link.href = a.verifica;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "verifica nel registro soci";
-        testo.append(" · ", link);
-      }
-      riga.appendChild(testo);
-
-      elenco.appendChild(riga);
-    });
-
-    griglia.after(elenco);
+    sezione.querySelector("ul").append.apply(sezione.querySelector("ul"),
+      raggruppa(mie.filter(function (c) { return !accanto(c); })).map(conNome)
+        .concat(sue.length || typeof ASSOCIAZIONI === "undefined" ? [] : ASSOCIAZIONI.map(associazione))
+        .concat(mie.filter(function (c) { return c.medaglia; }).map(conFigura))
+        .concat(mie.filter(function (c) { return c.miniatura; }).map(conFigura)));
+    sezione.hidden = false;
   });
 })();
