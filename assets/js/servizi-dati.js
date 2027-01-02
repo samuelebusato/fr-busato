@@ -340,6 +340,8 @@ const SERVIZI = [
                                         // legge il nome dell'ente
        medaglia: true,                  // opzionale: l'immagine è il badge della
                                         // certificazione, non un logo, e sta accanto al testo
+       contrassegno: true,              // opzionale: l'immagine è il marchio dell'ente composto coi
+                                        // dati della persona certificata, e sta accanto al testo
        miniatura: true,                 // opzionale: l'immagine è la miniatura dell'attestato,
                                         // mostrata come un foglio. Togliere prima i dati
                                         // personali (codice fiscale, firme)
@@ -358,13 +360,16 @@ const CERTIFICAZIONI = [
   // Regole ICMQ (PS DOC 01 art. 13, PS DOC 04 del 15/07/2024):
   // - si cita sempre col campo, i limiti e il numero del certificato;
   // - dev'essere chiaro che è certificata la persona, Fausto Busato, e non l'azienda;
-  // - il marchio ICMQ va solo dal file ufficiale, coi colori originali: finché manca, il nome
-  //   scritto. Il marchio ACCREDIA non si usa;
+  // - il marchio va solo dal file ufficiale, coi colori del regolamento (grigio #504F4E, magenta
+  //   #E6007E), e con norma, profilo, nome, cognome e numero del certificato. Il file in assets/img
+  //   viene dal vettoriale di ICMQ, composto come gli esempi del PS DOC 04: se cambia un dato del
+  //   certificato va rifatto. Il marchio ACCREDIA non si usa;
   // - certificato sospeso, revocato o scaduto: si toglie subito (penale 500 € a violazione).
   // Il registro si consulta solo con la ricerca (POST), quindi il link va alla pagina di ricerca.
   // Solo in home e nella pagina della gestione del CDE, che è il suo campo: le altre parlano di
   // privacy e sicurezza, e lì sarebbe fuori campo, che ICMQ giudica uso scorretto (PS DOC 04 art. 4).
   { nome: "Esperto in Building Information Modeling, CDE Manager", tipo: "Certificazione del personale", ente: "ICMQ",
+    immagine: "assets/img/cert-icmq-cde-manager.svg", contrassegno: true,
     norme: "UNI 11337-7:2018 e UNI/PdR 78:2020",
     persona: "Fausto Busato", numero: "26-02391", scadenza: "27/10/2031",
     verifica: "https://www.icmq.it/ricerca-persone.php", registro: "registro ICMQ", solo: "gestione-cde" },

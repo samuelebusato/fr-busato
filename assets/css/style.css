@@ -331,7 +331,12 @@ a:hover{ color:var(--inchiostro); }
   display:grid; grid-template-columns:72px minmax(0,1fr); column-gap:16px; align-items:start;
   padding-bottom:0;
 }
+/* il contrassegno ICMQ: norma, profilo, nome e numero stanno dentro il marchio, come vuole l'ente */
+.certi .col-contrassegno{
+  display:grid; grid-template-columns:176px minmax(0,1fr); column-gap:clamp(20px,2cqi,32px); align-items:start;
+}
 .segno{ display:block; max-width:none; }
+.segno.contrassegno{ width:100%; height:auto; aspect-ratio:269/246; }
 .segno.nome, .segno.logo, .segno.associazione{ margin-bottom:12px; }
 .segno.nome{ font-size:24px; font-weight:600; line-height:28px; letter-spacing:-.02em; color:var(--inchiostro); }
 .segno.logo{ height:28px; width:auto; }
@@ -461,6 +466,7 @@ a:hover{ color:var(--inchiostro); }
     display:grid; grid-template-columns:96px minmax(0,1fr); grid-column:auto; column-gap:14px;
     align-items:start; padding-block:16px;
   }
+  .certi .col-contrassegno{ grid-template-columns:136px minmax(0,1fr); }
   .certi li.con-figura:last-child{ padding-bottom:0; }
   .segno.nome, .segno.logo, .segno.associazione{ margin-block:0; }
   .segno.nome{ font-size:22px; line-height:24px; }
@@ -516,6 +522,8 @@ a:hover{ color:var(--inchiostro); }
 @media (max-width:345px){
   .partner ul{ grid-template-columns:1fr; grid-template-areas:"ms" "ad" "de" "wg" "le" "as" "ar"; }
   .certi li, .certi .prima-voce, .certi .con-figura{ grid-template-columns:72px minmax(0,1fr); }
+  .certi .col-contrassegno{ grid-template-columns:1fr; row-gap:14px; }
+  .segno.contrassegno{ width:176px; }
   .segno.nome{ font-size:20px; }
   .segno.logo, .segno.associazione{ width:72px; }
 }

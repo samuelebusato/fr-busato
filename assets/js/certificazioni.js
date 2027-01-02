@@ -53,10 +53,12 @@
      dicono, come chiede l'ente, chi è, il numero, la scadenza e le norme */
   function conNome(gruppo) {
     const c = gruppo[0];
-    const persona = c.persona && [c.persona, c.numero && "certificato n° " + c.numero.replace(/-/g, "‑"),
+    const persona = c.persona && [c.persona, c.numero && "certificato n°\u00a0" + c.numero.replace(/-/g, "‑"),
       c.scadenza && "scadenza " + c.scadenza].filter(Boolean).join(", ");
-    return voce(c.immagine ? null : "prima-voce",
-      c.immagine ? figura("logo", c.immagine, c.ente) : P.el("span", "segno nome", c.ente),
+    const segno = !c.immagine ? P.el("span", "segno nome", c.ente)
+      : c.contrassegno ? figura("contrassegno", c.immagine, "Contrassegno " + c.ente + " di " + c.persona + ", certificato n° " + c.numero)
+      : figura("logo", c.immagine, c.ente);
+    return voce(c.contrassegno ? "prima-voce col-contrassegno" : c.immagine ? null : "prima-voce", segno,
       gruppo.map(function (x) { return P.el("strong", null, x.nome); }).concat(
         frase([c.tipo, persona, c.norme]),
         c.verifica ? verifica(c.verifica, c.registro || "registro dell'ente", c.numero) : null));

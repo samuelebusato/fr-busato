@@ -5,6 +5,24 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2027-01-02 — Il contrassegno ICMQ accanto alla certificazione di CDE Manager
+
+- **Richiesta di Fausto**: «questo zip contiene i loghi e le regole per la certificazione CDE, verifica ed
+  eventualmente correggi».
+- **Che cosa si è verificato**: il regolamento nell'archivio, PS DOC 04 del 15/07/2024, è lo stesso già letto il
+  2026-11-05 (stessa impronta). I testi lo rispettavano già, tranne una frase della cronologia. Mancava il
+  marchio, perché non c'era il file ufficiale.
+- **Che cosa cambia per chi visita**:
+  - in home e in `servizio.html?id=gestione-cde` c'è il contrassegno ICMQ al posto del nome scritto, composto
+    come gli esempi del regolamento: norma, CDE Manager, Fausto Busato, certificato n° 26-02391;
+  - nella cronologia dell'azienda la frase sul 2026 dice chi è certificato e con quale numero.
+- **Che cosa cambia per chi aggiorna il sito**: `assets/img/cert-icmq-cde-manager.svg` e il campo `contrassegno`
+  in `CERTIFICAZIONI`. Il file viene dall'EPS di ICMQ, coi tracciati intatti e i colori RGB del regolamento,
+  `#504F4E` e `#E6007E`. Il JPG dell'archivio è per la stampa: sullo schermo i colori escono diversi.
+- **Migrazioni**: nessuna.
+- **In esercizio**: con questo commit, come ogni push su `main`.
+- **Resta fuori**: il timbro personalizzato, che fornisce ICMQ; il numero cercato nel registro, non provato.
+
 ## 2027-01-02 — La pagina di frGest non nega più due cose che frGest fa
 
 - **Richiesta di Fausto**: «Sì, toglile», alla proposta di togliere le due negazioni.
