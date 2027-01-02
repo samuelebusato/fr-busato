@@ -14,8 +14,11 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 - **Il sito di prima è salvato** nel tag `sito/prima-della-nuova-veste` (commit `af120c0`), su GitHub. Prima di
   metterlo, i 55 file pubblicati sono stati confrontati con quelli serviti da www.fr-busato.it: tutti uguali.
   Una copia in zip è nella cartella di lavoro di Fausto, in `.claude/salvataggi/`, fuori da git.
-- **Per tornare indietro**: su `main`, `git revert -m 1` del commit «Pubblica la nuova veste», e push. Il sito di
-  prima torna online da solo, come a ogni push.
+- **Per tornare indietro**: su `main`, il comando qui sotto, poi commit e push. Il sito di prima torna online da
+  solo, come a ogni push. Provato il 2027-01-02 in una copia a parte: i file tornano tutti uguali a quelli
+  salvati. `git revert -m 1 438bf8a`, che il messaggio di quel commit suggerisce, si ferma su questo file.
+
+  `git restore --source=sito/prima-della-nuova-veste --staged --worktree -- . ":!REVISIONI.md"`
 - **Migrazioni**: nessuna.
 - **Prove**, in locale con Chrome: 21 pagine a 14 larghezze da 320 a 2560 px, senza scorrimento orizzontale,
   immagini mancanti o deformate, errori o contenuti bloccati; 34 collegamenti interni e 35 ancore, tutti buoni.
