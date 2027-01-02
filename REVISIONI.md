@@ -5,6 +5,17 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
+## 2027-01-02 — La pagina di frGest non nega più due cose che frGest fa
+
+- **Richiesta di Fausto**: «Sì, toglile», alla proposta di togliere le due negazioni.
+- **Che cosa cambia per chi visita**: in `frgest.html`, «Che cosa frGest non fa» non dice più che mancano la
+  ritenuta d'acconto e i dati di trasporto sul DDT. frGest li ha dal 2026-12-28. Restano la cassa previdenziale,
+  il registro dei corrispettivi e le altre voci.
+- **Che cosa non dice**: la pagina non presenta la ritenuta come novità, perché il calcolo va ancora confermato
+  dal commercialista prima della prima fattura vera.
+- **Migrazioni**: nessuna.
+- **In esercizio**: con questo commit, come ogni push su `main`.
+
 ## 2027-01-02 — La nuova veste è online
 
 - **Richiesta di Fausto**: «possiamo salvare il sito attuale e poi pubblicare il nuovo?».
@@ -33,7 +44,7 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
   - la regola sugli stili nella funzione CloudFront `intestazioni-sicurezza-sito`: la veste nuova non ha più
     bisogno di `'unsafe-inline'`, ma toglierlo è una modifica a parte, dalla console AWS;
   - due frasi di `frgest.html`, che erano già sul sito di prima: dicono che frGest non ha la ritenuta d'acconto
-    né i dati di trasporto sul DDT, e dal 2026-12-28 li ha;
+    né i dati di trasporto sul DDT, e dal 2026-12-28 li ha. Corrette subito dopo (voce qui sopra);
   - Safari, Firefox e un telefono vero.
 
 ## 2026-12-28 — Il sito dice al browser che cosa può caricare
