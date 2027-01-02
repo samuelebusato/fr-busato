@@ -17,6 +17,15 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 - **Per tornare indietro**: su `main`, `git revert -m 1` del commit «Pubblica la nuova veste», e push. Il sito di
   prima torna online da solo, come a ogni push.
 - **Migrazioni**: nessuna.
+- **Prove**, in locale con Chrome: 21 pagine a 14 larghezze da 320 a 2560 px, senza scorrimento orizzontale,
+  immagini mancanti o deformate, errori o contenuti bloccati; 34 collegamenti interni e 35 ancore, tutti buoni.
+- **In esercizio** da `438bf8a`, dalle 17:55 UTC del 2027-01-02 (run 53335154395 verde, controllo dei segreti
+  compreso). Verificato su www.fr-busato.it:
+  - i 111 file pubblicati sono uguali al commit; `motivi.js`, `metodo.js` e i documenti rispondono 404;
+  - le stesse 21 pagine a 5 larghezze, con la regola di sicurezza attiva: nessun blocco;
+  - menu del telefono, avviso cookie, filtro per anno, modulo delle recensioni coi campi vuoti, vecchi
+    indirizzi delle schede, pagina non trovata e `/joomlaCMS`;
+  - menu, filtri e stelle delle recensioni, che prima erano sotto i 44 px, ora ci arrivano tutti.
 - **Resta fuori**:
   - la regola sugli stili nella funzione CloudFront `intestazioni-sicurezza-sito`: la veste nuova non ha più
     bisogno di `'unsafe-inline'`, ma toglierlo è una modifica a parte, dalla console AWS;
