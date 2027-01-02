@@ -5,7 +5,64 @@ esercizio. Ciò che gira adesso, e perché, sta nella nota di progetto del Secon
 (`06 Sviluppo/sito-fr-busato.md`). Aperto il 2026-11-18: ciò che viene prima è in `git log` e
 nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 
-## 2026-12-28 — Una pagina per HeleoX (sul ramo `nuova-veste`, non in esercizio)
+## 2027-01-02 — La nuova veste è online
+
+- **Richiesta di Fausto**: «possiamo salvare il sito attuale e poi pubblicare il nuovo?».
+- **Che cosa cambia per chi visita**: tutto l'aspetto, in una volta sola. I cambiamenti sono nelle sette voci
+  del 2026-12-24 e del 2026-12-28 segnate «online dal 2027-01-02». Gli indirizzi sono quelli di prima; in più
+  ci sono `heleox.html`, `recensioni.html` e `servizio.html?id=gestione-cde`.
+- **Il sito di prima è salvato** nel tag `sito/prima-della-nuova-veste` (commit `af120c0`), su GitHub. Prima di
+  metterlo, i 55 file pubblicati sono stati confrontati con quelli serviti da www.fr-busato.it: tutti uguali.
+  Una copia in zip è nella cartella di lavoro di Fausto, in `.claude/salvataggi/`, fuori da git.
+- **Per tornare indietro**: su `main`, `git revert -m 1` del commit «Pubblica la nuova veste», e push. Il sito di
+  prima torna online da solo, come a ogni push.
+- **Migrazioni**: nessuna.
+- **Resta fuori**:
+  - la regola sugli stili nella funzione CloudFront `intestazioni-sicurezza-sito`: la veste nuova non ha più
+    bisogno di `'unsafe-inline'`, ma toglierlo è una modifica a parte, dalla console AWS;
+  - due frasi di `frgest.html`, che erano già sul sito di prima: dicono che frGest non ha la ritenuta d'acconto
+    né i dati di trasporto sul DDT, e dal 2026-12-28 li ha;
+  - Safari, Firefox e un telefono vero.
+
+## 2026-12-28 — Il sito dice al browser che cosa può caricare
+
+- **Richiesta di Fausto**: «Sì, prepara la proposta» per la sicurezza di fr-busato.it, dopo il controllo
+  di HeleoX; sulla proposta «per il momento non modifichi la veste però», e poi il via.
+- **Che cosa cambia per chi visita**: niente di visibile. Le pagine sono identiche. Se qualcuno riuscisse
+  a infilare nel sito uno script o un contenuto di un altro sito, il browser lo rifiuterebbe.
+- **Che cosa cambia nel sito**: dalle 16:44 UTC del 2026-12-28, una CloudFront Function,
+  `intestazioni-sicurezza-sito`, aggiunge a ogni pagina che esiste:
+  - `Content-Security-Policy`: solo file del sito; stili scritti nelle pagine ancora permessi;
+  - `Permissions-Policy`: niente fotocamera, microfono, posizione, pagamenti, USB;
+  - `Cross-Origin-Opener-Policy: same-origin`;
+  - `includeSubDomains` in HSTS, solo su `www`: `msp.`, `frgest.` e gli altri non cambiano.
+
+  È stata fatta dalla console AWS. La politica gestita del 2026-12-22 resta attiva. Quella voce dice che
+  per queste intestazioni serve il piano Business: vale per le politiche, non per le funzioni, che nel
+  piano Free sono comprese.
+- **Che cosa cambia per chi aggiorna il sito**: script scritti dentro le pagine, risorse da altri siti e
+  immagini `data:` in esercizio non funzionano più, mentre in locale sì (`README.md`, «Conformità»). I
+  rami `nuovo-sito` e `nuovo-sito-lite` hanno un'immagine `data:` nel CSS: prima di pubblicarli va
+  spostata in un file.
+- **Nel repository**: il codice della funzione in `docs/cloudfront-intestazioni.js`, con `docs/deploy-aws.md`,
+  `docs/profilo.md` e `README.md` aggiornati. Nessun file del sito cambia.
+- **Migrazioni**: nessuna.
+- **Prove**: prima, la regola applicata solo nel browser di prova, con una controprova che la regola
+  bloccasse davvero; nella console, la funzione su una risposta come quella vera.
+- **In esercizio**, confronto fra prima e dopo:
+  - 20 indirizzi con lo stesso contenuto; le intestazioni nuove su tutti tranne la 404;
+  - 11 pagine a 1280 e a 390 px: nessun elemento cambiato di misura o di colore, nessun blocco;
+  - menu del telefono, avviso cookie, modulo recensioni, vecchi indirizzi delle schede e
+    `/joomlaCMS` funzionano come prima;
+  - controllo gratuito di HeleoX: da 48 (fascia D) a **63 (fascia C)**, nessuna voce alta.
+- **Per tornare indietro**: comportamento predefinito → Function associations → Viewer response →
+  *No association*.
+- **Resta fuori**:
+  - gli stili scritti nelle pagine, che HeleoX segna come «regola debole»: si chiude con la nuova veste;
+  - `fr-busato.it` senza www, che reindirizza Aruba, e i record CAA nel DNS;
+  - Safari e Firefox non provati.
+
+## 2026-12-28 — Una pagina per HeleoX (online dal 2027-01-02)
 
 - **Richiesta di Fausto**: «anche per heleox crea una pagina prodotto con la descrizione e una immagine del
   controllo e lì poi rimanda al sito».
@@ -24,10 +81,10 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
   orizzontale, immagini mancanti o deformate, testo sotto i 16 px, pulsanti sotto i 44 px o salti di titolo;
   collegamenti interni tutti buoni; il rimando dal vecchio indirizzo funziona. Il controllo gratuito di heleox.it è
   stato provato davvero, ed è arrivato in fondo in poco più di un minuto.
-- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
 - **Resta fuori**: prezzi e limiti della beta, che stanno su heleox.it. Safari, Firefox e un telefono vero.
 
-## 2026-12-28 — HeleoX fra i prodotti della home, al posto di Compono (sul ramo `nuova-veste`, non in esercizio)
+## 2026-12-28 — HeleoX fra i prodotti della home, al posto di Compono (online dal 2027-01-02)
 
 - **Richiesta di Fausto**: «nei prodotti aggiungi heleox; nell'ordine: cyberse heleox frGest»; su Compono, prima
   «Tieni anche Compono» e poi «ho cambiato idea, toglio compono».
@@ -41,11 +98,11 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 - **Prove**, in locale con Chrome: la home a 28 larghezze da 320 a 2560 px, senza scorrimento orizzontale,
   immagini o ancore mancanti, testo dei due blocchi sotto i 16 px o pulsanti sotto i 44 px; i due blocchi allineati
   riga per riga. www.heleox.it risponde.
-- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
 - **Resta fuori**: l'ordine di «Tutti i progetti», e il servizio «Monitoraggio siti», che non nomina HeleoX. Il
   controllo gratuito non è stato provato.
 
-## 2026-12-28 — In frGest i moduli Autotrasporto e Mediazione, con le schermate (sul ramo `nuova-veste`, non in esercizio)
+## 2026-12-28 — In frGest i moduli Autotrasporto e Mediazione, con le schermate (online dal 2027-01-02)
 
 - **Richiesta di Fausto**: «per frgest aggiungi anche i dettagli per i moduli mediazione e autotrasporti»,
   «con delle anteprime specifiche», e sulla proposta «Sì, procedi con i due moduli di frGest».
@@ -66,11 +123,11 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 - **Prove**, in locale con Chrome: pagina di frGest e home a 28 larghezze da 320 a 2560 px, senza scorrimento
   orizzontale, immagini mancanti o ancore rotte; nel capitolo nuovo, nessun testo sotto i 16 px e nessuna
   immagine deformata o tagliata. Le frasi confrontate col codice di frGest.
-- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
 - **Resta fuori**: gli avvisi di scadenza per posta, perché non ne risulta partito nessuno. Safari, Firefox e
   un telefono vero non sono stati provati.
 
-## 2026-12-24 — Il titolo dei partner grande come quello delle certificazioni (sul ramo `nuova-veste`, non in esercizio)
+## 2026-12-24 — Il titolo dei partner grande come quello delle certificazioni (online dal 2027-01-02)
 
 - **Richiesta di Fausto**: «metti "Rivenditori e partner" della stessa dimensione di "Certificazioni"».
 - **Che cosa cambia per chi visita**: in home «Rivenditori e partner di canale» ha la stessa misura di
@@ -82,9 +139,9 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 - **Prove**, in locale con Chrome: la home a 28 larghezze da 320 a 2560 px, i due titoli uguali per misura,
   interlinea e filo sinistro, nessun logo che esca dalla colonna o ne tocchi un altro, niente scorrimento
   orizzontale.
-- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
 
-## 2026-12-24 — In home prima che cosa facciamo, poi certificazioni e partner (sul ramo `nuova-veste`, non in esercizio)
+## 2026-12-24 — In home prima che cosa facciamo, poi certificazioni e partner (online dal 2027-01-02)
 
 - **Richiesta di Fausto**: «metti prima cosa facciamo poi certificazioni e partner».
 - **Che cosa cambia per chi visita**: dopo l'apertura la home comincia da «Che cosa facciamo». I
@@ -96,9 +153,9 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
 - **Migrazioni**: nessuna.
 - **Prove**, in locale con Chrome: la home a 23 larghezze da 320 a 2560 px, senza scorrimento orizzontale,
   testo tagliato o sotto i 16 px, aree di tocco sotto i 44 px, immagini o ancore mancanti.
-- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
 
-## 2026-12-24 — I servizi sono quelli del biglietto da visita (sul ramo `nuova-veste`, non in esercizio)
+## 2026-12-24 — I servizi sono quelli del biglietto da visita (online dal 2027-01-02)
 
 - **Richiesta di Fausto**: «rivedi l'elenco dei servizi come quello dei biglietti da visita», e sulla
   proposta «Sì, procedi».
@@ -122,13 +179,13 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
   mancanti; la certificazione ICMQ compare in home e nella pagina del CDE e in nessun'altra; i testi delle
   pagine che c'erano già non sono cambiati, titolo a parte. Soglia dei 2 milioni e gestore dell'ACDat
   ricontrollati sul web il 2026-12-24.
-- **In esercizio**: no. Va online col resto del ramo, quando Fausto lo dice.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
 - **Resta fuori**:
   - i testi della pagina sul CDE li deve rileggere Fausto. La pagina non nomina nessuna piattaforma;
   - la descrizione della home per i motori di ricerca e i dati strutturati non parlano del CDE;
   - la brochure elenca ancora i servizi di prima.
 
-## 2026-12-24 — Il sito rifatto da capo nell'aspetto (sul ramo `nuova-veste`, non in esercizio)
+## 2026-12-24 — Il sito rifatto da capo nell'aspetto (online dal 2027-01-02)
 
 - **Richiesta di Fausto**: «provi a farmi una proposta per un aspetto grafico premium e che non sembri
   fatto da una AI?», poi «deve essere professionale, elegante, chiaro». Sul disegno: «i loghi di partner
@@ -167,7 +224,7 @@ nella nota di progetto. Non si pubblica sul sito (`deploy.yml`, `--exclude`).
     il modulo delle recensioni coi campi vuoti; l'avviso cookie, che si ricorda di essere stato chiuso;
     il tasto Tab; la console senza errori;
   - parole di privacy e cookie policy uguali a prima.
-- **In esercizio**: no. Va online tutto insieme, quando Fausto lo dice.
+- **In esercizio**: dal 2027-01-02, con tutta la nuova veste (voce in cima).
 - **Resta fuori**:
   - Safari, Firefox e un telefono vero non sono stati provati;
   - l'email composta dal modulo delle recensioni non è stata aperta in un programma di posta;
